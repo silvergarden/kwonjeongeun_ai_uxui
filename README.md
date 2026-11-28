@@ -26,9 +26,9 @@ UX/UI 디자이너 권정은의 바이브코딩 작업 모음입니다. AI와 �
 
 내가 한 일: 대학 수업 팀 멘토링 · 정체성과 주요 Task 정의 · PRD · 디자인 시스템 · 유니버설 디자인
 
-[바로 보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/campusflow/) · [작업 설명](campusflow/) · [PRD](campusflow/PRD.md) · [디자인 시스템](campusflow/DESIGN.md)
+[바로 보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/matchumpyo/) · [작업 설명](matchumpyo/) · [PRD](matchumpyo/PRD.md) · [디자인 시스템](matchumpyo/DESIGN.md)
 
-![맞춤표 v5.0 시연: 첫 화면에 강의계획서를 붙여 넣고 반영한 뒤, 못 한 공부를 옮기는 화면](campusflow/%28Fable%2BOpus%29%20Matchumpyo-v5.0.gif)
+![맞춤표 v5.0 시연: 첫 화면에 강의계획서를 붙여 넣고 반영한 뒤, 못 한 공부를 옮기는 화면](matchumpyo/%28Fable%2BOpus%29%20Matchumpyo-v5.0.gif)
 
 ### 우리 집 3D 룸 투어 (2026.11.17)
 
@@ -50,7 +50,7 @@ UX/UI 디자이너 권정은의 바이브코딩 작업 모음입니다. AI와 �
 | 날짜 | 작업 | 한 줄 설명 | 작업 시간 | 링크 |
 |---|---|---|---|---|
 | 2026.11.29 | [REMILE v3.0 프로토타입](remile/) | 캠퍼스 분리배출 보상 앱 개선안 | 약&nbsp;15시간 | [바로&nbsp;보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/remile/) |
-| 2026.11.28 | [맞춤표 v5.0 프로토타입](campusflow/) | 대학생 주간 플래너 웹 개선안 | 약&nbsp;18시간 | [바로&nbsp;보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/campusflow/) |
+| 2026.11.28 | [맞춤표 v5.0 프로토타입](matchumpyo/) | 대학생 주간 플래너 웹 개선안 | 약&nbsp;18시간 | [바로&nbsp;보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/matchumpyo/) |
 | 2026.11.17 | [우리 집 3D 룸 투어](room-tour/) | 평면도로 세운 집을 걸어서 둘러보는 3D 투어 | 약&nbsp;10시간 | [바로&nbsp;보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/room-tour/) |
 | 2026.11.13 | [태양계 3D 모형](solar-system/) | 초등 6학년~중학생 과학 수업용 모형 | 약&nbsp;8시간 | [바로&nbsp;보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/solar-system/) |
 <!-- works:all:end -->
