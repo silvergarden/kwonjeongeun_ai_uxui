@@ -1,12 +1,14 @@
-# works.json이 바뀌면 README와 사이트 첫 화면(index.html)의 작업 목록을 자동으로 다시 만든다.
+# 작업 목록을 자동으로 맞춘다.
+# - works.json이 바뀌면: works.json 기준으로 README와 사이트 첫 화면(index.html)을 다시 만든다.
+# - README만 손으로 고치면: 고친 글을 works.json에 옮기고, 사이트 첫 화면도 같이 바꾼다.
 name: 작업 목록 자동 갱신
 
 on:
   push:
     branches: [main]
-    paths: ['works.json', 'scripts/build_home.py', '.github/workflows/build-home.yml']
+    paths: ['works.json', 'README.md', 'scripts/build_home.py', '.github/workflows/build-home.yml']
   pull_request:
-    paths: ['works.json', 'scripts/build_home.py', '.github/workflows/build-home.yml']
+    paths: ['works.json', 'README.md', 'scripts/build_home.py', '.github/workflows/build-home.yml']
   workflow_dispatch:
 
 permissions:
@@ -17,22 +19,31 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      # PR에서는 works.json에 오류가 없는지만 확인한다
-      - name: works.json 점검
+      # PR에서는 오류가 없는지만 확인한다
+      - name: 작업 목록 점검
         if: github.event_name == 'pull_request'
-        run: python3 scripts/build_home.py --check || python3 scripts/build_home.py
-      # main에서는 README와 index.html을 다시 만들고, 바뀐 것이 있으면 커밋한다
-      - name: README와 첫 화면 다시 만들기
+        run: python3 scripts/build_home.py --from-readme
+      - name: README·works.json·첫 화면 맞추기
         if: github.event_name != 'pull_request'
         run: |
-          python3 scripts/build_home.py
-          if [ -n "$(git status --porcelain README.md index.html)" ]; then
+          BEFORE="${{ github.event.before }}"
+          if [ "${{ github.event_name }}" = "push" ] && git cat-file -e "$BEFORE" 2>/dev/null \
+             && git diff --quiet "$BEFORE" HEAD -- works.json; then
+            echo "works.json은 그대로, README를 손으로 고친 것으로 보고 README 내용을 옮깁니다"
+            python3 scripts/build_home.py --from-readme
+          else
+            echo "works.json 기준으로 다시 만듭니다"
+            python3 scripts/build_home.py
+          fi
+          if [ -n "$(git status --porcelain README.md index.html works.json)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add README.md index.html
-            git commit -m "works.json에 맞춰 README와 첫 화면 작업 목록 갱신"
+            git add README.md index.html works.json
+            git commit -m "작업 목록 자동 맞춤 (README·works.json·첫 화면)"
             git push
           fi
