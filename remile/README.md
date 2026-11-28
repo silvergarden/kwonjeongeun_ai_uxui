@@ -1,6 +1,6 @@
-# 리마일 (REMILE) v3.0 프로토타입
+# REMILE v3.0 프로토타입
 
-![리마일 v3.0 시연](Remile-v3.0.gif)
+![REMILE v3.0 시연](Remile-v3.0.gif)
 
 Claude(Fable 5.2, Opus 5.5)와 대화하며 만든 캠퍼스 분리배출 보상 앱 프로토타입입니다. 코드는 직접 쓰지 않았습니다.
 
