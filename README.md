@@ -9,6 +9,16 @@ UX/UI 디자이너 권정은의 바이브코딩 작업 모음입니다. AI와 �
 가장 최근에 만든 작업 3개입니다.
 
 <!-- works:latest:start -->
+### 리마일 (REMILE) v3.0 프로토타입 (2026.11.29)
+
+캠퍼스를 걷는 김에 쓰레기를 제대로 버리고 마일리지를 받는 앱의 개선안 프로토타입입니다. 버릴 쓰레기를 비추고, 맞는 수거함까지 걸어가, 사진 한 장으로 인증합니다.
+
+내가 한 일: 대학 수업 팀 멘토링 · 개선 방향 기획 · PRD · 디자인 시스템 · 유니버설 디자인
+
+[바로 보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/remile/) · [작업 설명](remile/) · [PRD](remile/PRD.md) · [디자인 시스템](remile/DESIGN.md)
+
+![리마일 v3.0 시연: 시작 화면에서 지도로 들어가 가까운 수거함을 찾는 화면](remile/Remile-v3.0.gif)
+
 ### CampusFlow v3.0 프로토타입 (2026.11.27)
 
 대학생용 플래너 CampusFlow의 개선안 프로토타입입니다. 강의계획서를 붙여 넣으면 일정이 들어가고, 일정이 바뀌면 말 한마디로 공부 계획을 다시 맞춥니다.
@@ -28,16 +38,6 @@ UX/UI 디자이너 권정은의 바이브코딩 작업 모음입니다. AI와 �
 [바로 보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/room-tour/) · [작업 설명](room-tour/) · [디자인 시스템](room-tour/DESIGN.md)
 
 ![우리 집 3D 룸 투어 시연: 위에서 내려다본 집 모형](room-tour/%28Fable%29%20room-tour-v1.0.gif)
-
-### 태양계 3D 모형 (2026.11.13)
-
-행성이 실제 궤도 요소대로 공전하고, 천체를 누르면 정보 카드와 탐구 질문이 나오는 초등 6학년~중학생 과학 수업용 모형입니다.
-
-내가 한 일: 기획 · 디자인 시스템과 유니버설 디자인 기준 · 85개 항목 자동 점검
-
-[바로 보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/solar-system/) · [작업 설명](solar-system/) · [디자인 시스템](solar-system/DESIGN.md)
-
-![태양계 3D 모형 시연: 행성이 궤도를 따라 도는 모습](solar-system/3D-Solar-System-v1.0.gif)
 <!-- works:latest:end -->
 
 ## 전체 작업
@@ -47,6 +47,7 @@ UX/UI 디자이너 권정은의 바이브코딩 작업 모음입니다. AI와 �
 <!-- works:all:start -->
 | 날짜 | 작업 | 한 줄 설명 | 작업 시간 | 링크 |
 |---|---|---|---|---|
+| 2026.11.29 | [리마일 (REMILE) v3.0 프로토타입](remile/) | 캠퍼스 분리배출 보상 앱 개선안 | 약&nbsp;15시간 | [바로&nbsp;보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/remile/) |
 | 2026.11.27 | [CampusFlow v3.0 프로토타입](campusflow/) | 대학생용 플래너 개선안 | 약&nbsp;12시간 | [바로&nbsp;보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/campusflow/) |
 | 2026.11.17 | [우리 집 3D 룸 투어](room-tour/) | 평면도로 세운 집을 걸어서 둘러보는 3D 투어 | 약&nbsp;10시간 | [바로&nbsp;보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/room-tour/) |
 | 2026.11.13 | [태양계 3D 모형](solar-system/) | 초등 6학년~중학생 과학 수업용 모형 | 약&nbsp;8시간 | [바로&nbsp;보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/solar-system/) |
