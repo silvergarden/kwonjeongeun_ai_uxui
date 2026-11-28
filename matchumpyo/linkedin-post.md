@@ -32,6 +32,6 @@
 
 ![맞춤표 v5.0 프로토타입 시연 영상](%28Fable%2BOpus%29%20Matchumpyo-v5.0.gif)
 
-[전체 영상(MP4, 51초)](%28Fable%2BOpus%29%20Matchumpyo-v5.0.mp4)
+[전체 영상(MP4, 50초)](%28Fable%2BOpus%29%20Matchumpyo-v5.0.mp4)
 
 https://claude.ai/artifact/PS6euc7hXvELSAVoubkNQk

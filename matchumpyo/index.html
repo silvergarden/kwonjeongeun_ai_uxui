@@ -234,9 +234,13 @@ select{appearance:none;-webkit-appearance:none;padding:0 44px 0 16px;cursor:poin
 .grid-empty.intake textarea{width:100%;min-height:132px;resize:vertical;text-align:left}
 .linkbtn{all:unset;cursor:pointer;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .linkbtn:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:4px}
-.dlg .confirm{margin:0;width:100%;overflow:clip}
+.dlg .confirm{margin:0;width:100%}
 .dlg>*{flex-shrink:0}
-.dlg .confirm .cf{position:sticky;bottom:-32px;background:var(--card);border-top:1px solid var(--line);z-index:1}
+.dlg:has(>.confirm){overflow:hidden}
+.dlg>.confirm{flex:0 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.dlg>.confirm .cbody{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.dlg>.confirm .cf{flex:none;border-top:1px solid var(--line);background:var(--card)}
+.dlg>.confirm .cbody>.ch:first-child{position:sticky;top:0;z-index:1}
 .confirm .ch.sub{border-top:1px solid var(--line)}
 .confirm .ci.kid{padding-left:56px;background:#FBFBF9}
 .confirm .ci.plan{align-items:flex-start}.confirm .ci.plan>.cb,.confirm .ci.plan>.badge{margin-top:2px}
@@ -659,8 +663,8 @@ function confirmHtml(m,i,noEdit){const n=m.items.filter(x=>x.on).length,src=m.so
       <div class="ci plan"><input type="checkbox" class="cb" id="ci-${i}-${pj}" data-act="ci" data-i="${i}" data-j="${pj}" ${p.on?"checked":""} aria-label="공부 계획 만들기 선택"><span class="badge gray">계획</span><div class="grow"><b>공부 계획 만들기</b><div class="muted small">${use.length?`마감 ${use.length}건의 공부 시간 ${h}시간을 평일 ${S.settings.from}~${S.settings.to}시 빈 시간에 넣어요 · 하루 ${S.settings.dayMax}시간까지`:"공부 시간을 넣을 마감을 골라 주세요."}</div>
         ${dl.length?`<div class="hrs"><span class="muted small">예상 공부 시간은 제가 잡은 값이에요. 바꿀 수 있어요.</span>${dl.map(([x,j])=>`<label class="hr ${x.on?"":"off"}"><span>${esc(x.title)}</span><select data-act="ci-hours" data-i="${i}" data-j="${j}" aria-label="${esc(x.title)} 예상 공부 시간" ${x.on?"":"disabled"}>${[1,2,3,4,5,6,8,10].map(v=>`<option value="${v}" ${+x.data.hours===v?"selected":""}>${v}시간</option>`).join("")}</select></label>`).join("")}</div>`:""}</div></div>`}
   else{head=m.items.some(x=>x.type==="시간")?"공부 시간대를 바꿀까요?":m.items.every(x=>x.type==="계획")?"공부 계획을 다시 맞출까요?":`반영할 일정 ${m.items.length}건을 찾았어요`;body=m.items.map(row).join("")}
-  return `<div class="confirm"><div class="ch"><span>${head}</span>${src}</div>
-        ${body}
+  return `<div class="confirm"><div class="cbody"><div class="ch"><span>${head}</span>${src}</div>
+        ${body}</div>
         <div class="cf"><button class="btn secondary" data-act="confirm-cancel" data-i="${i}">취소</button><button class="btn primary" data-act="confirm-apply" data-i="${i}" ${n?"":"disabled"}>선택한 ${n}건 반영</button></div></div>`}
 function vAssistant(){
   const msgs=S.chat.map((m,i)=>{
@@ -747,7 +751,7 @@ function vPrefs(){
 /* ---------- 대화 상자 ---------- */
 function open(d){dialog=d;renderDialog();const f=$("#layer [autofocus]")||$("#layer input,#layer textarea,#layer button");if(f)f.focus()}
 function close(){closeDp();dialog=null;renderDialog()}
-function renderDialog(){
+function renderDialog(){const _sb=document.querySelector("#layer .cbody"),_st=_sb?_sb.scrollTop:0;queueMicrotask(()=>{const n=document.querySelector("#layer .cbody");if(n&&_st)n.scrollTop=_st});
   const L=$("#layer");if(!dialog){L.innerHTML="";return}
   const d=dialog;let h="";
   const f=(id,label,html)=>`<div><label class="label" for="${id}">${label}</label>${html}</div>`;
