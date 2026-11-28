@@ -17,23 +17,35 @@
       "gif": "(Fable+Opus) Remile-v3.0.gif",
       "gifAlt": "REMILE v3.0 시연: 시작 화면에서 지도로 들어가 가까운 수거함을 찾는 화면",
       "docs": [
-        {"label": "PRD", "file": "PRD.md"},
-        {"label": "디자인 시스템", "file": "DESIGN.md"}
+        {
+          "label": "PRD",
+          "file": "PRD.md"
+        },
+        {
+          "label": "디자인 시스템",
+          "file": "DESIGN.md"
+        }
       ]
     },
     {
       "folder": "campusflow",
       "title": "CampusFlow v3.0 프로토타입",
       "date": "2026-11-27",
-      "summary": "대학생 플래너 CampusFlow의 개선안 프로토타입입니다. 강의계획서를 붙여 넣으면 일정이 들어가고, 일정이 바뀌면 말 한마디로 공부 계획을 다시 맞춥니다.",
+      "summary": "대학생 플래너 CampusFlow의 웹 개선안 프로토타입입니다. 강의계획서를 붙여 넣으면 일정이 들어가고, 일정이 바뀌면 말 한마디로 공부 계획을 다시 맞춥니다.",
       "oneLine": "대학생용 플래너 개선안",
       "hours": "약 12시간",
       "roles": "대학 수업 팀 멘토링 · 개선 방향 기획 · PRD · 디자인 시스템 · 유니버설 디자인",
       "gif": "CampusFlow-v3.0.gif",
       "gifAlt": "CampusFlow v3.0 시연: AI 도우미에게 강의 일정을 넣는 화면",
       "docs": [
-        {"label": "PRD", "file": "PRD.md"},
-        {"label": "디자인 시스템", "file": "DESIGN.md"}
+        {
+          "label": "PRD",
+          "file": "PRD.md"
+        },
+        {
+          "label": "디자인 시스템",
+          "file": "DESIGN.md"
+        }
       ]
     },
     {
@@ -47,7 +59,10 @@
       "gif": "(Fable) room-tour-v1.0.gif",
       "gifAlt": "우리 집 3D 룸 투어 시연: 위에서 내려다본 집 모형",
       "docs": [
-        {"label": "디자인 시스템", "file": "DESIGN.md"}
+        {
+          "label": "디자인 시스템",
+          "file": "DESIGN.md"
+        }
       ]
     },
     {
@@ -61,7 +76,10 @@
       "gif": "3D-Solar-System-v1.0.gif",
       "gifAlt": "태양계 3D 모형 시연: 행성이 궤도를 따라 도는 모습",
       "docs": [
-        {"label": "디자인 시스템", "file": "DESIGN.md"}
+        {
+          "label": "디자인 시스템",
+          "file": "DESIGN.md"
+        }
       ]
     }
   ]
