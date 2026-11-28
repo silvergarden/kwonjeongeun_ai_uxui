@@ -18,7 +18,7 @@ UX/UI 디자이너 권정은의 바이브코딩 작업 모음입니다. AI와 �
 
 [바로 보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/remile/) · [작업 설명](remile/) · [PRD](remile/PRD.md) · [디자인 시스템](remile/DESIGN.md)
 
-![REMILE v3.0 시연: 시작 화면에서 지도로 들어가 가까운 수거함을 찾는 화면](remile/Remile-v3.0.gif)
+![REMILE v3.0 시연: 시작 화면에서 지도로 들어가 가까운 수거함을 찾는 화면](remile/%28Fable%2BOpus%29%20Remile-v3.0.gif)
 
 ### CampusFlow v3.0 프로토타입 (2026.11.27)
 
