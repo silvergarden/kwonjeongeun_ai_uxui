@@ -226,7 +226,9 @@ select{appearance:none;-webkit-appearance:none;padding:0 44px 0 16px;cursor:poin
 .grid-empty.intake textarea{width:100%;min-height:132px;resize:vertical;text-align:left}
 .linkbtn{all:unset;cursor:pointer;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .linkbtn:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:4px}
-.dlg .confirm{margin:0;width:100%}
+.dlg .confirm{margin:0;width:100%;overflow:clip}
+.dlg>*{flex-shrink:0}
+.dlg .confirm .cf{position:sticky;bottom:-32px;background:var(--card);border-top:1px solid var(--line);z-index:1}
 .confirm .ch.sub{border-top:1px solid var(--line)}
 .confirm .ci.plan{align-items:flex-start}.confirm .ci.plan>.cb,.confirm .ci.plan>.badge{margin-top:2px}
 .hrs{display:grid;gap:8px;margin-top:12px}
