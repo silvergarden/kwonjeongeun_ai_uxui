@@ -803,7 +803,7 @@ const SAMPLE={
 요일: 화 목
 시간: 10:00~12:00
 학점: 3
-과제: 소켓 프로그래밍 실습 / ${r(4)}
+과제: 소켓 프로그래밍 실습 / ${r(7)}
 
 강의명: 선형대수
 교수: ***
@@ -820,7 +820,7 @@ const SAMPLE={
 요일: 금
 시간: 10:00~12:00
 학점: 2
-과제: 영어 에세이 초안 / ${r(4)}`},
+과제: 영어 에세이 초안 / ${r(8)}`},
  notice:()=>`${(S.courses[0]||{name:"자료구조"}).name} 다음 수업 휴강이래`,missed:()=>"이번 주 공부 못 했어. 다시 맞춰 줘",evening:()=>"저녁에만 공부할래"};
 function nextClass(c){for(let i=1;i<=14;i++){const d=addDays(TODAY(),i);if(c.days.includes(d.getDay()))return ymd(d)}return null}
 function understand(text){
