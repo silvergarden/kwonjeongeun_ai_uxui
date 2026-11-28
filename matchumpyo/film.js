@@ -7,10 +7,17 @@ const {chromium}=require('playwright');const C=require('./common');const fs=requ
  p.on('pageerror',e=>console.log('ERR',e.message));
  await p.addInitScript(()=>{const wait=ms=>new Promise(r=>setTimeout(r,ms));
   const f=async()=>{await wait(700);return {text:"중요도가 높고 마감이 가까운 자료구조부터 넣었어요. 나머지 과목은 남은 평일 빈 시간에 이어서 넣었어요."}};
-  f.json=async(q)=>{await wait(900);return {reply:"강의계획서에서 강의 1개와 마감 2건을 찾고, 공부 계획도 준비했어요. 확인하고 반영해 주세요.",source:"강의계획서 · 자료구조",items:[
-   {type:"강의",name:"자료구조",days:[1,3],start:9,end:11,room:"공학관 201호",credits:3},
-   {type:"과제",title:"연결 리스트 구현 과제",course:"자료구조",date:"2026-11-26",hours:3},
-   {type:"시험",title:"중간고사",course:"자료구조",date:"2026-12-01",hours:5}]}};
+  f.json=async(q)=>{await wait(900);return {reply:"강의계획서에서 4과목의 강의 4개와 과제 4건, 시험 2건을 찾고, 공부 계획도 준비했어요. 확인하고 반영해 주세요.",source:"강의계획서 · 4과목",items:[
+   {type:"강의",name:"인공지능개론",days:[1,3],start:9,end:11,room:"공학관 301호",credits:3},
+   {type:"과제",title:"탐색 알고리즘 보고서",course:"인공지능개론",date:"2026-11-26",hours:3},
+   {type:"시험",title:"중간고사",course:"인공지능개론",date:"2026-12-02",hours:5},
+   {type:"강의",name:"컴퓨터 네트워크",days:[2,4],start:10,end:12,room:"공학관 405호",credits:3},
+   {type:"과제",title:"소켓 프로그래밍 실습",course:"컴퓨터 네트워크",date:"2026-11-30",hours:3},
+   {type:"강의",name:"선형대수",days:[1,3],start:13,end:15,room:"자연관 112호",credits:3},
+   {type:"과제",title:"행렬 문제 풀이",course:"선형대수",date:"2026-11-25",hours:3},
+   {type:"시험",title:"기말고사",course:"선형대수",date:"2026-12-04",hours:5},
+   {type:"강의",name:"대학 영어",days:[5],start:10,end:12,room:"인문관 207호",credits:2},
+   {type:"과제",title:"영어 에세이 초안",course:"대학 영어",date:"2026-12-01",hours:3}]}};
   f.limits=async()=>({images:true});window.claude={use:async()=>f}});
 
  await p.goto('file://'+require('path').resolve(__dirname,'stage.html'));
@@ -20,6 +27,7 @@ const {chromium}=require('playwright');const C=require('./common');const fs=requ
  await fr.addStyleTag({content:C.fontCss()+`
  #fcur{position:fixed;z-index:99999;left:0;top:0;width:40px;height:40px;pointer-events:none;transform:translate(680px,520px)}
  #fring{position:fixed;inset:0;z-index:99996;pointer-events:none}
+ #proto{display:none!important}
  .frip{position:fixed;z-index:99997;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;background:rgba(255,198,41,.5);pointer-events:none;animation:frip .5s ease-out forwards}
  @keyframes frip{from{transform:scale(.3);opacity:1}to{transform:scale(1.5);opacity:0}}`});
  await fr.evaluate(([IW,IH])=>{
@@ -61,18 +69,15 @@ const {chromium}=require('playwright');const C=require('./common');const fs=requ
  const t0=Date.now();const mark=l=>console.log(l,((Date.now()-t0)/1000).toFixed(1));
  await W(900);
  // TASK 1 시작하기
- await step('TASK 1 · 1/3','첫 화면에<br>붙여 넣어요','자료구조 강의계획서',1,0);
- await zoom('.intake',1.45);await ck('#intake',{after:200});await fr.fill('#intake',C.SYL);await fr.evaluate(()=>{const e=document.querySelector('#intake');e.dispatchEvent(new Event('input',{bubbles:true}))});await W(900);
+ await step('TASK 1 · 1/3','첫 화면에<br>붙여 넣어요','4과목 강의계획서',1,0);
+ await zoom('.intake',1.45);await ck('[data-act=quick][data-q=syllabus]',{after:1300});
  await ck('#intake-send',{after:200});await unzoom();await W(900);
  await step('TASK 1 · 2/3','찾은 것과<br>제안을 나눠 봐요','공부 계획은 앱이 제안해요',1,0);
- await zoom('.dlg .confirm',1.3);await circ('.dlg .ch.sub',{pad:8,padY:10,after:700});
+ await W(600);await fr.evaluate(()=>{const d=document.querySelector('.dlg');d.scrollTo({top:d.scrollHeight*0.42,behavior:'smooth'})});await W(1100);await recal();await zoom('.dlg .ch.sub',1.4);await circ('.dlg .ch.sub',{pad:8,padY:10,after:400});await fr.evaluate(()=>{const d=document.querySelector('.dlg');d.scrollTo({top:d.scrollHeight,behavior:'smooth'})});await W(1000);await recal();await zoom('.dlg .hrs',1.4);await circ('.dlg .hrs',{pad:8,padY:8,after:500});await unzoom();
  await step('TASK 1 · 2/3','확인 한 번에<br>넣어요','공부 시간은 바꿀 수 있어요',1,0);
- await mv('.dlg [data-act=confirm-apply]');await W(1000);await press();await W(250);await unzoom();
+ await mv('.dlg [data-act=confirm-apply]');await W(900);await press();await W(250);
  await step('TASK 1 · 3/3','새로 들어온 것이<br>반짝여요','시간표로 바로 돌아와요',1,0);
  await circ('.blk.study.fresh',{pad:10,after:900});mark('t1');
- // 이어서
- await step('이어서','나머지 강의도<br>넣었어요','같은 방법으로 3과목 더',0,1);
- await W(300);await fr.evaluate(C.REST);await fr.evaluate(()=>{resync();render()});await W(1500);mark('jump');
  // TASK 2 오늘 하기
  await step('TASK 2 · 1/2','오늘 할 일이<br>보여요','열자마자 5초 안에',2,1);
  await zoom('.today-c',1.6);await circ('.today-c .trow.study',{pad:6,after:300});
@@ -80,7 +85,7 @@ const {chromium}=require('playwright');const C=require('./common');const fs=requ
  await ck('.today-c .trow.study input',{after:1100});await unzoom();mark('t2');
  // 이틀 뒤
  await step('이틀 뒤','화요일 공부를<br>놓쳤어요','수요일 아침',0,2);
- await fr.evaluate(()=>{for(const b of S.blocks)if(b.date==='2026-11-23')b.done=true;save()});
+ await fr.evaluate(()=>{for(const b of S.blocks)if(b.date==='2026-11-23')b.done=true;save()});console.log('tue',await fr.evaluate(()=>S.blocks.filter(b=>b.date==='2026-11-24').map(b=>b.title+' '+b.start).join(', ')));
  await p.clock.setSystemTime(new Date('2026-11-25T09:30:00+09:00'));await fr.evaluate(()=>render());await W(500);
  await circ('.dh.today',{pad:12,padY:10,after:300});mark('wed');
  // TASK 3 바뀌면 맞추기
