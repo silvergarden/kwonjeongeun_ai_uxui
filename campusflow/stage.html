@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><title>CampusFlow v3.0 영상 무대</title>
+<html lang="ko"><head><meta charset="utf-8"><title>맞춤표 v5.0 영상 무대</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:1920px;height:1080px;overflow:hidden;background:#F1F1EE;color:#191919;font-family:"Noto Sans KR",sans-serif;-webkit-font-smoothing:antialiased}
@@ -12,10 +12,10 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#F1F1EE;color:#1
 #bar b{width:11px;height:11px;border-radius:50%;background:#4A4A47}
 #bar span{position:absolute;left:0;right:0;text-align:center;color:#B9B9B4;font-size:15px;font-weight:500;letter-spacing:.02em}
 #scr{width:980px;height:735px;overflow:hidden;border-radius:0 0 17px 17px;background:#fff}
-#appf{width:1360px;height:1020px;border:0;transform:scale(.72059);transform-origin:0 0;display:block}
+#appf{width:1520px;height:1140px;border:0;transform:scale(.64474);transform-origin:0 0;display:block;transition:transform .7s cubic-bezier(.4,0,.2,1)}
 #right{position:absolute;left:1516px;top:0;width:380px;height:1080px;display:flex;flex-direction:column;justify-content:center}
 #right h2{font-size:26px;font-weight:500;color:#6E6E6A;margin-bottom:30px}
-.tk{display:flex;align-items:flex-start;gap:16px;height:74px;margin-bottom:10px;font-size:22px;line-height:44px;white-space:nowrap;color:#B4B4AF;font-weight:400;transition:color .3s}
+.tk{display:flex;align-items:flex-start;gap:16px;height:74px;margin-bottom:10px;font-size:26px;line-height:44px;white-space:nowrap;color:#B4B4AF;font-weight:400;transition:color .3s}
 .tk i{flex:none;width:44px;height:44px;border-radius:50%;border:2.5px solid #C9C9C4;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:20px;color:#B4B4AF;transition:all .3s}
 .tk b{display:block;font-weight:inherit}
 .tk small{display:block;font-size:19px;line-height:1.2;font-weight:400;color:#6E6E6A;margin-top:-2px;opacity:0;transition:opacity .3s}
@@ -33,12 +33,11 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#F1F1EE;color:#1
 </style></head>
 <body>
 <div id="left"><div id="chip"></div><div id="head"></div><div id="sub"></div></div>
-<div id="dev"><div id="bar"><b></b><b></b><b></b><span>CampusFlow</span></div><div id="scr"><iframe id="appf" name="app" src="index.html"></iframe></div></div>
+<div id="dev"><div id="bar"><b></b><b></b><b></b><span>맞춤표</span></div><div id="scr"><iframe id="appf" name="app" src="index.html"></iframe></div></div>
 <div id="right"><h2>주요 Task</h2>
- <div class="tk"><i>1</i><div><b>공지·강의계획서로 일정 넣기</b><small>붙여 넣기만 하면 들어가요</small></div></div>
- <div class="tk"><i>2</i><div><b>우선순위로 공부 계획 만들기</b><small>중요도만 고르면 만들어져요</small></div></div>
- <div class="tk"><i>3</i><div><b>이번 주 일정 확인하기</b><small>열자마자 보여요</small></div></div>
- <div class="tk"><i>4</i><div><b>바뀐 일정에 다시 맞추기</b><small>말 한마디로 다시 맞춰요</small></div></div>
+ <div class="tk"><i>1</i><div><b>시작하기</b><small>첫 화면에 붙여 넣고 확인 한 번</small></div></div>
+ <div class="tk"><i>2</i><div><b>오늘 하기</b><small>열면 보이고, 끝내면 체크해요</small></div></div>
+ <div class="tk"><i>3</i><div><b>바뀌면 맞추기</b><small>앱이 먼저 물어봐요</small></div></div>
 </div>
 <div id="strip" class="story"></div>
 <script>
@@ -50,6 +49,7 @@ window.__step=(chip,head,sub,cur,done)=>{
   document.querySelectorAll('.tk').forEach((e,i)=>{e.className='tk'+(i<done?' done':(i+1===cur?' cur':''))});
 };
 // 아래 띠: 말하는 한 문장만. task=노랑(Task의 약속), story=검정(이야기)
+window.__zoom=(cx,cy,k)=>{const f=document.getElementById('appf'),b=.64474;if(!k){f.style.transform=`scale(${b})`;return}const sc=b*k,W=980,H=735;let tx=W/2-cx*sc,ty=H/2-cy*sc;tx=Math.min(0,Math.max(W-1520*sc,tx));ty=Math.min(0,Math.max(H-1140*sc,ty));f.style.transform=`translate(${tx}px,${ty}px) scale(${sc})`};
 window.__strip=(kind,text)=>{
   const S=$('#strip');[...S.children].forEach(c=>c.style.opacity=0);
   setTimeout(()=>{S.className=kind;S.innerHTML=`<span>${text}</span>`},200);
