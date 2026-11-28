@@ -72,7 +72,7 @@ Claude(Fable 5.2, Opus 5.5)와 대화하며 만든 대학생용 주간 플래너
 | `PRD.md` | 한 줄 정의, 풀려는 문제, 주요 Task와 성공 기준, 화면별 기능 요구사항, 알려진 한계 |
 | `DESIGN.md` | 정체성, 주요 Task, 색, 서체, 버튼 위계, 문구 규칙, 카드와 확인 창 규칙 |
 | `before-home.png`, `after-home.png` | 기존 첫 화면과 v5.0 첫 화면 |
-| `(Fable+Opus) Matchumpyo-v5.0.mp4`, `(Fable+Opus) Matchumpyo-v5.0.gif` | 시연 영상(51초, 소리 없음, 실제 속도)과 앞부분 18초 미리 보기 GIF |
+| `(Fable+Opus) Matchumpyo-v5.0.mp4`, `(Fable+Opus) Matchumpyo-v5.0.gif` | 시연 영상(50초, 소리 없음, 실제 속도)과 앞부분 18초 미리 보기 GIF |
 | `film.js`, `stage.html`, `common.js` | 영상을 찍은 스크립트와 무대 화면. 무대 안에 `index.html`을 띄우고 헤드리스 크롬으로 조작하며 녹화합니다. 작업 환경에 맞춰져 있어 그대로는 실행되지 않습니다. |
 | `linkedin-post.md` | 작업 후기 |
 
