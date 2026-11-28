@@ -48,6 +48,8 @@ button{cursor:pointer}
 .proto-h{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .proto b{font-size:12px;display:inline}
 .proto p{margin:4px 0 0}
+.proto .link{all:unset;cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-size:12px;color:var(--ink)}.proto .link:focus-visible{outline:3px solid var(--focus);border-radius:4px}
+.proto-btn{margin-top:8px;width:100%;height:36px!important;font-size:13px!important}
 .ai{display:inline-flex;align-items:center;gap:6px;font-weight:500;white-space:nowrap}
 .ai svg{width:16px;height:16px;flex:none;color:var(--input-border);overflow:visible}
 .ai.on{color:var(--ink)}
@@ -299,9 +301,9 @@ select{appearance:none;-webkit-appearance:none;padding:0 44px 0 16px;cursor:poin
 <body>
 <div class="app">
   <aside class="side">
-    <button class="brand" data-act="go" data-v="timetable" aria-label="맞춤표 내 시간표로 가기"><svg class="mark" viewBox="0 0 30 30" aria-hidden="true"><circle cx="11" cy="12" r="10" fill="#0155BF"/><circle cx="19" cy="18" r="10" fill="#FFCE52"/></svg><b>맞춤표</b><span class="tag">대학생 주간 플래너</span></button>
+    <button class="brand" data-act="reset-all" aria-label="맞춤표, 처음부터 다시 시작하기" title="처음부터 다시 시작"><svg class="mark" viewBox="0 0 30 30" aria-hidden="true"><circle cx="11" cy="12" r="10" fill="#0155BF"/><circle cx="19" cy="18" r="10" fill="#FFCE52"/></svg><b>맞춤표</b><span class="tag">대학생 주간 플래너</span></button>
     <nav class="nav" id="nav" aria-label="메뉴"></nav>
-    <div class="side-foot"><b id="term"></b>조금 더 여유로운 대학 생활
+    <div class="side-foot"><b id="term"></b>조금 더 여유로운 대학 생활<div class="proto" id="proto"></div>
       </div>
   </aside>
   <main class="main">
@@ -324,7 +326,10 @@ const pd=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
 const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const monday=d=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());const w=(x.getDay()+6)%7;return addDays(x,-w)};
 const DOW=["일","월","화","수","목","금","토"];
-const TODAY=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
+let SHIFT=0;try{SHIFT=+localStorage.getItem("matchumpyo-v5-shift")||0}catch(e){}
+const TODAY=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate()+SHIFT)};
+/* 주말에는 다음 주 월요일을 기준으로 시간표를 보여 준다 */
+const FOCUS=()=>{const t=TODAY(),w=t.getDay();return w===6?addDays(t,2):w===0?addDays(t,1):t};
 const SEM_START=new Date(2026,7,31);
 const semWeek=d=>Math.floor((monday(d)-SEM_START)/(7*864e5))+1;
 const weekLabel=d=>{const w=semWeek(d);return w>=1&&w<=16?`2학기 ${w}주차`:"학기 외"};
@@ -379,7 +384,7 @@ function burst(){const [x,y]=lastXY;const b=document.createElement("div");b.clas
 /* ---------- 상태 ---------- */
 const KEY="matchumpyo-v5";
 function seed(){
-  const t=TODAY(), rel=n=>ymd(addDays(t,n)), mon=monday(t);
+  const t=FOCUS(), rel=n=>ymd(addDays(t,n)), mon=monday(t);
   return {
     courses:[
       {id:"c1",name:"자료구조",days:[1,3],start:9,end:11,room:"공학관 201호",credits:3,color:1},
@@ -414,8 +419,8 @@ let S;
 function load(){try{const r=localStorage.getItem(KEY);if(r){S=JSON.parse(r);if(!S.ui||!S.courses)throw 0;return}}catch(e){}S=blank()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 load();
-if(!S.ui.date)S.ui.date=ymd(TODAY());
 function setDate(d){S.ui.date=ymd(d);S.ui.week=ymd(monday(d));S.ui.month=ymd(new Date(d.getFullYear(),d.getMonth(),1));save()}
+setDate(FOCUS());
 let dialog=null, toastT=null, tick=null;
 let AI=null, aiBusy=false, planBusy=false, pendingImg=null;
 S.chat=S.chat.filter(m=>!m.pending);
@@ -484,6 +489,7 @@ function render(){
   closeDp();if(!VIEWS.some(x=>x[0]===S.ui.view))S.ui.view="timetable";S.ui.mode="week";S.ui.showStudy=true;S.settings=Object.assign({dayMax:3,avoid:[],auto:"ask"},S.settings);autoSync();const v=S.ui.view,t=TODAY();
   $("#nav").innerHTML=VIEWS.map(([k,l,i])=>`<button data-act="go" data-v="${k}" ${k===v?'aria-current="page"':""}>${k===v?icf(i):ic(i)}${l}</button>`).join("");
   $("#term").textContent=`${t.getFullYear()}년 · 2학기`;
+  $("#proto").innerHTML=`<div class="proto-h"><b>시연용 날짜</b>${SHIFT?`<button class="link" data-act="real-day">오늘로</button>`:""}</div><p>${t.getMonth()+1}월 ${t.getDate()}일 ${DOW[t.getDay()]}요일${SHIFT?` (${SHIFT}일 뒤)`:""}</p><p>공부를 체크하지 않고 날짜를 넘기면, 첫 화면이 못 한 공부를 물어봐요.</p><button class="btn secondary sm proto-btn" data-act="next-day">다음 날로 넘기기</button>`;
   $("#eyebrow").textContent=`${t.getFullYear()}년 ${t.getMonth()+1}월 ${t.getDate()}일 ${DOW[t.getDay()]}요일 · ${weekLabel(t)}`;
   $("#motif").innerHTML=motif(v);$("#title").textContent=HEAD[v][0];$("#subtitle").textContent=statusLine(v);aiNote();
   const el=$("#view");const keep=v==="assistant"?null:el.scrollTop;
@@ -778,7 +784,41 @@ function derr(m){const e=$("#d-err");if(e){e.textContent=m;e.hidden=false}}
 
 /* ---------- AI 도우미 (규칙 기반) ---------- */
 const SAMPLE={
- syllabus:()=>`강의명: 인공지능개론\n교수: ***\n강의실: 공학관 301호\n요일: 목\n시간: 13:00~15:00\n학점: 3\n중간고사: ${ymd(addDays(TODAY(),10))}\n과제: 보고서 제출 / ${ymd(addDays(TODAY(),7))}`,
+ syllabus:()=>{const r=n=>ymd(addDays(FOCUS(),n));return `[2학기 강의계획서 4과목]
+
+강의명: 인공지능개론
+교수: ***
+강의실: 공학관 301호
+요일: 월 수
+시간: 09:00~11:00
+학점: 3
+과제: 탐색 알고리즘 보고서 / ${r(3)}
+중간고사: ${r(9)}
+
+강의명: 컴퓨터 네트워크
+교수: ***
+강의실: 공학관 405호
+요일: 화 목
+시간: 10:00~12:00
+학점: 3
+과제: 소켓 프로그래밍 실습 / ${r(4)}
+
+강의명: 선형대수
+교수: ***
+강의실: 자연관 112호
+요일: 월 수
+시간: 13:00~15:00
+학점: 3
+과제: 행렬 문제 풀이 / ${r(2)}
+기말고사: ${r(11)}
+
+강의명: 대학 영어
+교수: ***
+강의실: 인문관 207호
+요일: 금
+시간: 10:00~12:00
+학점: 2
+과제: 영어 에세이 초안 / ${r(4)}`},
  notice:()=>`${(S.courses[0]||{name:"자료구조"}).name} 다음 수업 휴강이래`,missed:()=>"이번 주 공부 못 했어. 다시 맞춰 줘",evening:()=>"저녁에만 공부할래"};
 function nextClass(c){for(let i=1;i<=14;i++){const d=addDays(TODAY(),i);if(c.days.includes(d.getDay()))return ymd(d)}return null}
 function understand(text){
@@ -789,16 +829,18 @@ function understand(text){
   if(!get("강의명")&&/다시\s*(짜|맞춰|맞추|잡아)|못\s*했|밀렸/.test(text)){
     if(!S.blocks.length&&!pending().length)return{reply:"아직 다시 맞출 공부 계획이 없어요."};
     return{reply:"공부 계획을 다시 맞출게요. 아래 내용을 확인해 주세요.",source:"다시 맞추기",items:[planItem([])]}}
-  const items=[];
-  const name=get("강의명");
-  if(name){
+  const segs=text.split(/(?=강의명\s*[:：])/).filter(x=>/강의명\s*[:：]/.test(x));
+  if(segs.length){const items=[],names=[];
+   for(const seg of segs){const get=k=>{const m=seg.match(new RegExp(k+"\\s*[:：]\\s*(.+)"));return m?m[1].trim():null};const name=get("강의명");if(!name)continue;names.push(name);
+
     const days=(get("요일")||"").split("").map(ch=>DOW.indexOf(ch)).filter(n=>n>=1&&n<=5);
     const tm=(get("시간")||"").match(/(\d{1,2}):?\d*\s*[~\-–]\s*(\d{1,2})/);
     const room=get("강의실")||"",credits=parseInt(get("학점"))||3,prof=get("교수");
     if(days.length&&tm)items.push({type:"강의",on:true,title:name,desc:`${days.map(n=>DOW[n]).join("·")} ${pad(+tm[1])}:00~${pad(+tm[2])}:00 · ${room||"강의실 미정"} · ${credits}학점${prof?" · "+prof:""}`,data:{name,days,start:+tm[1],end:+tm[2],room,credits}});
     const hw=get("과제");if(hw){const m=hw.match(/(.+?)\s*\/\s*(\d{4}-\d{2}-\d{2})/);if(m)items.push({type:"과제",on:true,title:m[1].trim(),desc:`${m[2]} 마감`,data:{course:name,kind:"과제",date:m[2],hours:3}})}
     for(const [k,label] of [["중간고사","중간고사"],["기말고사","기말고사"]]){const v=get(k);const m=v&&v.match(/\d{4}-\d{2}-\d{2}/);if(m)items.push({type:"시험",on:true,title:label,desc:m[0],data:{course:name,kind:"시험",date:m[0],hours:5}})}
-    if(items.length)return{reply:"강의계획서에서 강의 정보와 날짜가 명확한 일정을 정리했어요. 아래 내용을 검토하고 반영해 주세요.",items,source:`강의계획서 · ${name}`};
+   }
+   if(items.length)return{reply:`강의계획서에서 ${names.length>1?names.length+"과목의 ":""}강의 정보와 날짜가 명확한 일정을 정리했어요. 아래 내용을 검토하고 반영해 주세요.`,items,source:`강의계획서 · ${names.length>1?names.length+"과목":names[0]}`};
   }
   if(/휴강/.test(text)){const c=S.courses.find(c=>text.includes(c.name));
     if(!c)return{reply:"어느 과목이 휴강인지 찾지 못했어요. 과목 이름을 함께 적어 주세요. 예: 자료구조 다음 수업 휴강이래"};
@@ -974,6 +1016,11 @@ document.addEventListener("click",e=>{
   const u=S.ui;
   switch(a){
    case "go":go(d.v);break;
+   case "reset-all":{CARD=null;UNDO=null;FRESH=null;if(dialog)close();SHIFT=0;try{localStorage.removeItem("matchumpyo-v5-shift")}catch(e){}
+     S=blank();setDate(FOCUS());S.ui.view="timetable";save();try{if(location.hash)history.replaceState(null,"",location.pathname+location.search)}catch(e){}render();toast("처음부터 시작해요");break}
+   case "next-day":{CARD=null;UNDO=null;do{SHIFT++}while([0,6].includes(TODAY().getDay()));try{localStorage.setItem("matchumpyo-v5-shift",SHIFT)}catch(e){}
+     S.autoSig=null;setDate(FOCUS());save();render();const t=TODAY();toast(`${t.getMonth()+1}월 ${t.getDate()}일 ${DOW[t.getDay()]}요일로 넘겼어요`);break}
+   case "real-day":{CARD=null;UNDO=null;SHIFT=0;try{localStorage.removeItem("matchumpyo-v5-shift")}catch(e){}S.autoSig=null;setDate(FOCUS());save();render();toast("실제 오늘로 돌아왔어요");break}
    case "home":close();S=blank();save();go("timetable");render();window.scrollTo(0,0);toast("처음 상태로 돌아왔어요","undo","처음 열었을 때의 빈 화면이에요");break;
    case "fill-sample":{const v=S.ui.view;S=seed();S.ui.view=v;save();render();toast("예시 데이터로 채웠어요");break}
    case "close":close();break;
@@ -981,7 +1028,7 @@ document.addEventListener("click",e=>{
    case "mode":u.mode=d.m;save();render();break;
    case "week":setDate(addDays(pd(u.date),7*d.n));render();break;
    case "month":{const c=pd(u.date),y=c.getFullYear(),mo=c.getMonth()+ +d.n,last=new Date(y,mo+1,0).getDate();setDate(new Date(y,mo,Math.min(c.getDate(),last)));render();break}
-   case "today":setDate(TODAY());render();break;
+   case "today":{const same=S.ui.week===ymd(monday(FOCUS()))&&S.ui.mode!=="month";setDate(FOCUS());render();if(same)toast([0,6].includes(TODAY().getDay())?"주말이라 다음 주를 보여 주고 있어요":"이번 주를 보고 있어요");break}
    case "show-study":u.showStudy=el.checked;save();render();break;
    case "course-add":open({type:"course",days:[]});break;
    case "course":open({type:"course-view",course:S.courses.find(c=>c.id===d.id),date:d.date});break;
