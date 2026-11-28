@@ -1,6 +1,6 @@
 # REMILE v3.0 프로토타입
 
-![REMILE v3.0 시연](Remile-v3.0.gif)
+![REMILE v3.0 시연](%28Fable%2BOpus%29%20Remile-v3.0.gif)
 
 Claude(Fable 5.2, Opus 5.5)와 대화하며 만든 캠퍼스 분리배출 보상 앱 프로토타입입니다. 코드는 직접 쓰지 않았습니다.
 
@@ -48,7 +48,7 @@ Claude(Fable 5.2, Opus 5.5)와 대화하며 만든 캠퍼스 분리배출 보상
 | `map.jpg`, `bottle.jpg`, `photo.jpg` | 지도 사진(흐리게 처리), 카메라 화면의 병 사진, 인증 사진 |
 | `PRD.md` | 제품 정의, 풀려는 문제, 주요 Task, 기능 요구 사항, 서비스 규칙, 팀이 정해야 하는 것을 정리한 요구 사항 문서 |
 | `DESIGN.md` | 색, 글자, 컴포넌트, 버튼 규칙, 움직임, 누구나 쓸 수 있게 한 기준을 정리한 디자인 시스템 문서 |
-| `Remile-v3.0.mp4`, `Remile-v3.0.gif` | 시연 영상(52초, 소리 없음). 앱을 켠 뒤 주요 Task 4개를 차례로 거칩니다. GIF는 앞부분 18초 미리 보기 |
+| `(Fable+Opus) Remile-v3.0.mp4`, `(Fable+Opus) Remile-v3.0.gif` | 시연 영상(52초, 소리 없음). 앱을 켠 뒤 주요 Task 4개를 차례로 거칩니다. GIF는 앞부분 18초 미리 보기 |
 
 ## 알아 둘 점
 
