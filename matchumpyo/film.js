@@ -73,7 +73,7 @@ const {chromium}=require('playwright');const C=require('./common');const fs=requ
  await zoom('.intake',1.45);await ck('[data-act=quick][data-q=syllabus]',{after:1300});
  await ck('#intake-send',{after:200});await unzoom();await W(900);
  await step('TASK 1 · 2/3','찾은 것과<br>제안을 나눠 봐요','공부 계획은 앱이 제안해요',1,0);
- await W(600);await fr.evaluate(()=>{const d=document.querySelector('.dlg');d.scrollTo({top:d.scrollHeight*0.42,behavior:'smooth'})});await W(1100);await recal();await zoom('.dlg .ch.sub',1.4);await circ('.dlg .ch.sub',{pad:8,padY:10,after:400});await fr.evaluate(()=>{const d=document.querySelector('.dlg');d.scrollTo({top:d.scrollHeight,behavior:'smooth'})});await W(1000);await recal();await zoom('.dlg .hrs',1.4);await circ('.dlg .hrs',{pad:8,padY:8,after:500});await unzoom();
+ await W(600);await fr.evaluate(()=>{const d=document.querySelector('.dlg .cbody');d.scrollTo({top:d.scrollHeight*0.42,behavior:'smooth'})});await W(1100);await recal();await zoom('.dlg .ch.sub',1.4);await circ('.dlg .ch.sub',{pad:8,padY:10,after:400});await fr.evaluate(()=>{const d=document.querySelector('.dlg .cbody');d.scrollTo({top:d.scrollHeight,behavior:'smooth'})});await W(1000);await recal();await zoom('.dlg .hrs',1.4);await circ('.dlg .hrs',{pad:8,padY:8,after:500});await unzoom();
  await step('TASK 1 · 2/3','확인 한 번에<br>넣어요','공부 시간은 바꿀 수 있어요',1,0);
  await mv('.dlg [data-act=confirm-apply]');await W(900);await press();await W(250);
  await step('TASK 1 · 3/3','새로 들어온 것이<br>반짝여요','시간표로 바로 돌아와요',1,0);
