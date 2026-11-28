@@ -24,7 +24,7 @@ UX/UI 디자이너 권정은의 바이브코딩 작업 모음입니다. AI와 �
 
 대학 수업 팀의 플래너 CampusFlow를 멘토링하며 만든 개선안입니다. 첫 화면에 강의계획서를 붙여 넣으면 강의, 마감, 공부 계획이 한 번에 들어가고, 못 한 공부가 있으면 앱이 먼저 묻고 그 자리에서 옮겨 줍니다.
 
-내가 한 일: 대학 수업 팀 멘토링 · 정체성과 주요 Task 정의 · PRD · 디자인 시스템 · 유니버설 디자인
+내가 한 일: 대학 수업 팀 멘토링 · 정체성과 주요 Task 정의 · PRD · 디자인 시스템 · 유니버설 디자인 · 사용성 평가
 
 [바로 보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/matchumpyo/) · [작업 설명](matchumpyo/) · [PRD](matchumpyo/PRD.md) · [디자인 시스템](matchumpyo/DESIGN.md)
 
