@@ -4,8 +4,11 @@
 - 전체 작업: 모든 작업을 최신순 표로
 
 각 파일의 <!-- works:latest:start --> ~ end, <!-- works:all:start --> ~ end 사이만 바꾸고 나머지는 건드리지 않는다.
-실행: python3 scripts/build_home.py          (파일을 고침)
-      python3 scripts/build_home.py --check  (고칠 것이 있으면 실패, 자동 점검용)
+실행: python3 scripts/build_home.py               (works.json 기준으로 README와 index.html을 고침)
+      python3 scripts/build_home.py --from-readme (README에서 직접 고친 글을 works.json에 먼저 옮긴 뒤 위와 같이 고침)
+      python3 scripts/build_home.py --check       (고칠 것이 있으면 실패, 자동 점검용)
+
+--from-readme가 옮기는 것: 최신 작업 카드의 제목·날짜·설명·내가 한 일, 전체 작업 표의 제목·날짜·한 줄 설명·작업 시간.
 """
 import html, json, os, re, sys
 from urllib.parse import quote
@@ -95,13 +98,82 @@ def put(text, name, body, path):
     pat = re.compile(re.escape(a) + r".*?" + re.escape(b), re.S)
     if len(pat.findall(text)) != 1:
         sys.exit("%s에 %s ~ %s 표시가 한 쌍 있어야 합니다" % (path, a, b))
-    # GitHub 편집 화면에서만 보이는 안내: 여기를 고쳐도 사이트에는 반영되지 않는다
-    note = ("<!-- 여기는 works.json으로 자동으로 만들어집니다. 여기를 고치면 사이트 첫 화면에는 반영되지 않고, 다음 갱신 때 덮어써집니다. works.json을 고치세요. -->"
+    # GitHub 편집 화면에서만 보이는 안내
+    note = ("<!-- 자동으로 맞춰지는 부분입니다. 카드의 제목·날짜·설명·내가 한 일, 표의 제목·날짜·한 줄 설명·작업 시간은 여기서 고쳐도 1~2분 뒤 사이트 첫 화면에 반영됩니다. 링크와 순서는 고치지 마세요. -->"
             if path.endswith(".md") else "")
     return pat.sub(lambda m: a + "\n" + (note + "\n" if note else "") + body + "\n" + b, text)
 
 
+def from_readme():
+    """README의 자동 부분에서 사람이 고친 글을 읽어 works.json에 옮긴다. 바뀐 칸 목록을 돌려준다."""
+    jp = os.path.join(ROOT, "works.json")
+    with open(jp, encoding="utf-8") as f:
+        data = json.load(f)
+    by = {w["folder"]: w for w in data["works"]}
+    with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as f:
+        text = f.read()
+
+    def section(name):
+        m = re.search(r"<!-- works:%s:start -->(.*?)<!-- works:%s:end -->" % (name, name), text, re.S)
+        return re.sub(r"<!--.*?-->", "", m.group(1), flags=re.S) if m else ""
+
+    def ymd(s):
+        m = re.fullmatch(r"\s*(\d{4})\.\s*(\d{1,2})\.\s*(\d{1,2})\.?\s*", s)
+        return "%s-%02d-%02d" % (m.group(1), int(m.group(2)), int(m.group(3))) if m else None
+
+    changes = []
+
+    orig = {f: dict(w) for f, w in by.items()}
+
+    def setv(w, k, v):
+        # 원래 works.json 값과 다를 때만 옮긴다. 카드와 표 중 한 곳만 고쳐도 고친 쪽이 이긴다.
+        v = v.strip()
+        if v and v != orig[w["folder"]].get(k) and w.get(k) != v:
+            changes.append("%s.%s" % (w["folder"], k)); w[k] = v
+
+    # 최신 작업 카드: ### 제목 (YYYY.MM.DD) / 설명 / 내가 한 일: ... / ... [작업 설명](폴더/)
+    for block in re.split(r"(?m)^### ", section("latest"))[1:]:
+        lines = [l.strip() for l in block.strip().split("\n")]
+        fm = re.search(r"\[작업 설명\]\(([^)/]+)/\)", block)
+        if not fm or fm.group(1) not in by:
+            continue
+        w = by[fm.group(1)]
+        hm = re.fullmatch(r"(.*?)\s*\(([^()]*)\)", lines[0])
+        if hm:
+            setv(w, "title", hm.group(1))
+            if ymd(hm.group(2)): setv(w, "date", ymd(hm.group(2)))
+        paras = [l for l in lines[1:] if l]
+        for l in paras:
+            if l.startswith("내가 한 일:"):
+                setv(w, "roles", l[len("내가 한 일:"):])
+        plain = [l for l in paras if not l.startswith(("내가 한 일:", "[", "!["))]
+        if plain:
+            setv(w, "summary", " ".join(plain))
+
+    # 전체 작업 표: | 날짜 | [제목](폴더/) | 한 줄 설명 | 작업 시간 | 링크 |
+    for row in section("all").strip().split("\n")[2:]:
+        cells = [c.strip() for c in row.strip().strip("|").split("|")]
+        if len(cells) < 4:
+            continue
+        tm = re.fullmatch(r"\[(.*)\]\(([^)/]+)/\)", cells[1])
+        if not tm or tm.group(2) not in by:
+            continue
+        w = by[tm.group(2)]
+        setv(w, "title", tm.group(1))
+        if ymd(cells[0]): setv(w, "date", ymd(cells[0]))
+        setv(w, "oneLine", cells[2])
+        setv(w, "hours", cells[3].replace("&nbsp;", " "))
+
+    if changes:
+        with open(jp, "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False, indent=2)
+            f.write("\n")
+    print("README에서 옮긴 칸: " + (", ".join(changes) if changes else "없음"))
+
+
 def main():
+    if "--from-readme" in sys.argv:
+        from_readme()
     works = load()
     plan = {
         "README.md": [("latest", readme_latest(works)), ("all", readme_all(works))],
