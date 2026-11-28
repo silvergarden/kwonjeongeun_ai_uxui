@@ -23,7 +23,7 @@ UX/UI 디자이너 권정은의 바이브코딩 작업 모음입니다. AI와 �
 
 대학생 플래너 CampusFlow의 개선안 프로토타입입니다. 강의계획서를 붙여 넣으면 일정이 들어가고, 일정이 바뀌면 말 한마디로 공부 계획을 다시 맞춥니다.
 
-내가 한 일: 대학 수업 팀 멘토링 · 개선 방향 기획 · PRD · 디자인 시스템
+내가 한 일: 대학 수업 팀 멘토링 · 개선 방향 기획 · PRD · 디자인 시스템 · 유니버설 디자인
 
 [바로 보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/campusflow/) · [작업 설명](campusflow/) · [PRD](campusflow/PRD.md) · [디자인 시스템](campusflow/DESIGN.md)
 
@@ -33,7 +33,7 @@ UX/UI 디자이너 권정은의 바이브코딩 작업 모음입니다. AI와 �
 
 37평 집을 평면도대로 세워 걸어서 둘러보는 3D 룸 투어입니다. 공개판에는 실제 사진을 넣지 않았습니다.
 
-내가 한 일: 기획 · 디자인 시스템과 유니버설 디자인 기준 · 72개 항목 자동 점검
+내가 한 일: 기획 · 디자인 시스템 · 유니버설 디자인 기준 · 72개 항목 자동 점검
 
 [바로 보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/room-tour/) · [작업 설명](room-tour/) · [디자인 시스템](room-tour/DESIGN.md)
 
