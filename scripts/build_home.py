@@ -95,7 +95,10 @@ def put(text, name, body, path):
     pat = re.compile(re.escape(a) + r".*?" + re.escape(b), re.S)
     if len(pat.findall(text)) != 1:
         sys.exit("%s에 %s ~ %s 표시가 한 쌍 있어야 합니다" % (path, a, b))
-    return pat.sub(lambda m: a + "\n" + body + "\n" + b, text)
+    # GitHub 편집 화면에서만 보이는 안내: 여기를 고쳐도 사이트에는 반영되지 않는다
+    note = ("<!-- 여기는 works.json으로 자동으로 만들어집니다. 여기를 고치면 사이트 첫 화면에는 반영되지 않고, 다음 갱신 때 덮어써집니다. works.json을 고치세요. -->"
+            if path.endswith(".md") else "")
+    return pat.sub(lambda m: a + "\n" + (note + "\n" if note else "") + body + "\n" + b, text)
 
 
 def main():
