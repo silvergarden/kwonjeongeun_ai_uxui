@@ -128,12 +128,12 @@
 | FilterChip | State: Default, Selected · Label | 목록의 품목 필터. 높이 44, 한 줄로 두고 옆으로 넘긴다 |
 | Chip | Style: Ink, Surface, Reward | 상태 표시. 누를 수 없다 |
 | IconButton | Style: Plain, Surface, Floating · Icon 바꾸기 | 닫기, 뒤로, 내 위치, 다음. 아이콘은 늘 가운데 |
-| Icon | camera, check, gift, close, back, gps, chev, tag | 버튼과 목록 |
+| Icon | camera, check, gift, close, back, gps, chev, tag, qr | 버튼과 목록 |
 | Card | Style: Surface, Screen, Reward, Floating | 카드 바탕. Reward는 한 화면에 하나만 |
 | Sheet / 확인 | Title, Body · Cancel, Confirm 버튼 | 되돌릴 수 없는 일 앞에서 한 번 묻는 시트(로그아웃, 걷기·인증 그만두기, 위치 권한) |
 | Sheet / 로그인 | | 로그인이 필요한 일을 누르면 올라온다 |
 | Tab bar | Active: 지도, 상점, 내 기록 | 하단 탭. 선택된 탭은 검정으로 채운 아이콘과 굵은 검정 글자 |
-| Legend / 수거함 표시 | | 지도 왼쪽 위. 마커의 색과 아이콘이 받는 품목을 알려 준다 |
+| Legend / 수거함 표시 | | 지도 왼쪽 위. 마커의 색과 아이콘은 수거함이 '주로 받는 품목'이라고 적는다. 받는 품목 전체는 수거함 카드에 있다 |
 
 **패턴**
 
@@ -143,7 +143,8 @@
 | Card / 알아본 결과 (비춰 보기) | Card Screen | 비춰 보기 결과 |
 | Card / 잔액 | Card Reward | 내 기록의 마일리지와 하루 한도 안내 |
 | Card / 이번 주 걷기 | Card Surface | 내 기록 |
-| Toast | Card Ink 알약 | 잠깐 알리는 말(로그인했어요). 화면 위쪽에 2.5초 보이고 사라지며, 화면 낭독기로도 읽는다 |
+| Toast | Card Ink 알약 | 잠깐 알리는 말(로그인했어요). 화면 아래쪽(아래에서 184)에 4초 보이고 사라지며, 화면 낭독기로도 읽는다. 화면 제목을 가리지 않는다 |
+| Banner / 걷는 중 | Card Ink 알약 | 걷는 중에 상점·내 기록 맨 위. 누르면 걷기로 돌아간다 |
 | Badge / tag | 132 원, Surface → 태그를 읽으면 Reward | 수거함 태그 인증 화면 |
 | Label / 예시 계정 | 검정 12% 알약, 12 Bold | 잔액 카드의 이름 옆. 실제 계정이 아님을 알린다 |
 | Banner / 적립 알림, Label / 선택한 수거함, Button / 길찾기, Chip / 걷는 중, Status / 완료, Shapes | | 화면마다 한 곳에 쓰는 부품 |
@@ -189,5 +190,5 @@
 ## 9. 문구
 
 - 말투는 '~해요'로 맞춘다.
-- 같은 기능은 한 낱말로 부른다: 비춰 보기, 인증 촬영, 태그로 인증, 인증 제출하기, 교환하기, 내 기록, 마일리지 상점.
+- 같은 기능은 한 낱말로 부른다(품목 직접 고르기는 비춰 보기와 결과 화면에서 같은 이름): 비춰 보기, 인증 촬영, 태그로 인증, 인증 제출하기, 교환하기, 내 기록, 마일리지 상점.
 - 숫자에는 단위를 붙인다: 50m, 120p, 도보 1분.
