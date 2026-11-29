@@ -8,11 +8,22 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{--sat:62px;--tabh:98px;
-/* Figma 변수 모음 '리마일 v3.0'과 같은 이름 */
---color-bg-screen:#FFFFFF;--color-bg-surface:#F3F3EF;--color-bg-ink:#141414;--color-bg-reward:#00D64F;
---color-text-primary:#141414;--color-text-muted:#6B6B66;--color-text-disabled:#8A8A84;--color-text-on-ink:#FFFFFF;--color-text-danger:#C62828;
---color-border-line:#E3E3DE;--color-bg-close:#5C5C5C;--color-icon-primary:#141414;
---radius-card:24px;--radius-map-card:28px;--radius-dialog:20px;--radius-pill:999px;
+/* 1층: 원색(primitive). 화면 코드에서는 직접 쓰지 않는다. Figma 변수 모음 '리마일 Primitives'와 같은 이름 */
+--gray-0:#FFFFFF;--gray-50:#F3F3EF;--gray-100:#E3E3DE;--gray-400:#8A8A84;--gray-500:#6B6B66;--gray-600:#5C5C5C;--gray-800:#2E2E2E;--gray-950:#141414;
+--green-500:#00D64F;--green-700:#00873F;--red-700:#C62828;--amber-700:#A35A00;--blue-600:#2F64C8;
+--teal-600:#1F9E8F;--brown-600:#9A7448;--blue-500:#4B7FE0;--map-500:#5F7A63;
+/* 2층: 의미(semantic). Figma 변수 모음 '리마일 v3.0'과 같은 이름 */
+--color-bg-screen:var(--gray-0);--color-bg-surface:var(--gray-50);--color-bg-ink:var(--gray-950);--color-bg-ink-pressed:var(--gray-800);--color-bg-surface-pressed:var(--gray-100);--color-bg-reward:var(--green-500);--color-bg-close:var(--gray-600);--color-bg-map:var(--map-500);
+--color-text-primary:var(--gray-950);--color-text-muted:var(--gray-500);--color-text-disabled:var(--gray-400);--color-text-on-ink:var(--gray-0);--color-text-danger:var(--red-700);
+--color-border-line:var(--gray-100);--color-border-strong:var(--gray-400);--color-border-on-map:var(--gray-0);--color-icon-primary:var(--gray-950);
+--color-fill-progress:var(--green-700);
+--color-status-success:var(--green-500);--color-status-warning:var(--amber-700);--color-status-info:var(--blue-600);
+--color-marker-can:var(--teal-600);--color-marker-paper:var(--brown-600);--color-marker-general:var(--blue-500);
+--color-overlay-dim:rgba(0,0,0,.25);--color-overlay-camera:rgba(0,0,0,.55);
+--radius-xs:6px;--radius-s:12px;--radius-m:16px;--radius-l:24px;--radius-xl:28px;--radius-pill:999px;
+--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;
+--shadow-s:0 2px 8px rgba(0,0,0,.16);--shadow-marker:0 2px 8px rgba(0,0,0,.25);--shadow-m:0 4px 20px rgba(0,0,0,.18);
+--motion-fast:.2s;--motion-base:.25s;--ease-out:cubic-bezier(.2,.8,.2,1);
 --size-touch-min:44px;--size-button-height:52px;
 --page-bg:#E9E9E4}
 /* Figma 글자 스타일 V3/… 과 같은 단계 */
@@ -38,124 +49,131 @@ html,body{height:100%}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{font-family:'Noto Sans KR',-apple-system,'Apple SD Gothic Neo',sans-serif;background:var(--page-bg);color:var(--color-text-primary);display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;overflow-x:hidden;padding:20px 0}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 #wrap{flex:none;display:flex;justify-content:center;width:100%}
-#phone{flex:none;width:402px;height:874px;background:#fff;position:relative;overflow:hidden;transform-origin:top center;border-radius:44px;box-shadow:0 20px 60px rgba(0,0,0,.18)}
-#demo{margin:16px 0 0;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;font-size:13px;color:var(--color-text-muted);align-items:center;padding:0 12px}
-#demo button{padding:9px 14px;border-radius:99px;background:#fff;font-weight:700;font-size:13px;color:var(--color-text-primary)}
-#demo button.on{background:var(--color-bg-ink);color:#fff}
-.scr{position:absolute;inset:0;display:flex;flex-direction:column;background:#fff}
+#phone{flex:none;width:402px;height:874px;background:var(--color-bg-screen);position:relative;overflow:hidden;transform-origin:top center;border-radius:44px;box-shadow:0 20px 60px rgba(0,0,0,.18)}
+#demo{margin:16px 0 0;display:flex;gap:var(--space-2);flex-wrap:wrap;justify-content:center;font-size:13px;color:var(--color-text-muted);align-items:center;padding:0 12px}
+#demo button{padding:9px 14px;border-radius:99px;background:var(--color-bg-screen);font-weight:700;font-size:13px;color:var(--color-text-primary)}
+#demo button.on{background:var(--color-bg-ink);color:var(--color-text-on-ink)}
+.scr{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--color-bg-screen)}
 .status{height:var(--sat);flex:none;display:flex;align-items:center;justify-content:space-between;padding:10px 32px 0 48px;font-weight:700;font-size:17px;position:relative;z-index:5}
 .status::before{content:"";position:absolute;left:50%;top:11px;width:124px;height:36px;margin-left:-62px;border-radius:20px;background:#000}
 .status svg{width:74px;height:14px}
 .bar{height:56px;flex:none;display:flex;align-items:center;justify-content:center;position:relative;font-weight:700;font-size:18px;line-height:26px;letter-spacing:-.01em}
-.bar .l,.bar .r{position:absolute;top:6px;width:44px;height:44px;display:grid;place-items:center;border-radius:22px}
+.bar .l,.bar .r{position:absolute;top:6px;width:44px;height:44px;display:grid;place-items:center;border-radius:var(--radius-pill)}
 .bar .l{left:8px}.bar .r{right:8px}
 .bar .l .ic,.bar .r .ic{width:28px;height:28px;stroke-width:2.2}
 #phone *{scrollbar-width:none}#phone *::-webkit-scrollbar{display:none}
 .body>*{flex-shrink:0}
-.body{flex:1;overflow-y:auto;padding:16px 20px 20px;display:flex;flex-direction:column;gap:12px}
-.cta{flex:none;padding:12px 20px 34px;display:flex;flex-direction:column;gap:8px}
-.btn{height:52px;border-radius:26px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:16px;line-height:24px;width:100%;background:var(--color-bg-ink);color:var(--color-text-on-ink)}
-.btn.sec{background:var(--color-bg-surface);color:var(--color-text-primary)}.btn.onr{background:#fff;color:var(--color-text-primary)}
+.body{flex:1;overflow-y:auto;padding:16px 20px 20px;display:flex;flex-direction:column;gap:var(--space-3)}
+.cta{flex:none;padding:12px 20px 34px;display:flex;flex-direction:column;gap:var(--space-2)}
+.btn{height:52px;border-radius:var(--radius-pill);display:flex;align-items:center;justify-content:center;gap:var(--space-2);font-weight:700;font-size:16px;line-height:24px;width:100%;background:var(--color-bg-ink);color:var(--color-text-on-ink)}
+.btn.sec{background:var(--color-bg-surface);color:var(--color-text-primary);box-shadow:inset 0 0 0 1px var(--color-border-strong)}.btn.onr{background:var(--color-bg-screen);color:var(--color-text-primary)}
 .btn:disabled{background:var(--color-bg-surface);color:var(--color-text-disabled)}
-.btn:active,.tap:active{opacity:.75}
+.tap:active{opacity:.75}
+/* 버튼 상태: 기본, 눌림, 초점(전체 :focus-visible), 비활성, 불러오는 중. Figma Button의 State와 같다 */
+.btn:active{background:var(--color-bg-ink-pressed)}.btn.sec:active{background:var(--color-bg-surface-pressed)}.btn.onr:active{background:var(--color-bg-surface)}
+.btn:disabled{box-shadow:none}
+.btn[aria-busy="true"]{pointer-events:none;color:transparent;position:relative}
+.btn[aria-busy="true"]::after{content:"";position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;border:2.5px solid var(--color-text-on-ink);border-right-color:transparent;animation:spin .8s linear infinite}
+.btn.sec[aria-busy="true"]::after{border-color:var(--color-text-primary);border-right-color:transparent}
+@keyframes spin{to{transform:rotate(360deg)}}
 svg{display:block}
 .ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.card{background:var(--color-bg-surface);border-radius:24px;padding:18px 20px}
+.card{background:var(--color-bg-surface);border-radius:var(--radius-l);padding:18px 20px}
 /* 예전 이름은 글자 단계의 별칭: h1=Title 26, h2=Title 22, sub=Body 15, sm=Caption 12 */
 .h1{font-size:26px;line-height:34px;font-weight:900;letter-spacing:-.02em}
 .h2{font-size:22px;line-height:30px;font-weight:900;letter-spacing:-.02em}
 .sub{font-size:15px;line-height:22px;letter-spacing:-.01em;color:var(--color-text-muted)}
 .sm{font-size:12px;line-height:18px;font-weight:500;color:var(--color-text-muted)}
-.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:99px;background:var(--color-bg-ink);color:var(--color-text-on-ink);font-size:13px;line-height:18px;font-weight:500}
-  .tabs{height:var(--tabh);flex:none;border-top:1px solid var(--color-border-line);display:flex;justify-content:center;gap:0;padding-top:4px;background:#fff;position:relative;z-index:6}
-.tabs button{width:92px;height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;font-weight:500;color:var(--color-text-muted)}
+.chip{display:inline-flex;align-items:center;gap:var(--space-2);padding:6px 12px;border-radius:var(--radius-pill);background:var(--color-bg-ink);color:var(--color-text-on-ink);font-size:13px;line-height:18px;font-weight:500}
+  .tabs{height:var(--tabh);flex:none;border-top:1px solid var(--color-border-line);display:flex;justify-content:center;gap:0;padding-top:4px;background:var(--color-bg-screen);position:relative;z-index:6}
+.tabs button{width:92px;height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-1);font-size:12px;font-weight:500;color:var(--color-text-muted)}
 .tabs button.on{color:var(--color-text-primary);font-weight:700}
 .tabs .ic{width:24px;height:24px}
 /* map */
 .mapin{translate:0 var(--mapdy,0px)}
-.map{position:absolute;inset:0;overflow:hidden;background:#5f7a63} /* 지도 사진이 뜨기 전 바탕 */
+.map{position:absolute;inset:0;overflow:hidden;background:var(--color-bg-map)} /* 지도 사진이 뜨기 전 바탕 */
 .map::after{content:"";position:absolute;left:0;right:0;top:0;height:110px;background:linear-gradient(rgba(255,255,255,.92),rgba(255,255,255,0));pointer-events:none}
 .mapin{position:absolute;left:0;top:0;width:402px;height:874px;transition:transform .45s ease}
-.mk{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:14px;transform:rotate(45deg);display:grid;place-items:center;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.25)}
-.mk>span{transform:rotate(-45deg);color:#fff;display:grid;place-items:center}
+.mk{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:var(--radius-s);transform:rotate(45deg);display:grid;place-items:center;border:3px solid var(--color-border-on-map);box-shadow:var(--shadow-marker)}
+.mk>span{transform:rotate(-45deg);color:var(--color-text-on-ink);display:grid;place-items:center}
 .mk.sel{outline:3px solid var(--color-bg-ink);outline-offset:3px}
-.me{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:var(--color-bg-reward);border:3px solid #fff;z-index:2}
+.me{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:var(--color-bg-reward);border:3px solid var(--color-border-on-map);z-index:2}
 .me::before{content:"";position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px;border-radius:50%;background:var(--color-bg-reward);animation:pulse 1.9s ease-out infinite;z-index:-1}
 @keyframes pulse{0%{transform:scale(1);opacity:.6}75%,100%{transform:scale(8);opacity:0}}
 .fl{position:absolute;z-index:4}
-.rb{width:44px;height:44px;border-radius:22px;background:#fff;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.16)}
-.rb.on{background:var(--color-bg-ink);color:#fff}
-.mcard{position:absolute;left:12px;right:12px;bottom:calc(var(--tabh) + 12px);background:#fff;border-radius:28px;padding:16px;box-shadow:0 4px 20px rgba(0,0,0,.18);display:flex;flex-direction:column;gap:12px;z-index:4}
-.mrow{display:flex;align-items:center;gap:12px}
+.rb{width:44px;height:44px;border-radius:var(--radius-pill);background:var(--color-bg-screen);display:grid;place-items:center;box-shadow:var(--shadow-s)}
+.rb.on{background:var(--color-bg-ink);color:var(--color-text-on-ink)}
+.mcard{position:absolute;left:12px;right:12px;bottom:calc(var(--tabh) + 12px);background:var(--color-bg-screen);border-radius:var(--radius-xl);padding:16px;box-shadow:var(--shadow-m);display:flex;flex-direction:column;gap:var(--space-3);z-index:4}
+.mrow{display:flex;align-items:center;gap:var(--space-3)}
 .num{font-weight:900;font-size:40px;line-height:44px;letter-spacing:-.03em}
-.pill{position:absolute;left:12px;bottom:0;height:44px;padding:0 12px 0 16px;border-radius:22px;background:#fff;display:flex;align-items:center;gap:2px;font-size:13px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.16);z-index:4}
-.dir{height:44px;padding:0 14px 0 12px;border-radius:14px;background:var(--color-bg-surface);display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:700;flex:none;white-space:nowrap}.dir .ic{width:18px;height:18px}
-.chips{display:flex;gap:6px;overflow-x:auto;margin:0 -20px;padding:0 20px;scrollbar-width:none;flex:none}.chips::-webkit-scrollbar{display:none}.chips{cursor:grab;user-select:none;-webkit-user-select:none}.chips.dragging{cursor:grabbing}.chips.dragging>button{pointer-events:none}.chips.more{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent)}.chips>button{flex:none;white-space:nowrap}
-.legend{left:12px;top:calc(var(--sat) + 8px);height:44px;padding:0 14px;border-radius:22px;background:#fff;display:flex;align-items:center;gap:12px;box-shadow:0 2px 8px rgba(0,0,0,.16);font-size:12px;line-height:16px;font-weight:700}.legend>span{display:flex;align-items:center;gap:5px}.legend i{width:14px;height:14px;border-radius:4px;transform:rotate(45deg);display:block;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.pill{position:absolute;left:12px;bottom:0;height:44px;padding:0 12px 0 16px;border-radius:var(--radius-pill);background:var(--color-bg-screen);display:flex;align-items:center;gap:var(--space-1);font-size:13px;font-weight:700;box-shadow:var(--shadow-s);z-index:4}
+.dir{height:44px;padding:0 14px 0 12px;border-radius:var(--radius-s);background:var(--color-bg-surface);display:flex;align-items:center;justify-content:center;gap:var(--space-2);font-size:13px;font-weight:700;flex:none;white-space:nowrap}.dir .ic{width:18px;height:18px}
+.chips{display:flex;gap:var(--space-2);overflow-x:auto;margin:0 -20px;padding:0 20px;scrollbar-width:none;flex:none}.chips::-webkit-scrollbar{display:none}.chips{cursor:grab;user-select:none;-webkit-user-select:none}.chips.dragging{cursor:grabbing}.chips.dragging>button{pointer-events:none}.chips.more{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent)}.chips>button{flex:none;white-space:nowrap}
+.legend{left:12px;top:calc(var(--sat) + 8px);height:44px;padding:0 14px;border-radius:var(--radius-pill);background:var(--color-bg-screen);display:flex;align-items:center;gap:var(--space-3);box-shadow:var(--shadow-s);font-size:12px;line-height:16px;font-weight:700}.legend>span{display:flex;align-items:center;gap:var(--space-1)}.legend i{width:20px;height:20px;border-radius:var(--radius-xs);transform:rotate(45deg);display:grid;place-items:center;flex:none}.legend i svg{width:12px;height:12px;transform:rotate(-45deg);color:var(--color-text-on-ink)}
 .sheet.drag{animation:none;transition:none}.sheet.back{transition:transform .2s}
-.dir.on{background:var(--color-bg-ink);color:#fff}
+.dir.on{background:var(--color-bg-ink);color:var(--color-text-on-ink)}
 @keyframes dash{from{stroke-dashoffset:15}to{stroke-dashoffset:0}}
 .dash{animation:dash 1s linear infinite}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0}.stats>div{padding:0 12px;border-left:1px solid var(--color-border-line);display:flex;flex-direction:column;gap:6px}.stats>div:first-child{padding-left:0;border-left:0}.sv{font-weight:900;font-size:26px;line-height:34px;letter-spacing:-.02em;white-space:nowrap}
-.mlab{position:absolute;transform:translate(-50%,-100%);background:#fff;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:700;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.2);z-index:3}
-.mk{transition:transform .2s}.mk.sel{transform:rotate(45deg) scale(1.18);z-index:2}
-.mering{position:absolute;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.08);pointer-events:none;z-index:1;animation:ringin .35s ease-out}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0}.stats>div{padding:0 12px;border-left:1px solid var(--color-border-line);display:flex;flex-direction:column;gap:var(--space-2)}.stats>div:first-child{padding-left:0;border-left:0}.sv{font-weight:900;font-size:26px;line-height:34px;letter-spacing:-.02em;white-space:nowrap}
+.mlab{position:absolute;transform:translate(-50%,-100%);background:var(--color-bg-screen);border-radius:var(--radius-pill);padding:6px 12px;font-size:12px;font-weight:700;white-space:nowrap;box-shadow:var(--shadow-s);z-index:3}
+.mk{transition:transform var(--motion-fast)}.mk.sel{transform:rotate(45deg) scale(1.18);z-index:2}
+.mering{position:absolute;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;border:2px solid var(--color-border-on-map);box-shadow:0 0 0 1px rgba(0,0,0,.08);pointer-events:none;z-index:1;animation:ringin .35s ease-out}
 .mechip{position:absolute;transform:translate(-50%,-100%);font-weight:700;white-space:nowrap;z-index:3;pointer-events:none;animation:ringin .35s ease-out}
 @keyframes ringin{from{opacity:0;transform-origin:center;scale:.6}}
 /* green */
 .green{background:var(--color-bg-reward)}
-.shapes{display:flex;gap:8px}.shapes i{width:48px;height:48px;display:block;background:#fff}
+.shapes{display:flex;gap:var(--space-2)}.shapes i{width:48px;height:48px;display:block;background:var(--color-bg-screen)}
 .shapes i:nth-child(1){border-radius:50%}.shapes i:nth-child(2){border-radius:12px;background:var(--color-bg-ink)}.shapes i:nth-child(3){border-radius:48px 0 0 0}
 .disp{font-weight:900;font-size:88px;line-height:96px;letter-spacing:-.04em}
 .ripple{position:absolute;left:48px;top:282px;width:0;height:0}
-.ripple i{position:absolute;left:-24px;top:-24px;width:48px;height:48px;border-radius:50%;border:3px solid #fff;animation:rip 2.6s ease-out infinite}
+.ripple i{position:absolute;left:-24px;top:-24px;width:48px;height:48px;border-radius:50%;border:3px solid var(--color-border-on-map);animation:rip 2.6s ease-out infinite}
 .ripple i:nth-child(2){border-width:2px;animation-name:rip2}
 @keyframes rip{0%{transform:scale(1.15);opacity:0}12%{opacity:.9}85%,100%{transform:scale(13);opacity:0}}
 @keyframes rip2{0%{transform:scale(1.15);opacity:0}12%{opacity:.6}85%,100%{transform:scale(7);opacity:0}}
 /* camera */
-.cam{background:#eef0ea url(bottle.jpg) center/cover no-repeat;color:#fff}
-.cam .status,.cam .bar{color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.cam{background:var(--color-bg-surface) url(bottle.jpg) center/cover no-repeat;color:var(--color-text-on-ink)}
+.cam .status,.cam .bar{color:var(--color-text-on-ink);text-shadow:0 1px 6px rgba(0,0,0,.5)}
 .cam::before{content:"";position:absolute;left:0;right:0;top:0;height:320px;background:linear-gradient(to bottom,rgba(0,0,0,.85) 0%,rgba(0,0,0,.8) 14%,rgba(0,0,0,.68) 32%,rgba(0,0,0,.5) 50%,rgba(0,0,0,.3) 66%,rgba(0,0,0,.14) 80%,rgba(0,0,0,.04) 92%,rgba(0,0,0,0) 100%)}
 .cam::after{content:"";position:absolute;left:0;right:0;bottom:0;height:320px;background:linear-gradient(to top,rgba(0,0,0,.85) 0%,rgba(0,0,0,.8) 14%,rgba(0,0,0,.68) 32%,rgba(0,0,0,.5) 50%,rgba(0,0,0,.3) 66%,rgba(0,0,0,.14) 80%,rgba(0,0,0,.04) 92%,rgba(0,0,0,0) 100%)}
 .cam>*{position:relative;z-index:2}
-.guidepill{align-self:center;background:rgba(0,0,0,.55);padding:10px 16px;border-radius:99px;font-size:14px;line-height:21px;font-weight:400;margin-top:8px}
+.guidepill{align-self:center;background:var(--color-overlay-camera);padding:10px 16px;border-radius:var(--radius-pill);font-size:14px;line-height:21px;font-weight:400;margin-top:8px}
 .camnote{align-self:center;text-align:center;font-size:13px;line-height:18px;margin-top:10px;font-weight:500;text-shadow:0 1px 3px rgba(0,0,0,.75),0 0 10px rgba(0,0,0,.45)}
 .frame{position:absolute;left:36px;right:36px;top:236px;height:330px;z-index:2}
 .frame b{position:absolute;width:26px;height:26px;border:3px solid var(--color-bg-reward)}
 .frame b:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}.frame b:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}
 .frame b:nth-child(3){left:0;bottom:0;border-right:0;border-top:0}.frame b:nth-child(4){right:0;bottom:0;border-left:0;border-top:0}
 .bottle{position:absolute;left:50%;top:256px;margin-left:-65px;z-index:1}
-.shutter{width:76px;height:76px;border-radius:50%;border:4px solid #fff;display:grid;place-items:center;align-self:center}
-.shutter::after{content:"";width:58px;height:58px;border-radius:50%;background:#fff}
-.camfoot{position:absolute;left:0;right:0;bottom:34px;display:flex;flex-direction:column;align-items:center;gap:14px;z-index:3}
-.rcard{position:absolute;left:12px;right:12px;bottom:12px;background:#fff;color:var(--color-text-primary);border-radius:28px;padding:20px 16px 8px;display:flex;flex-direction:column;gap:12px;z-index:3}
+.shutter{width:76px;height:76px;border-radius:50%;border:4px solid var(--color-border-on-map);display:grid;place-items:center;align-self:center}
+.shutter::after{content:"";width:58px;height:58px;border-radius:50%;background:var(--color-bg-screen)}
+.camfoot{position:absolute;left:0;right:0;bottom:34px;display:flex;flex-direction:column;align-items:center;gap:var(--space-4);z-index:3}
+.rcard{position:absolute;left:12px;right:12px;bottom:12px;background:var(--color-bg-screen);color:var(--color-text-primary);border-radius:var(--radius-xl);padding:20px 16px 8px;display:flex;flex-direction:column;gap:var(--space-3);z-index:3}
 /* sheet */
-.dim{position:absolute;inset:0;background:rgba(0,0,0,.25);z-index:20;display:flex;align-items:flex-end}
-.sheet::before{content:"";position:absolute;left:50%;top:10px;width:40px;height:5px;margin-left:-20px;border-radius:3px;background:var(--color-border-line)}
-.sheet{position:relative;width:100%;background:#fff;border-radius:28px 28px 0 0;padding:28px 20px 34px;display:flex;flex-direction:column;gap:12px;animation:up .25s ease-out}
+.dim{position:absolute;inset:0;background:var(--color-overlay-dim);z-index:20;display:flex;align-items:flex-end}
+.sheet::before{content:"";position:absolute;left:50%;top:10px;width:40px;height:5px;margin-left:-20px;border-radius:var(--radius-pill);background:var(--color-border-line)}
+.sheet{position:relative;width:100%;background:var(--color-bg-screen);border-radius:var(--radius-xl) var(--radius-xl) 0 0;padding:28px 20px 34px;display:flex;flex-direction:column;gap:var(--space-3);animation:up var(--motion-base) var(--ease-out)}
 @keyframes up{from{transform:translateY(100%)}}
 /* 시트 닫기: 누르는 곳 44, 보이는 원 32 (Figma IconButton / close) */
-.x32{width:44px;height:44px;margin:-6px -6px -6px 0;display:grid;place-items:center;flex:none;border-radius:22px}
-.x32>span{width:32px;height:32px;border-radius:16px;background:var(--color-bg-close);color:var(--color-text-on-ink);display:grid;place-items:center}
+.x32{width:44px;height:44px;margin:-6px -6px -6px 0;display:grid;place-items:center;flex:none;border-radius:var(--radius-pill)}
+.x32>span{width:32px;height:32px;border-radius:var(--radius-pill);background:var(--color-bg-close);color:var(--color-text-on-ink);display:grid;place-items:center}
 .x32 .ic{width:24px;height:24px;stroke-width:2.5}
-.row{display:flex;align-items:center;gap:12px}.sp{justify-content:space-between}
-.opt{height:52px;border-radius:16px;background:var(--color-bg-surface);padding:0 16px;display:flex;align-items:center;gap:12px;font-size:15px;line-height:22px;width:100%;text-align:left}
+.row{display:flex;align-items:center;gap:var(--space-3)}.sp{justify-content:space-between}
+.opt{height:52px;border-radius:var(--radius-m);background:var(--color-bg-surface);padding:0 16px;display:flex;align-items:center;gap:var(--space-3);font-size:15px;line-height:22px;width:100%;text-align:left}
 .opt.on{font-weight:700}.opt i{width:20px;height:20px;border-radius:50%;border:2px solid var(--color-text-disabled);flex:none}.opt.on i{background:var(--color-bg-ink);border-color:var(--color-bg-ink)}
-.badge{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.badge{width:40px;height:40px;border-radius:50%;background:var(--color-bg-screen);display:grid;place-items:center;flex:none}
 .badge.g{background:var(--color-bg-reward)}
-.balance{background:var(--color-bg-reward);border-radius:28px;padding:24px;display:flex;flex-direction:column;gap:4px}
+.balance{background:var(--color-bg-reward);border-radius:var(--radius-xl);padding:24px;display:flex;flex-direction:column;gap:var(--space-1)}
 .n64{font-weight:900;font-size:64px;line-height:68px;letter-spacing:-.03em}
-.prog{height:6px;border-radius:3px;background:var(--color-border-line);overflow:hidden}.prog i{display:block;height:100%;background:var(--color-bg-reward)}
-.big{width:88px;height:88px;border-radius:50%;background:var(--color-bg-ink);color:#fff;display:grid;place-items:center;align-self:center}
+.prog{height:6px;border-radius:var(--radius-pill);background:var(--color-border-line);overflow:hidden}.prog i{display:block;height:100%;background:var(--color-fill-progress)}
+.big{width:88px;height:88px;border-radius:50%;background:var(--color-bg-ink);color:var(--color-text-on-ink);display:grid;place-items:center;align-self:center}
 .big .ic{width:40px;height:40px}
 .center{text-align:center;align-items:center}
 .link{height:44px;display:flex;align-items:center;justify-content:center;font-size:14px;line-height:21px;font-weight:700;width:100%}
 .hr{height:1px;background:var(--color-border-line)}
-#phone :focus-visible{outline:3px solid var(--color-bg-ink);outline-offset:2px;box-shadow:0 0 0 2px #fff}
+#phone :focus-visible{outline:3px solid var(--color-bg-ink);outline-offset:2px;box-shadow:0 0 0 2px var(--color-bg-screen)}
 .scr:focus,.sheet:focus{outline:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ripple{display:none}}
 /* 휴대폰에서 열면: 가짜 휴대폰 틀, 상태 표시줄, 시연 도구 없이 화면을 꽉 채운다 */
-body.mobile{padding:0;background:#fff;justify-content:flex-start;min-height:0;overflow:hidden}
+body.mobile{padding:0;background:var(--color-bg-screen);justify-content:flex-start;min-height:0;overflow:hidden}
 body.mobile #wrap{align-items:flex-start;overflow:hidden;width:100%}
 body.mobile #phone{box-shadow:none;border-radius:0!important}
 body.mobile .status>*,body.mobile .status::before{display:none}
@@ -191,10 +209,10 @@ userF:'<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="cu
 mail:'<svg class="ic" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 8l9 6 9-6"/></svg>'};
 const ME={x:150,y:390};
 const BINS=[
-{id:'eng',name:'공과대학 1호관 앞',dist:50,walk:1,types:'일반 쓰레기 · 플라스틱 · 캔·병',has:['유리 음료병','투명 페트병','캔'],x:315,y:515,c:'#1F9E8F',ic:'bottle'},
-{id:'lib',name:'중앙도서관 후문',dist:180,walk:3,types:'일반 쓰레기 · 캔·병',has:['유리 음료병','캔'],x:148,y:167,c:'#1F9E8F',ic:'bottle'},
-{id:'stu',name:'학생회관 앞',dist:320,walk:4,types:'종이 · 플라스틱 · 유리병',has:['유리 음료병','투명 페트병','종이컵'],x:303,y:311,c:'#9A7448',ic:'paper'},
-{id:'hq',name:'대학본부 옆',dist:450,walk:6,types:'일반 쓰레기 · 종이',has:['종이컵'],x:97,y:288,c:'#4B7FE0',ic:'trash'}];
+{id:'eng',name:'공과대학 1호관 앞',dist:50,walk:1,types:'일반 쓰레기 · 플라스틱 · 캔·병',has:['유리 음료병','투명 페트병','캔'],x:315,y:515,c:'var(--color-marker-can)',ic:'bottle'},
+{id:'lib',name:'중앙도서관 후문',dist:180,walk:3,types:'일반 쓰레기 · 캔·병',has:['유리 음료병','캔'],x:148,y:167,c:'var(--color-marker-can)',ic:'bottle'},
+{id:'stu',name:'학생회관 앞',dist:320,walk:4,types:'종이 · 플라스틱 · 유리병',has:['유리 음료병','투명 페트병','종이컵'],x:303,y:311,c:'var(--color-marker-paper)',ic:'paper'},
+{id:'hq',name:'대학본부 옆',dist:450,walk:6,types:'일반 쓰레기 · 종이',has:['종이컵'],x:97,y:288,c:'var(--color-marker-general)',ic:'trash'}];
 const ITEMS={'유리 음료병':['유리병','내용물을 비우고 뚜껑을 뗀 뒤 유리병 수거함에 버려요.'],'투명 페트병':['플라스틱','라벨을 떼고 찌그러뜨린 뒤 플라스틱 수거함에 버려요.'],'캔':['캔','내용물을 비우고 캔 수거함에 버려요.'],'종이컵':['종이','내용물을 비우고 헹군 뒤 종이 수거함에 버려요.']};
 const SHOP=[{id:1,name:'학교 캐릭터 굿즈 스티커',p:500},{id:2,name:'학교 생협 1,000원 할인권',p:1000},{id:3,name:'캠퍼스 카페 아메리카노',p:3000}];
 let S;
@@ -210,36 +228,36 @@ return `<div class="map"><div class="mapin" style="transform:translate(${tx}px,$
 ${BINS.map(b=>tapMarkers?`<button class="mk ${b.id===to?'sel':''}" style="left:${b.x}px;top:${b.y}px;background:${b.c}" data-a="bin" data-v="${b.id}" aria-label="${b.name}"><span>${I[b.ic]}</span></button>`:`<div class="mk ${b.id===to?'sel':''}" style="left:${b.x}px;top:${b.y}px;background:${b.c}" aria-hidden="true"><span>${I[b.ic]}</span></div>`).join('')}
 <div class="mlab" aria-hidden="true" style="left:${bin(to).x}px;top:${bin(to).y-34}px">${bin(to).name}</div><div class="me" style="left:${S.near?bin(to).x-26:ME.x}px;top:${S.near?bin(to).y+8:ME.y}px" aria-hidden="true"></div>${S.loc?'':'<style>#phone .me{display:none}</style>'}${S.center&&!S.near?`<div class="mering" style="left:${ME.x}px;top:${ME.y}px"></div>`:''}</div></div>`}
 const V={
-start:()=>`<div class="scr green">${status()}<div class="ripple"><i></i><i></i></div><div style="flex:1;padding:196px 24px 0;display:flex;flex-direction:column;gap:20px;position:relative"><div class="shapes"><i></i><i></i><i></i></div><div class="disp" aria-label="리마일">REMILE</div><div class="h1">걷는 김에 버리고<br>마일리지 받기</div></div><div class="cta"><button class="btn" data-a="go" data-v="perm">시작하기</button></div></div>`,
-perm:()=>`<div class="scr">${status()}<div class="body center" style="justify-content:center;gap:16px"><div class="big">${I.pin}</div><div class="h1">가까운 수거함을 찾으려면<br>위치가 필요해요</div><div class="sub">걸은 거리를 계산해<br>마일리지에 더해 드려요.<br>위치는 수거함 찾기와 거리 계산에만 써요.</div></div><div class="cta"><button class="btn" data-a="locok" data-v="go">위치 허용하기</button><button class="btn sec" data-a="locno" data-v="go">나중에 하기</button></div></div>`,
+start:()=>`<div class="scr green">${status()}<div class="ripple"><i></i><i></i></div><div style="flex:1;padding:196px 24px 0;display:flex;flex-direction:column;gap:var(--space-5);position:relative"><div class="shapes"><i></i><i></i><i></i></div><div class="disp" aria-label="리마일">REMILE</div><div class="h1">걷는 김에 버리고<br>마일리지 받기</div></div><div class="cta"><button class="btn" data-a="go" data-v="perm">시작하기</button></div></div>`,
+perm:()=>`<div class="scr">${status()}<div class="body center" style="justify-content:center;gap:var(--space-4)"><div class="big">${I.pin}</div><div class="h1">가까운 수거함을 찾으려면<br>위치가 필요해요</div><div class="sub">걸은 거리를 계산해<br>마일리지에 더해 드려요.<br>위치는 수거함 찾기와 거리 계산에만 써요.</div></div><div class="cta"><button class="btn" data-a="locok" data-v="go">위치 허용하기</button><button class="btn sec" data-a="locno" data-v="go">나중에 하기</button></div></div>`,
 map:()=>{const b=bin(S.sel);const near=S.near;
 return `<div class="scr" style="background:none">${mapLayer(S.route&&!near,S.sel,true)}<div style="position:relative;z-index:5" class="primary">${status()}</div>
-<div class="legend fl" role="img" aria-label="수거함 표시: 초록은 캔·병, 갈색은 종이, 파랑은 일반 쓰레기">${[['#1F9E8F','캔·병'],['#9A7448','종이'],['#4B7FE0','일반 쓰레기']].map(x=>`<span><i style="background:${x[0]}"></i>${x[1]}</span>`).join('')}</div>
+<div class="legend fl" role="img" aria-label="수거함 표시: 초록은 캔·병, 갈색은 종이, 파랑은 일반 쓰레기">${[['var(--color-marker-can)','캔·병','bottle'],['var(--color-marker-paper)','종이','paper'],['var(--color-marker-general)','일반 쓰레기','trash']].map(x=>`<span><i style="background:${x[0]}">${I[x[2]]}</i>${x[1]}</span>`).join('')}</div>
 <button class="rb fl ${S.center?'on':''}" style="right:12px;top:calc(var(--sat) + 8px)" data-a="gps" aria-label="현재 위치" aria-pressed="${S.center}">${I.gps}</button>
 <div class="mcard"><button class="pill" style="bottom:calc(100% + 8px)" data-a="go" data-v="list">목록 보기 ${I.chev}</button>
 <div class="mrow">${S.loc?`<div class="num">${near?5:b.dist}m</div>`:`<span class="badge">${I.pin}</span>`}<div style="flex:1;min-width:0"><div class="t-body-15b">${b.name}</div><div class="t-body-14 muted">${near?'수거함 바로 앞이에요':S.loc?'도보 '+b.walk+'분':'위치를 켜면 거리를 알려 드려요'}</div></div>${near?'':`<button class="dir ${S.route?'on':''}" data-a="route" aria-pressed="${S.route}">${I.dir}길찾기</button>`}</div><div class="sm" style="margin-top:-4px">${near?'비추기와 걷기를 건너뛰어요':b.types}</div>
 <button class="btn" data-a="${near?'proofnow':'scan'}">${I.cam}${near?'바로 찍고 인증하기':'버릴 쓰레기 비춰 보기'}</button></div>
 <div style="flex:1"></div>${tabs('map')}</div>`},
-list:()=>`<div class="scr">${status()}<div class="bar"><button class="l" data-a="go" data-v="map" aria-label="뒤로">${I.back}</button>가까운 수거함</div><div class="body"><div class="chips" role="group" aria-label="품목 필터">${['전체','일반 쓰레기','플라스틱','캔·병','유리병','종이'].map(f=>`<button class="chip" style="height:44px;padding:0 16px;${f===S.filter?'':'background:var(--color-bg-surface);color:var(--color-text-primary)'}" aria-pressed="${f===S.filter}" data-a="filter" data-v="${f}">${f}</button>`).join('')}</div>${[...BINS].filter(b=>S.filter==='전체'||b.types.includes(S.filter)).sort((a,b)=>a.dist-b.dist).map(b=>`<div class="card row" style="padding:14px 16px"><button class="row tap" style="flex:1;text-align:left;min-width:0" data-a="bin" data-v="${b.id}" data-go="map"><div class="badge">${I.pin}</div><div style="min-width:0"><div class="t-body-15b">${b.name}</div><div class="t-body-14 muted">${b.types}${S.loc?' · '+b.dist+'m':''}</div></div></button><button class="dir" style="background:#fff" data-a="routeto" data-v="${b.id}">${I.dir}길찾기</button></div>`).join('')}</div></div>`,
-scan:()=>`<div class="scr cam">${status()}<div class="bar"><button class="l" data-a="go" data-v="map" aria-label="닫기">${I.x}</button>비춰 보기</div><div class="guidepill">쓰레기가 네모 안에 들어오게 맞춰 주세요.</div><div class="camnote">가만히 대고 있으면 AI가 알아봐요.<br>사진은 저장하지 않아요.</div><div class="frame"><b></b><b></b><b></b><b></b></div><div class="camfoot"><div class="t-body-15b" role="status">알아보는 중…</div><button class="chip t-body-14b" style="background:rgba(0,0,0,.55);height:44px;padding:0 16px" data-a="sheet" data-v="items">품목 직접 고르기</button></div></div>`,
+list:()=>`<div class="scr">${status()}<div class="bar"><button class="l" data-a="go" data-v="map" aria-label="뒤로">${I.back}</button>가까운 수거함</div><div class="body"><div class="chips" role="group" aria-label="품목 필터">${['전체','일반 쓰레기','플라스틱','캔·병','유리병','종이'].map(f=>`<button class="chip" style="height:44px;padding:0 16px;${f===S.filter?'':'background:var(--color-bg-surface);color:var(--color-text-primary)'}" aria-pressed="${f===S.filter}" data-a="filter" data-v="${f}">${f}</button>`).join('')}</div>${[...BINS].filter(b=>S.filter==='전체'||b.types.includes(S.filter)).sort((a,b)=>a.dist-b.dist).map(b=>`<div class="card row" style="padding:14px 16px"><button class="row tap" style="flex:1;text-align:left;min-width:0" data-a="bin" data-v="${b.id}" data-go="map"><div class="badge">${I.pin}</div><div style="min-width:0"><div class="t-body-15b">${b.name}</div><div class="t-body-14 muted">${b.types}${S.loc?' · '+b.dist+'m':''}</div></div></button><button class="dir" style="background:var(--color-bg-screen)" data-a="routeto" data-v="${b.id}">${I.dir}길찾기</button></div>`).join('')}</div></div>`,
+scan:()=>`<div class="scr cam">${status()}<div class="bar"><button class="l" data-a="go" data-v="map" aria-label="닫기">${I.x}</button>비춰 보기</div><div class="guidepill">쓰레기가 네모 안에 들어오게 맞춰 주세요.</div><div class="camnote">가만히 대고 있으면 AI가 알아봐요.<br>사진은 저장하지 않아요.</div><div class="frame"><b></b><b></b><b></b><b></b></div><div class="camfoot"><div class="t-body-15b" role="status">알아보는 중…</div><button class="chip t-body-14b" style="background:var(--color-overlay-camera);height:44px;padding:0 16px" data-a="sheet" data-v="items">품목 직접 고르기</button></div></div>`,
 found:()=>{const it=ITEMS[S.item];return `<div class="scr cam">${status()}<div class="bar"><button class="l" data-a="go" data-v="map" aria-label="닫기">${I.x}</button>비춰 보기</div><div class="guidepill">${S.item}${/[가-힣]$/.test(S.item)&&(S.item.charCodeAt(S.item.length-1)-44032)%28?'이에요':'예요'}</div><div class="camnote">사진은 저장하지 않아요.</div><div class="frame"><b></b><b></b><b></b><b></b></div><div class="rcard"><div class="h1">${S.item}</div><div class="sub">${it[1]}</div><button class="btn" data-a="walk">${it[0]} 수거함으로 걷기</button><button class="link" data-a="sheet" data-v="items">품목이 달라요</button></div></div>`},
 walk:()=>{const b=bin(S.target);return `<div class="scr" style="background:none">${mapLayer(true,S.target,false)}<div style="position:relative;z-index:5">${status()}</div>
 <div class="chip fl t-label-13" style="left:12px;top:calc(var(--sat) + 12px);padding:8px 14px"><i style="width:8px;height:8px;border-radius:50%;background:var(--color-bg-reward)"></i>${S.item} 버리러 가는 중</div>
 <button class="rb fl ${S.center?'on':''}" style="right:12px;top:calc(var(--sat) + 8px)" data-a="gps" aria-label="현재 위치" aria-pressed="${S.center}">${I.gps}</button>
-<div class="mcard"><div class="mrow"><div class="num">${b.dist}m</div><div style="flex:1"><div class="t-body-15b">${b.name}까지</div><div class="t-body-14 muted">${ITEMS[S.item][0]} 수거함</div><div class="sm">도착하면 걸은 거리만큼 더 받아요</div></div></div><div style="display:flex;flex-direction:column;gap:8px"><button class="btn" data-a="go" data-v="proof">수거함에 도착했어요</button><button class="btn sec" data-a="sheet" data-v="quit">그만두기</button></div></div><div style="flex:1"></div>${tabs('map')}</div>`},
-proof:()=>`<div class="scr cam">${status()}<div class="bar"><button class="l" data-a="sheet" data-v="quit" aria-label="닫기">${I.x}</button>인증 촬영</div><div class="guidepill">수거함과 쓰레기가 함께 보이게 찍어 주세요.</div><div class="camnote">쓰레기와 수거함이 함께 보이면 인증돼요.</div><div class="frame"><b></b><b></b><b></b><b></b></div><div class="camfoot"><button class="chip t-body-14b" style="background:rgba(0,0,0,.55);height:44px;padding:0 14px" data-a="full">수거함이 가득 찼어요</button><button class="shutter" data-a="go" data-v="confirm" aria-label="촬영"></button></div></div>`,
-confirm:()=>{const b=bin(S.target),bonus=Math.min(50,Math.floor(S.walked/100)*10),k=ITEMS[S.item][0],left=Math.max(0,1000-S.today);return `<div class="scr">${status()}<div class="bar"><button class="l" data-a="go" data-v="proof" aria-label="뒤로">${I.back}</button>인증 제출<button class="r" data-a="sheet" data-v="quit" aria-label="닫기">${I.x}</button></div><div class="body"><div class="t-heading-18">AI가 사진을 확인했어요</div><div class="card" style="flex:none;padding:0;overflow:hidden;height:130px;position:relative;background:#eef0ea"><img src="photo.jpg" alt="인증 사진" style="width:100%;height:100%;object-fit:cover"></div><div class="sm">지금 · ${b.name}</div>
-<div class="card" style="display:flex;flex-direction:column;gap:10px">${[S.item+'으로 확인됐어요','수거함이 함께 찍혔어요',k+' 수거함이 맞아요'].map(t=>`<div class="row t-body-15b"><span class="badge g" style="width:24px;height:24px">${I.check.replace('class="ic"','class="ic" style="width:14px;height:14px"')}</span>${t}</div>`).join('')}</div>
-<div class="card" style="display:flex;flex-direction:column;gap:10px"><div class="row sp sub"><span>기본 마일리지</span><b class="primary">100p</b></div><div class="row sp sub"><span>이동 거리 보상(${S.walked}m)</span><b class="primary">+${bonus}p</b></div><div class="hr"></div><div class="row sp t-body-15b"><span>받을 마일리지</span><span class="t-heading-18">${Math.min(100+bonus,left)}p</span></div>${left<100+bonus?`<div class="t-body-14 muted">오늘은 ${left}p까지 더 받을 수 있어요. 하루 1,000p까지 받아요.</div>`:''}</div></div><div class="cta"><button class="btn" data-a="submit">${I.check}인증 제출하기</button><button class="btn sec" data-a="go" data-v="proof">${I.cam}사진 다시 찍기</button></div></div>`},
-done:()=>`<div class="scr green">${status()}<div class="bar"><button class="r" data-a="go" data-v="map" aria-label="닫기">${I.x}</button></div><div style="flex:1;padding:8px 20px;display:flex;flex-direction:column;gap:12px"><div class="shapes"><i></i><i></i><i></i></div><div class="disp">+${S.just}p</div><div class="h1">인증이 끝났어요</div><div class="t-body-15">AI 확인을 통과해<br>${S.just}p가 바로 들어왔어요.</div><div><span class="chip">기본 100p + 걸은 거리 ${S.walked}m ${S.just-100}p</span></div></div><div class="cta"><button class="btn" data-a="tab" data-v="rec">내 기록 보기</button><button class="btn onr" data-a="go" data-v="map">지도로 돌아가기</button></div></div>`,
-full:()=>{const nx=nextBin();return `<div class="scr">${status()}<div class="bar"><button class="r" data-a="go" data-v="map" aria-label="닫기">${I.x}</button></div><div class="body center" style="justify-content:center;gap:16px"><div class="big">${I.info}</div><div class="h1">알려 줘서 고마워요</div><div class="sub">가득 찬 수거함은 관리자에게 전달했어요.${nx?`<br>다음으로 가까운 ${ITEMS[S.item][0]} 수거함은<br>${nx.name}, ${nx.dist}m예요.`:'<br>지금은 갈 수 있는 다른 수거함이 없어요.'}</div></div><div class="cta">${nx?`<button class="btn" data-a="walknext" data-v="${nx.id}">${nx.name}으로 걷기</button>`:''}<button class="btn sec" data-a="go" data-v="map">지도로 돌아가기</button></div></div>`},
+<div class="mcard"><div class="mrow"><div class="num">${b.dist}m</div><div style="flex:1"><div class="t-body-15b">${b.name}까지</div><div class="t-body-14 muted">${ITEMS[S.item][0]} 수거함</div><div class="sm">도착하면 걸은 거리만큼 더 받아요</div></div></div><div style="display:flex;flex-direction:column;gap:var(--space-2)"><button class="btn" data-a="go" data-v="proof">수거함에 도착했어요</button><button class="btn sec" data-a="sheet" data-v="quit">그만두기</button></div></div><div style="flex:1"></div>${tabs('map')}</div>`},
+proof:()=>`<div class="scr cam">${status()}<div class="bar"><button class="l" data-a="sheet" data-v="quit" aria-label="닫기">${I.x}</button>인증 촬영</div><div class="guidepill">수거함과 쓰레기가 함께 보이게 찍어 주세요.</div><div class="camnote">쓰레기와 수거함이 함께 보이면 인증돼요.</div><div class="frame"><b></b><b></b><b></b><b></b></div><div class="camfoot"><button class="chip t-body-14b" style="background:var(--color-overlay-camera);height:44px;padding:0 14px" data-a="full">수거함이 가득 찼어요</button><button class="shutter" data-a="go" data-v="confirm" aria-label="촬영"></button></div></div>`,
+confirm:()=>{const b=bin(S.target),bonus=Math.min(50,Math.floor(S.walked/100)*10),k=ITEMS[S.item][0],left=Math.max(0,1000-S.today);return `<div class="scr">${status()}<div class="bar"><button class="l" data-a="go" data-v="proof" aria-label="뒤로">${I.back}</button>인증 제출<button class="r" data-a="sheet" data-v="quit" aria-label="닫기">${I.x}</button></div><div class="body"><div class="t-heading-18">AI가 사진을 확인했어요</div><div class="card" style="flex:none;padding:0;overflow:hidden;height:130px;position:relative;background:var(--color-bg-surface)"><img src="photo.jpg" alt="인증 사진" style="width:100%;height:100%;object-fit:cover"></div><div class="sm">지금 · ${b.name}</div>
+<div class="card" style="display:flex;flex-direction:column;gap:var(--space-2)">${[S.item+'으로 확인됐어요','수거함이 함께 찍혔어요',k+' 수거함이 맞아요'].map(t=>`<div class="row t-body-15b"><span class="badge g" style="width:24px;height:24px">${I.check.replace('class="ic"','class="ic" style="width:14px;height:14px"')}</span>${t}</div>`).join('')}</div>
+<div class="card" style="display:flex;flex-direction:column;gap:var(--space-2)"><div class="row sp sub"><span>기본 마일리지</span><b class="primary">100p</b></div><div class="row sp sub"><span>이동 거리 보상(${S.walked}m)</span><b class="primary">+${bonus}p</b></div><div class="hr"></div><div class="row sp t-body-15b"><span>받을 마일리지</span><span class="t-heading-18">${Math.min(100+bonus,left)}p</span></div>${left<100+bonus?`<div class="t-body-14 muted">오늘은 ${left}p까지 더 받을 수 있어요. 하루 1,000p까지 받아요.</div>`:''}</div></div><div class="cta"><button class="btn" data-a="submit">${I.check}인증 제출하기</button><button class="btn sec" data-a="go" data-v="proof">${I.cam}사진 다시 찍기</button></div></div>`},
+done:()=>`<div class="scr green">${status()}<div class="bar"><button class="r" data-a="go" data-v="map" aria-label="닫기">${I.x}</button></div><div style="flex:1;padding:8px 20px;display:flex;flex-direction:column;gap:var(--space-3)"><div class="shapes"><i></i><i></i><i></i></div><div class="disp">+${S.just}p</div><div class="h1">인증이 끝났어요</div><div class="t-body-15">AI 확인을 통과해<br>${S.just}p가 바로 들어왔어요.</div><div><span class="chip">기본 100p + 걸은 거리 ${S.walked}m ${S.just-100}p</span></div></div><div class="cta"><button class="btn" data-a="tab" data-v="rec">내 기록 보기</button><button class="btn onr" data-a="go" data-v="map">지도로 돌아가기</button></div></div>`,
+full:()=>{const nx=nextBin();return `<div class="scr">${status()}<div class="bar"><button class="r" data-a="go" data-v="map" aria-label="닫기">${I.x}</button></div><div class="body center" style="justify-content:center;gap:var(--space-4)"><div class="big">${I.info}</div><div class="h1">알려 줘서 고마워요</div><div class="sub">가득 찬 수거함은 관리자에게 전달했어요.${nx?`<br>다음으로 가까운 ${ITEMS[S.item][0]} 수거함은<br>${nx.name}, ${nx.dist}m예요.`:'<br>지금은 갈 수 있는 다른 수거함이 없어요.'}</div></div><div class="cta">${nx?`<button class="btn" data-a="walknext" data-v="${nx.id}">${nx.name}으로 걷기</button>`:''}<button class="btn sec" data-a="go" data-v="map">지도로 돌아가기</button></div></div>`},
 rec:()=>`<div class="scr">${status()}<div class="bar">내 기록</div><div class="body">${S.just?`<div class="card row" style="padding:16px"><span class="badge g">${I.check}</span><div><div class="t-body-15b">+${S.just}p가 들어왔어요!</div><div class="t-body-14 muted">${S.hist[0].t}이 승인됐어요.</div></div></div>`:''}
-<div class="balance"><div class="t-body-14">홍길동 님의 마일리지</div><div class="n64">${S.bal.toLocaleString()}p</div><div style="margin-top:16px"><span class="chip t-caption-12" style="padding:9px 18px;gap:10px"><span>오늘 적립</span><b>${S.today.toLocaleString()} / 1,000p</b></span></div><div class="t-caption-12" style="margin-top:10px">하루 1,000p까지 받아요. 넘으면 기록만 남아요.</div></div>
+<div class="balance"><div class="t-body-14">홍길동 님의 마일리지</div><div class="n64">${S.bal.toLocaleString()}p</div><div style="margin-top:16px"><span class="chip t-caption-12" style="padding:9px 18px;gap:var(--space-2)"><span>오늘 적립</span><b>${S.today.toLocaleString()} / 1,000p</b></span></div><div class="t-caption-12" style="margin-top:10px">하루 1,000p까지 받아요. 넘으면 기록만 남아요.</div></div>
 <div class="card" style="padding:24px"><div class="t-body-15b" style="margin-bottom:18px">이번 주 걷기</div><div class="stats">${[[S.week.km.toFixed(1)+'km','걸은 거리'],[S.week.n+'번','인증'],[S.week.days+'일','연속']].map(x=>`<div><div class="sv">${x[0]}</div><div class="sm">${x[1]}</div></div>`).join('')}</div></div>
 <div class="t-heading-18" style="margin-top:4px">적립 내역</div><div class="card" style="padding:6px 16px">${S.hist.map((h,i)=>`${i?'<div class="hr"></div>':''}<div class="row" style="padding:14px 0"><span class="badge">${h.p<0?I.gift:I.box}</span><div style="flex:1;min-width:0"><div class="t-body-15b">${h.t}</div><div class="t-body-14 muted">${h.d}</div></div><b>${h.p>0?'+':''}${h.p}p</b></div>`).join('')}</div>
 <button class="link t-body-14 muted" data-a="logout">로그아웃</button></div>${tabs('rec')}</div>`,
-shop:()=>`<div class="scr">${status()}<div class="bar" style="justify-content:space-between;padding:0 20px"><span class="h2">마일리지 상점</span>${S.logged?`<span class="chip t-body-14b" style="background:var(--color-bg-surface);color:var(--color-text-primary)"><span class="t-body-14 muted">보유</span>${S.bal.toLocaleString()}p</span>`:`<button class="chip t-body-14b" style="height:44px;padding:0 16px" data-a="loginsheet">로그인</button>`}</div><div class="body"><div class="t-body-14 muted">${S.logged?'쿠폰은 hong***@***.ac.kr로 보내 드려요.':'로그인하면 모은 마일리지로 교환할 수 있어요.'}</div>${SHOP.map(g=>{const ok=!S.logged||S.bal>=g.p;return `<div class="card" style="display:flex;flex-direction:column;gap:12px;padding:16px"><div class="row"><span class="badge">${I.gift}</span><div><div class="t-body-15b">${g.name}</div><div class="t-heading-18">${g.p.toLocaleString()}p</div></div></div>${ok?`<button class="btn" data-a="buy" data-v="${g.id}">교환하기</button>`:`<div class="prog"><i style="width:${Math.round(S.bal/g.p*100)}%"></i></div><div class="sm">${(g.p-S.bal).toLocaleString()}p 더 모으면 교환할 수 있어요</div>`}</div>`}).join('')}</div>${tabs('shop')}</div>`,
-bought:()=>`<div class="scr green">${status()}<div class="bar"><button class="r" data-a="tab" data-v="shop" aria-label="닫기">${I.x}</button></div><div style="flex:1;padding:8px 20px;display:flex;flex-direction:column;gap:12px"><div class="shapes"><i></i><i></i><i></i></div><div class="disp">${S.buy.p}p</div><div class="h1">교환이 끝났어요</div><div class="t-body-15">${S.buy.name} 쿠폰을<br>hong***@***.ac.kr로 보냈어요.</div><div class="card" style="background:#fff;display:flex;flex-direction:column;gap:10px"><div class="row sp sub"><span>사용한 마일리지</span><b class="primary">${S.buy.p}p</b></div><div class="row sp t-body-15b"><span>남은 마일리지</span><span class="t-heading-18">${S.bal}p</span></div></div><div class="row t-body-14">${I.mail}메일이 안 보이면 스팸함을 확인해 주세요.</div></div><div class="cta"><button class="btn" data-a="tab" data-v="shop">마일리지 상점으로 돌아가기</button><button class="btn onr" data-a="tab" data-v="rec">내 기록 보기</button></div></div>`};
+shop:()=>`<div class="scr">${status()}<div class="bar" style="justify-content:space-between;padding:0 20px"><span class="h2">마일리지 상점</span>${S.logged?`<span class="chip t-body-14b" style="background:var(--color-bg-surface);color:var(--color-text-primary)"><span class="t-body-14 muted">보유</span>${S.bal.toLocaleString()}p</span>`:`<button class="chip t-body-14b" style="height:44px;padding:0 16px" data-a="loginsheet">로그인</button>`}</div><div class="body"><div class="t-body-14 muted">${S.logged?'쿠폰은 hong***@***.ac.kr로 보내 드려요.':'로그인하면 모은 마일리지로 교환할 수 있어요.'}</div>${SHOP.map(g=>{const ok=!S.logged||S.bal>=g.p;return `<div class="card" style="display:flex;flex-direction:column;gap:var(--space-3);padding:16px"><div class="row"><span class="badge">${I.gift}</span><div><div class="t-body-15b">${g.name}</div><div class="t-heading-18">${g.p.toLocaleString()}p</div></div></div>${ok?`<button class="btn" data-a="buy" data-v="${g.id}">교환하기</button>`:`<div class="prog"><i style="width:${Math.round(S.bal/g.p*100)}%"></i></div><div class="sm">${(g.p-S.bal).toLocaleString()}p 더 모으면 교환할 수 있어요</div>`}</div>`}).join('')}</div>${tabs('shop')}</div>`,
+bought:()=>`<div class="scr green">${status()}<div class="bar"><button class="r" data-a="tab" data-v="shop" aria-label="닫기">${I.x}</button></div><div style="flex:1;padding:8px 20px;display:flex;flex-direction:column;gap:var(--space-3)"><div class="shapes"><i></i><i></i><i></i></div><div class="disp">${S.buy.p}p</div><div class="h1">교환이 끝났어요</div><div class="t-body-15">${S.buy.name} 쿠폰을<br>hong***@***.ac.kr로 보냈어요.</div><div class="card" style="background:var(--color-bg-screen);display:flex;flex-direction:column;gap:var(--space-2)"><div class="row sp sub"><span>사용한 마일리지</span><b class="primary">${S.buy.p}p</b></div><div class="row sp t-body-15b"><span>남은 마일리지</span><span class="t-heading-18">${S.bal}p</span></div></div><div class="row t-body-14">${I.mail}메일이 안 보이면 스팸함을 확인해 주세요.</div></div><div class="cta"><button class="btn" data-a="tab" data-v="shop">마일리지 상점으로 돌아가기</button><button class="btn onr" data-a="tab" data-v="rec">내 기록 보기</button></div></div>`};
 const SH={
 loc:()=>`<div class="h2">위치 권한이 필요해요</div><div class="t-body-14 muted">이동 거리를 계산하려면 위치 접근을 허용해 주세요.</div><div class="row"><button class="btn sec" style="width:130px" data-a="locno">나중에 하기</button><button class="btn" data-a="locok">위치 허용하기</button></div>`,
 quit:()=>{const w=S.scr==='walk',c=S.scr==='confirm';return `<div class="h2">${w?'걷기를':'인증을'} 그만둘까요?</div><div class="t-body-14 muted">${[c?'찍은 사진':'',S.walked?'걸은 거리 '+S.walked+'m':''].filter(Boolean).join('과 ')||'지금까지 한 인증'}${S.walked||c?'는':'은'} 저장되지 않아요.</div><div class="row"><button class="btn sec" style="width:130px" data-a="close">취소</button><button class="btn" data-a="quitok">그만두기</button></div>`},

@@ -2,7 +2,8 @@
 
 - 대상: 캠퍼스 분리배출 보상 앱 리마일의 개선안 v3.0 (웹 프로토타입 `index.html`, Figma의 v3.0 개선안 섹션)
 - 기준일: 2026. 11. 29.
-- 기준: Figma 변수 모음 '리마일 v3.0'과 글자 스타일 'V3/…'. `index.html`의 CSS 변수와 글자 클래스는 Figma와 같은 이름, 같은 값을 쓴다.
+- 기준: Figma 변수 모음 '리마일 Primitives'(원색)와 '리마일 v3.0'(의미), 글자 스타일 'V3/…', 그림자 스타일 'V3/Shadow/…'. `index.html`의 CSS 변수와 글자 클래스는 Figma와 같은 이름, 같은 값을 쓴다.
+- 옛 스타일(`_Deprecated/…`)은 쓰지 않는다. 옛 버전 화면에만 남아 있고 라이브러리로 내보내지 않는다.
 - 성격: 흰 바탕에 검정 글자와 버튼. 초록은 보상을 받는 순간에만 넓게 쓴다.
 
 ---
@@ -22,23 +23,49 @@
 
 ## 2. 색
 
-| 변수 (Figma / CSS) | 값 | 쓰이는 곳 |
-|---|---|---|
-| `color/bg/screen` / `--color-bg-screen` | `#FFFFFF` | 화면 바탕, 카메라 화면 바탕 |
-| `color/bg/surface` / `--color-bg-surface` | `#F3F3EF` | 카드, 보조 버튼, 길찾기 버튼 |
-| `color/bg/ink` / `--color-bg-ink` | `#141414` | 주 버튼, 칩, 눌린 내 위치 버튼 |
-| `color/bg/reward` / `--color-bg-reward` | `#00D64F` | 시작 화면, 인증 완료, 교환 완료, 잔액 카드 |
-| `color/bg/close` / `--color-bg-close` | `#5C5C5C` | 시트 닫기 원 |
-| `color/text/primary` / `--color-text-primary` | `#141414` | 본문 글자, 선택된 탭 |
-| `color/text/muted` / `--color-text-muted` | `#6B6B66` | 보조 글자, 선택되지 않은 탭 |
-| `color/text/disabled` / `--color-text-disabled` | `#8A8A84` | 비활성 버튼 글자 |
-| `color/text/on-ink` / `--color-text-on-ink` | `#FFFFFF` | 검정 위 글자 |
-| `color/text/danger` / `--color-text-danger` | `#C62828` | 오류, 반려 |
-| `color/border/line` / `--color-border-line` | `#E3E3DE` | 구분선, 진행 막대 바탕, 시트 손잡이 |
-| `color/icon/primary` / `--color-icon-primary` | `#141414` | 아이콘, 길찾기 대시 선 |
+색은 두 층이다. 원색(1층)은 값만 갖고, 화면과 컴포넌트는 의미 변수(2층)만 쓴다. 다크 모드나 고대비 모드를 만들 때는 의미 변수가 가리키는 원색만 바꾼다.
 
-- 초록 `#00D64F`는 흰 바탕 글자에 쓰지 않는다(대비 1.96:1). 초록 바탕 위 글자는 검정을 쓴다.
-- 수거함 마커 색(청록, 파랑, 갈색)과 지도 사진은 변수에 넣지 않았다. 지도 그림의 일부로 본다.
+**원색 (리마일 Primitives)**
+
+| 이름 | 값 | 이름 | 값 |
+|---|---|---|---|
+| `gray/0` | `#FFFFFF` | `green/500` | `#00D64F` |
+| `gray/50` | `#F3F3EF` | `green/700` | `#00873F` |
+| `gray/100` | `#E3E3DE` | `red/700` | `#C62828` |
+| `gray/400` | `#8A8A84` | `amber/700` | `#A35A00` |
+| `gray/500` | `#6B6B66` | `blue/600` | `#2F64C8` |
+| `gray/600` | `#5C5C5C` | `teal/600` | `#1F9E8F` |
+| `gray/800` | `#2E2E2E` | `brown/600` | `#9A7448` |
+| `gray/950` | `#141414` | `blue/500` | `#4B7FE0` |
+| | | `map/500` | `#5F7A63` |
+
+**의미 (리마일 v3.0)**
+
+| 변수 (Figma / CSS) | 원색 | 쓰이는 곳 |
+|---|---|---|
+| `color/bg/screen` / `--color-bg-screen` | gray/0 | 화면 바탕 |
+| `color/bg/surface` / `--color-bg-surface` | gray/50 | 카드, 보조 버튼, 길찾기 버튼 |
+| `color/bg/ink` / `--color-bg-ink` | gray/950 | 주 버튼, 선택된 칩 |
+| `color/bg/ink-pressed`, `color/bg/surface-pressed` | gray/800, gray/100 | 누르는 동안의 주·보조 버튼 |
+| `color/bg/reward` / `--color-bg-reward` | green/500 | 보상 순간(시작, 인증 완료, 교환 완료, 잔액 카드) |
+| `color/bg/close` | gray/600 | 시트 닫기 원 |
+| `color/bg/map` | map/500 | 지도 사진이 뜨기 전 바탕 |
+| `color/text/primary` | gray/950 | 본문 글자 |
+| `color/text/muted` | gray/500 | 보조 글자 |
+| `color/text/disabled` | gray/400 | 비활성 글자 |
+| `color/text/on-ink` | gray/0 | 검정 위 글자 |
+| `color/text/danger` | red/700 | 오류, 반려 |
+| `color/border/line` | gray/100 | 장식 구분선, 진행 막대 바탕 |
+| `color/border/strong` | gray/400 | 보조 버튼 테두리(경계 대비 3.47:1) |
+| `color/border/on-map` | gray/0 | 지도 위 마커와 점의 흰 테두리 |
+| `color/fill/progress` | green/700 | 진행 막대 채움(바탕과 대비 3:1 이상) |
+| `color/status/success`, `warning`, `info` | green/500, amber/700, blue/600 | 완료, 주의(가득 찬 수거함 등), 안내(관리자 확인 대기 등) |
+| `color/marker/can`, `paper`, `general` | teal/600, brown/600, blue/500 | 지도 마커와 범례. 색만으로 구분하지 않고 아이콘을 함께 쓴다 |
+| `color/overlay/dim`, `camera` | 검정 25%, 55% | 시트 뒤 어둡게, 카메라 위 안내 바탕 |
+| `color/icon/primary` | gray/950 | 아이콘, 길찾기 대시 선 |
+
+- 초록 `green/500`은 흰 바탕의 글자나 선에 쓰지 않는다(대비 1.96:1). 초록 바탕 위 글자는 검정을 쓴다.
+- 보상(`bg/reward`)과 완료(`status/success`)는 지금 같은 초록이지만 변수를 나눠 두었다. 보상 색을 바꿔도 완료 표시는 그대로 둘 수 있다.
 
 ---
 
@@ -68,41 +95,55 @@
 
 ---
 
-## 4. 모서리, 간격, 크기
+## 4. 모서리, 간격, 그림자, 크기
 
-| 변수 | 값 | 쓰이는 곳 |
+| 변수 (Figma / CSS) | 값 | 쓰이는 곳 |
 |---|---|---|
-| `radius/card` | 24 | 카드, 인증 사진 |
-| `radius/map-card` | 28 | 지도 아래 카드, 잔액 카드, 시트 위쪽 |
-| `radius/dialog` | 20 | 대화 상자 |
-| `radius/pill`, `radius/chip` | 999, 100 | 버튼, 칩 |
-| `space/4`~`space/24` | 4, 8, 12, 16, 20, 24 | 간격. 화면 좌우 여백은 20 |
+| `radius/xs` / `--radius-xs` | 6 | 범례의 작은 마름모 |
+| `radius/s` | 12 | 지도 마커, 길찾기 버튼 |
+| `radius/m` | 16 | 선택지 카드 |
+| `radius/l` | 24 | 카드, 인증 사진 |
+| `radius/xl` | 28 | 지도 아래 카드, 잔액 카드, 시트 위쪽 |
+| `radius/pill` | 999 | 버튼, 칩, 떠 있는 둥근 버튼 |
+| `space/4`~`space/24` / `--space-1`~`--space-6` | 4, 8, 12, 16, 20, 24 | 간격. 4의 배수만 쓴다. 화면 좌우 여백은 20 |
+| `V3/Shadow/S` / `--shadow-s` | y2 · 흐림 8 · 16% | 떠 있는 작은 버튼, 범례, 이름표 |
+| `V3/Shadow/M` / `--shadow-m` | y4 · 흐림 20 · 18% | 지도 위 카드 |
+| `V3/Shadow/Marker` / `--shadow-marker` | y2 · 흐림 8 · 25% | 지도 마커 |
 | `size/touch-min` | 44 | 누르는 곳의 최소 크기 |
 | `size/button-height` | 52 | 큰 버튼 높이 |
+
+- 화면 코드와 Figma 화면에는 숫자를 직접 쓰지 않고 위 변수를 쓴다. 아직 프로토타입의 안쪽 여백(padding) 일부는 숫자로 남아 있다.
 
 ---
 
 ## 5. 컴포넌트
 
+바탕 부품(Button, FilterChip, Card, Sheet / 확인 등)과, 바탕 위에 만든 패턴(Card / 수거함 같은 화면별 카드)을 나눈다. 새 카드나 확인 시트가 필요하면 컴포넌트를 새로 만들지 않고 바탕 부품을 쓴다.
+
+**바탕 부품**
+
 | 컴포넌트 | 속성 | 쓰이는 곳 |
 |---|---|---|
-| Button | Type: Primary, Secondary, On reward × State | 화면 아래 큰 버튼 |
-| Chip | | 계산 내역, 오늘 적립 |
+| Button | Type: Primary, Secondary, On reward × State: Default, Pressed, Focus, Loading, Disabled | 화면 아래 큰 버튼. Focus는 흰 틈과 검은 고리, Loading은 글자를 숨기고 원이 돈다 |
+| FilterChip | State: Default, Selected · Label | 목록의 품목 필터. 높이 44, 한 줄로 두고 옆으로 넘긴다 |
+| Chip | Style: Ink, Surface, Reward | 상태 표시. 누를 수 없다 |
 | IconButton | Style: Plain, Surface, Floating · Icon 바꾸기 | 닫기, 뒤로, 내 위치, 다음. 아이콘은 늘 가운데 |
 | Icon | camera, check, gift, close, back, gps, chev | 버튼과 목록 |
+| Card | Style: Surface, Screen, Reward, Floating | 카드 바탕. Reward는 한 화면에 하나만 |
+| Sheet / 확인 | Title, Body · Cancel, Confirm 버튼 | 되돌릴 수 없는 일 앞에서 한 번 묻는 시트(로그아웃, 걷기·인증 그만두기, 위치 권한) |
+| Sheet / 로그인 | | 로그인이 필요한 일을 누르면 올라온다 |
 | Tab bar | Active: 지도, 상점, 내 기록 | 하단 탭. 선택된 탭은 검정으로 채운 아이콘과 굵은 검정 글자 |
-| Card / 수거함 (지도) | | 지도 아래 카드 |
-| Card / 걷는 중 (지도) | | 걷는 중 카드. 도착 버튼 아래 그만두기 |
-| Card / 알아본 결과 (비춰 보기) | | 비춰 보기 결과 |
-| Card / 잔액, Card / 이번 주 걷기 | | 내 기록 |
-| Banner / 적립 알림 | | 내 기록 위쪽 알림 |
-| Sheet / 로그인, Sheet / 로그아웃 확인, Sheet / 그만두기 확인, Sheet / 위치 권한 | | 아래에서 올라오는 시트. 위에 손잡이(끌어서 닫기), 오른쪽 위에 닫기 원 |
-| Legend / 수거함 표시 | | 지도 왼쪽 위. 마커 색이 받는 품목(캔·병, 종이, 일반 쓰레기)을 알려 준다 |
-| Label / 선택한 수거함 | | 지도 위 이름표 |
-| Button / 길찾기 | | 지도 카드와 목록 |
-| Chip / 걷는 중 | | 걷는 중 화면 위쪽 |
-| Shapes | | 시작·완료 화면의 원, 둥근 네모, 사분원 |
-| Status / 완료 | Has chip | 인증 완료, 교환 완료의 제목 묶음 |
+| Legend / 수거함 표시 | | 지도 왼쪽 위. 마커의 색과 아이콘이 받는 품목을 알려 준다 |
+
+**패턴**
+
+| 컴포넌트 | 바탕 | 쓰이는 곳 |
+|---|---|---|
+| Card / 수거함 (지도), Card / 걷는 중 (지도) | Card Floating | 지도 아래 카드. 걷는 중에는 도착 버튼 아래 그만두기 |
+| Card / 알아본 결과 (비춰 보기) | Card Screen | 비춰 보기 결과 |
+| Card / 잔액 | Card Reward | 내 기록의 마일리지와 하루 한도 안내 |
+| Card / 이번 주 걷기 | Card Surface | 내 기록 |
+| Banner / 적립 알림, Label / 선택한 수거함, Button / 길찾기, Chip / 걷는 중, Status / 완료, Shapes | | 화면마다 한 곳에 쓰는 부품 |
 
 ---
 
@@ -120,6 +161,7 @@
 
 - 움직임은 세 곳에만 쓴다: 내 위치 점의 퍼지는 원, 길찾기 대시 선, 시작 화면의 퍼지는 고리.
 - 내 위치 버튼을 누르면 지도, 경로, 이름표, 내 위치 점이 함께 옮겨 가고 내 위치에 흰 원 선이 생긴다.
+- 시간은 `motion/fast`(0.2초, 마커 옮기기), `motion/base`(0.25초, 시트 올라오기) 두 가지다.
 - 기기에서 동작 줄이기를 켜면 모든 움직임을 멈춘다.
 
 ---
@@ -134,6 +176,8 @@
 - 시트가 열리면 초점이 시트 안에 머물고 Esc로 닫힌다. 닫으면 연 버튼으로 초점이 돌아간다.
 - 누를 수 없는 것은 버튼으로 만들지 않는다. 걷는 중 마커와 내 위치 점은 그림이다.
 - 품목 필터는 한 줄로 두고 옆으로 넘겨 본다.
+- 진행 막대는 채움과 바탕의 대비를 3:1 이상으로, 보조 버튼은 테두리로 경계를 보인다.
+- 지도 범례는 마커와 같은 색과 아이콘을 함께 보여 준다. 색약 사용자도 아이콘으로 구분한다.
 - 휴대폰에서 열면(화면 폭 500 이하, 세로) 휴대폰 틀, 가짜 상태 표시줄, 다이내믹 아일랜드, 시연 도구를 빼고 앱 화면이 휴대폰 화면을 꽉 채운다. 폭에 맞추고 높이는 화면 높이를 따른다. 위아래는 기기의 안전 영역만큼 비운다.
 
 ---
