@@ -1,6 +1,6 @@
 """works.json을 읽어 README.md와 index.html의 작업 목록 부분을 다시 쓴다.
 
-- 최신 작업: 날짜가 가장 최근인 3개 (GIF 카드)
+- 최근 작업: 날짜가 가장 최근인 3개 (GIF 카드)
 - 전체 작업: 모든 작업을 최신순 표로
 
 각 파일의 <!-- works:latest:start --> ~ end, <!-- works:all:start --> ~ end 사이만 바꾸고 나머지는 건드리지 않는다.
@@ -8,7 +8,7 @@
       python3 scripts/build_home.py --from-readme (README에서 직접 고친 글을 works.json에 먼저 옮긴 뒤 위와 같이 고침)
       python3 scripts/build_home.py --check       (고칠 것이 있으면 실패, 자동 점검용)
 
---from-readme가 옮기는 것: 최신 작업 카드의 제목·날짜·설명·내가 한 일, 전체 작업 표의 제목·날짜·한 줄 설명·작업 시간.
+--from-readme가 옮기는 것: 최근 작업 카드의 제목·날짜·설명·내가 한 일, 전체 작업 표의 제목·날짜·한 줄 설명·작업 시간.
 """
 import html, json, os, re, sys
 from urllib.parse import quote
@@ -131,7 +131,7 @@ def from_readme():
         if v and v != orig[w["folder"]].get(k) and w.get(k) != v:
             changes.append("%s.%s" % (w["folder"], k)); w[k] = v
 
-    # 최신 작업 카드: ### 제목 (YYYY.MM.DD) / 설명 / 내가 한 일: ... / ... [작업 설명](폴더/)
+    # 최근 작업 카드: ### 제목 (YYYY.MM.DD) / 설명 / 내가 한 일: ... / ... [작업 설명](폴더/)
     for block in re.split(r"(?m)^### ", section("latest"))[1:]:
         lines = [l.strip() for l in block.strip().split("\n")]
         fm = re.search(r"\[작업 설명\]\(([^)/]+)/\)", block)
