@@ -4,6 +4,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:1920px;height:1080px;overflow:hidden;background:#F1F1EE;color:#191919;font-family:"Noto Sans KR",sans-serif;-webkit-font-smoothing:antialiased}
 #left{position:absolute;left:48px;top:0;width:390px;height:1080px;display:flex;flex-direction:column;justify-content:center;transition:opacity .22s}
+#appico{align-self:flex-start;width:84px;height:84px;border-radius:22px;background:#fff;box-shadow:0 8px 20px rgba(25,25,25,.10),0 1px 3px rgba(25,25,25,.08);display:grid;place-items:center;margin-bottom:26px}
 #chip{align-self:flex-start;background:#FFCE52;color:#191919;font-weight:900;font-size:24px;line-height:1;letter-spacing:.04em;padding:13px 26px;border-radius:999px;margin-bottom:34px}
 #head{font-weight:900;font-size:56px;line-height:1.24;letter-spacing:-.02em;white-space:nowrap}
 #sub{margin-top:20px;font-size:27px;line-height:1.4;color:#6E6E6A;font-weight:400;white-space:nowrap}
@@ -32,7 +33,7 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#F1F1EE;color:#1
 #strip{display:none!important}
 </style></head>
 <body>
-<div id="left"><div id="chip"></div><div id="head"></div><div id="sub"></div></div>
+<div id="left"><div id="appico"><svg viewBox="0 0 30 30" width="54" height="54" aria-hidden="true"><circle cx="11" cy="12" r="10" fill="#0155BF"/><circle cx="19" cy="18" r="10" fill="#FFCE52" style="mix-blend-mode:multiply"/></svg></div><div id="chip"></div><div id="head"></div><div id="sub"></div></div>
 <div id="dev"><div id="bar"><b></b><b></b><b></b><span>맞춤표</span></div><div id="scr"><iframe id="appf" name="app" src="index.html"></iframe></div></div>
 <div id="right"><h2>주요 Task</h2>
  <div class="tk"><i>1</i><div><b>시작하기</b><small>첫 화면에 붙여 넣고 확인 한 번</small></div></div>
