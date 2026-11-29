@@ -3,7 +3,7 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:1920px;height:1080px;overflow:hidden;background:#F1F1EE;color:#191919;font-family:"Noto Sans KR",sans-serif;-webkit-font-smoothing:antialiased}
-#left{position:absolute;left:48px;top:0;width:390px;height:1080px;display:flex;flex-direction:column;justify-content:center}
+#left{position:absolute;left:48px;top:0;width:390px;height:1080px;display:flex;flex-direction:column;justify-content:center}#chip,#txt{transition:opacity .26s ease,transform .26s ease}#chip.out,#txt.out{opacity:0;transform:translateY(8px)}
 #appico{align-self:flex-start;width:84px;height:84px;border-radius:22px;background:#fff;box-shadow:0 8px 20px rgba(25,25,25,.10),0 1px 3px rgba(25,25,25,.08);display:grid;place-items:center;margin-bottom:26px}
 #chip{align-self:flex-start;background:#FFCE52;color:#191919;font-weight:900;font-size:24px;line-height:1;letter-spacing:.04em;padding:13px 26px;border-radius:999px;margin-bottom:34px}
 #head{font-weight:900;font-size:56px;line-height:1.24;letter-spacing:-.02em;white-space:nowrap}
@@ -33,7 +33,7 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#F1F1EE;color:#1
 #strip{display:none!important}
 </style></head>
 <body>
-<div id="left"><div id="appico"><svg viewBox="0 0 30 30" width="54" height="54" aria-hidden="true"><circle cx="11" cy="12" r="10" fill="#0155BF"/><circle cx="19" cy="18" r="10" fill="#FFCE52" style="mix-blend-mode:multiply"/></svg></div><div id="chip"></div><div id="head"></div><div id="sub"></div></div>
+<div id="left"><div id="appico"><svg viewBox="0 0 30 30" width="54" height="54" aria-hidden="true"><circle cx="11" cy="12" r="10" fill="#0155BF"/><circle cx="19" cy="18" r="10" fill="#FFCE52" style="mix-blend-mode:multiply"/></svg></div><div id="chip"></div><div id="txt"><div id="head"></div><div id="sub"></div></div></div>
 <div id="dev"><div id="bar"><b></b><b></b><b></b><span>맞춤표</span></div><div id="scr"><iframe id="appf" name="app" src="index.html"></iframe></div></div>
 <div id="right"><h2>주요 Task</h2>
  <div class="tk"><i>1</i><div><b>시작하기</b><small>첫 화면에 붙여 넣고 확인 한 번</small></div></div>
@@ -45,11 +45,10 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#F1F1EE;color:#1
 const $=s=>document.querySelector(s);
 // 왼쪽 안내: chip, head, sub / 오른쪽 목록: cur(진행 중 번호, 0이면 없음), done(끝난 개수)
 window.__step=(chip,head,sub,cur,done)=>{
-  const sw=(el,apply,same)=>{if(same)return;el.style.transition='opacity .12s,transform .12s';el.style.opacity=0;el.style.transform='translateY(6px)';
-    setTimeout(()=>{apply();el.style.transform='translateY(6px)';requestAnimationFrame(()=>{el.style.transition='opacity .13s,transform .13s';el.style.opacity=1;el.style.transform='translateY(0)'})},120)};
-  sw($('#chip'),()=>{$('#chip').textContent=chip},$('#chip').textContent===chip);
-  sw($('#head'),()=>{$('#head').innerHTML=head},$('#head').innerHTML===head);
-  sw($('#sub'),()=>{$('#sub').textContent=sub||'';$('#sub').style.display=sub?'':'none'},$('#sub').textContent===(sub||''));
+  const C=$('#chip'),T=$('#txt'),tk=head+'|'+(sub||'');
+  const swap=(el,key,set)=>{if(el.dataset.k===key)return;if(!el.dataset.k){set();el.dataset.k=key;return}el.classList.add('out');setTimeout(()=>{set();el.dataset.k=key;el.getBoundingClientRect();el.classList.remove('out')},260)};
+  swap(C,'c'+chip,()=>{C.textContent=chip});
+  swap(T,tk,()=>{$('#head').innerHTML=head;$('#sub').textContent=sub||'';$('#sub').style.display=sub?'':'none'});
   document.querySelectorAll('.tk').forEach((e,i)=>{e.className='tk'+(i<done?' done':(i+1===cur?' cur':''))});
 };
 // 아래 띠: 말하는 한 문장만. task=노랑(Task의 약속), story=검정(이야기)
