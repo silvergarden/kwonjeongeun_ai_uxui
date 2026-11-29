@@ -23,7 +23,7 @@ const {chromium}=require('playwright');const C=require('./common');const fs=requ
  await p.goto('file://'+require('path').resolve(__dirname,'stage.html'));
  await p.addStyleTag({content:C.fontCss()});
  const fr=p.frame({name:'app'});await fr.waitForSelector('#nav');
- const IW=1520,IH=1140;
+ const IW=1440,IH=1080;
  await fr.addStyleTag({content:C.fontCss()+`
  #fcur{position:fixed;z-index:99999;left:0;top:0;width:40px;height:40px;pointer-events:none;transform:translate(680px,520px)}
  #fring{position:fixed;inset:0;z-index:99996;pointer-events:none}
@@ -44,7 +44,7 @@ const {chromium}=require('playwright');const C=require('./common');const fs=requ
  let pos=[OX+fb.width/2,OY+fb.height*.6];await p.mouse.move(...pos);
  const W=ms=>p.waitForTimeout(ms);
  const recal=async()=>{const li=inn(...pos);fb=await p.locator('#appf').boundingBox();S=fb.width/IW;OX=fb.x;OY=fb.y;pos=[OX+li[0]*S,OY+li[1]*S]};
- const zoom=async(sel,k=1.7)=>{const c=await fr.locator(sel).first().evaluate(e=>{const r=e.getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]});await p.evaluate(a=>window.__zoom(...a),[c[0],c[1],k]);await W(800);await recal()};
+ const zoom=async(sel,k=1.46)=>{const c=await fr.locator(sel).first().evaluate(e=>{const r=e.getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]});await p.evaluate(a=>window.__zoom(...a),[c[0],c[1],k]);await W(800);await recal()};
  const unzoom=async()=>{await p.evaluate(()=>window.__zoom(0,0,0));await W(800);await recal()};
  const step=(chip,head,sub,cur,done)=>p.evaluate(a=>window.__step(...a),[chip,head,sub||'',cur,done]);
  const strip=(kind,t)=>p.evaluate(a=>window.__strip(...a),[kind,t]);
@@ -70,17 +70,17 @@ const {chromium}=require('playwright');const C=require('./common');const fs=requ
  await W(900);
  // TASK 1 시작하기
  await step('TASK 1 · 1/3','첫 화면에<br>붙여 넣어요','4과목 강의계획서',1,0);
- await zoom('.intake',1.45);await ck('[data-act=quick][data-q=syllabus]',{after:1300});
+ await zoom('.intake',1.25);await ck('[data-act=quick][data-q=syllabus]',{after:1300});
  await ck('#intake-send',{after:200});await unzoom();await W(900);
  await step('TASK 1 · 2/3','찾은 것과<br>제안을 나눠 봐요','공부 계획은 앱이 제안해요',1,0);
- await W(600);await fr.evaluate(()=>{const d=document.querySelector('.dlg .cbody');d.scrollTo({top:d.scrollHeight*0.42,behavior:'smooth'})});await W(1100);await recal();await zoom('.dlg .ch.sub',1.4);await circ('.dlg .ch.sub',{pad:8,padY:10,after:400});await fr.evaluate(()=>{const d=document.querySelector('.dlg .cbody');d.scrollTo({top:d.scrollHeight,behavior:'smooth'})});await W(1000);await recal();await zoom('.dlg .hrs',1.4);await circ('.dlg .hrs',{pad:8,padY:8,after:500});await unzoom();
+ await W(600);await fr.evaluate(()=>{const d=document.querySelector('.dlg .cbody');d.scrollTo({top:d.scrollHeight*0.42,behavior:'smooth'})});await W(1100);await recal();await zoom('.dlg .ch.sub',1.2);await circ('.dlg .ch.sub',{pad:8,padY:10,after:400});await fr.evaluate(()=>{const d=document.querySelector('.dlg .cbody');d.scrollTo({top:d.scrollHeight,behavior:'smooth'})});await W(1000);await recal();await zoom('.dlg .hrs',1.4);await circ('.dlg .hrs',{pad:8,padY:8,after:500});await unzoom();
  await step('TASK 1 · 2/3','확인 한 번에<br>넣어요','공부 시간은 바꿀 수 있어요',1,0);
  await mv('.dlg [data-act=confirm-apply]');await W(900);await press();await W(250);
  await step('TASK 1 · 3/3','새로 들어온 것이<br>반짝여요','시간표로 바로 돌아와요',1,0);
  await circ('.blk.study.fresh',{pad:10,after:900});mark('t1');
  // TASK 2 오늘 하기
  await step('TASK 2 · 1/2','오늘 할 일이<br>보여요','열자마자 5초 안에',2,1);
- await zoom('.today-c',1.6);await circ('.today-c .trow.study',{pad:6,after:300});
+ await zoom('.today-c',1.38);await circ('.today-c .trow.study',{pad:6,after:300});
  await step('TASK 2 · 2/2','끝내면<br>체크해요','한 번 눌러 남겨요',2,1);
  await ck('.today-c .trow.study input',{after:1100});await unzoom();mark('t2');
  // 이틀 뒤
@@ -90,13 +90,13 @@ const {chromium}=require('playwright');const C=require('./common');const fs=requ
  await circ('.dh.today',{pad:12,padY:10,after:300});mark('wed');
  // TASK 3 바뀌면 맞추기
  await step('TASK 3 · 1/3','앱이 먼저<br>물어봐요','“화요일 공부, 했어요?”',3,2);
- await zoom('.card.ask',1.6);await W(900);
+ await zoom('.card.ask',1.38);await W(900);
  await ck('.card.ask [data-act=miss-done]',{after:900});
  await step('TASK 3 · 2/3','못 했으면<br>옮겨 줘요','옮길 곳을 보여 주고, 그 자리에서',3,2);
  await ck('.card.ask [data-act=miss-no]',{after:1700});
  await ck('.card.ask [data-act=miss-move]',{after:500});await unzoom();
  await step('TASK 3 · 3/3','옮겼어요','마음에 안 들면 되돌려요',3,2);
- await zoom('.blk.study.fresh',1.8);await circ('.blk.study.fresh',{pad:10,after:200});await unzoom();
+ await zoom('.blk.study.fresh',1.55);await circ('.blk.study.fresh',{pad:10,after:200});await unzoom();
  await circ('.card.ask [data-act=undo]',{pad:8,after:700});mark('t3');
  // 끝
  await step('v5.0','맞춤표','조금 더 여유로운 대학 생활',0,3);
