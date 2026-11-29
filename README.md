@@ -10,6 +10,16 @@ UX/UI 디자이너 권정은의 바이브코딩 작업 모음입니다. AI와 �
 
 <!-- works:latest:start -->
 <!-- 자동으로 맞춰지는 부분입니다. 카드의 제목·날짜·설명·내가 한 일, 표의 제목·날짜·한 줄 설명·작업 시간은 여기서 고쳐도 1~2분 뒤 사이트 첫 화면에 반영됩니다. 링크와 순서는 고치지 마세요. -->
+### TableUp v2.0 프로토타입 (2026.11.29)
+
+단톡방에서 정한 팀플 시간에, 팀이 다 같이 앉을 로비 테이블을 지난 기록으로 골라 두고 당일에 센서로 다시 확인하는 앱의 개선안입니다. 바뀐 내용은 팀원에게 보낼 문구로 만들어 줍니다.
+
+내가 한 일: 대학 수업 팀 멘토링 · 정체성과 주요 Task 정의 · PRD · 디자인 시스템 · 유니버설 디자인 · 사용성 평가 · 가상 사용성 테스트
+
+[바로 보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/tableup/) · [작업 설명](tableup/) · [PRD](tableup/PRD.md) · [디자인 시스템](tableup/DESIGN.md)
+
+![TableUp v2.0 시연: 새로운 팀플 자리를 찾아 테이블을 정하고 팀원에게 공유하는 화면](tableup/%28Opus%29%20TableUp-v2.0.gif)
+
 ### REMILE v3.0 프로토타입 (2026.11.29)
 
 캠퍼스를 걷는 김에 쓰레기를 제대로 버리고 마일리지를 받는 앱의 개선안 프로토타입입니다. 버릴 쓰레기를 비추고, 맞는 수거함까지 걸어가, 사진 한 장으로 인증합니다.
@@ -29,16 +39,6 @@ UX/UI 디자이너 권정은의 바이브코딩 작업 모음입니다. AI와 �
 [바로 보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/matchumpyo/) · [작업 설명](matchumpyo/) · [PRD](matchumpyo/PRD.md) · [디자인 시스템](matchumpyo/DESIGN.md)
 
 ![맞춤표 v5.0 시연: 첫 화면에 강의계획서를 붙여 넣고 반영한 뒤, 못 한 공부를 옮기는 화면](matchumpyo/%28Fable%2BOpus%29%20Matchumpyo-v5.0.gif)
-
-### 우리 집 3D 룸 투어 (2026.11.17)
-
-37평 집을 평면도대로 세워 걸어서 둘러보는 3D 룸 투어입니다. 공개판에는 실제 사진을 넣지 않았습니다.
-
-내가 한 일: 기획 · 디자인 시스템 · 유니버설 디자인 기준 · 72개 항목 자동 점검
-
-[바로 보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/room-tour/) · [작업 설명](room-tour/) · [디자인 시스템](room-tour/DESIGN.md)
-
-![우리 집 3D 룸 투어 시연: 위에서 내려다본 집 모형](room-tour/%28Fable%29%20room-tour-v1.0.gif)
 <!-- works:latest:end -->
 
 ## 전체 작업
@@ -49,6 +49,7 @@ UX/UI 디자이너 권정은의 바이브코딩 작업 모음입니다. AI와 �
 <!-- 자동으로 맞춰지는 부분입니다. 카드의 제목·날짜·설명·내가 한 일, 표의 제목·날짜·한 줄 설명·작업 시간은 여기서 고쳐도 1~2분 뒤 사이트 첫 화면에 반영됩니다. 링크와 순서는 고치지 마세요. -->
 | 날짜 | 작업 | 한 줄 설명 | 작업 시간 | 링크 |
 |---|---|---|---|---|
+| 2026.11.29 | [TableUp v2.0 프로토타입](tableup/) | 팀플 테이블 플래너 앱 개선안 | 약&nbsp;20시간 | [바로&nbsp;보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/tableup/) |
 | 2026.11.29 | [REMILE v3.0 프로토타입](remile/) | 캠퍼스 분리배출 보상 앱 개선안 | 약&nbsp;16시간 | [바로&nbsp;보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/remile/) |
 | 2026.11.28 | [맞춤표 v5.0 프로토타입](matchumpyo/) | 대학생 주간 플래너 웹 개선안 | 약&nbsp;19시간 | [바로&nbsp;보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/matchumpyo/) |
 | 2026.11.17 | [우리 집 3D 룸 투어](room-tour/) | 평면도로 세운 집을 걸어서 둘러보는 3D 투어 | 약&nbsp;10시간 | [바로&nbsp;보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/room-tour/) |
