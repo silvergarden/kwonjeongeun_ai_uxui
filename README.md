@@ -12,7 +12,7 @@ UX/UI 디자이너 권정은의 바이브코딩 작업 모음입니다. AI와 �
 <!-- 자동으로 맞춰지는 부분입니다. 카드의 제목·날짜·설명·내가 한 일, 표의 제목·날짜·한 줄 설명·작업 시간은 여기서 고쳐도 1~2분 뒤 사이트 첫 화면에 반영됩니다. 링크와 순서는 고치지 마세요. -->
 ### TableUp v2.0 프로토타입 (2026.11.29)
 
-단톡방에서 정한 팀플 시간에 팀이 다 같이 앉을 로비 테이블을 지난 기록으로 골라 단톡방에 알리고, 당일에는 센서로 다시 확인하는 앱의 개선안입니다. 시간은 단톡방에서, 장소는 TableUp에서 정합니다.
+단톡방에서 정한 팀 모임 시간에 팀이 다 같이 앉을 로비 테이블을 지난 기록으로 골라 단톡방에 알리고, 당일에는 센서로 다시 확인하는 앱의 개선안입니다. 시간은 단톡방에서, 장소는 TableUp에서 정합니다.
 
 내가 한 일: 대학 수업 팀 멘토링 · 정체성과 주요 Task 정의 · PRD · 디자인 시스템 · 유니버설 디자인 · 사용성 평가 · 가상 사용성 테스트
 
@@ -49,7 +49,7 @@ UX/UI 디자이너 권정은의 바이브코딩 작업 모음입니다. AI와 �
 <!-- 자동으로 맞춰지는 부분입니다. 카드의 제목·날짜·설명·내가 한 일, 표의 제목·날짜·한 줄 설명·작업 시간은 여기서 고쳐도 1~2분 뒤 사이트 첫 화면에 반영됩니다. 링크와 순서는 고치지 마세요. -->
 | 날짜 | 작업 | 한 줄 설명 | 작업 시간 | 링크 |
 |---|---|---|---|---|
-| 2026.11.29 | [TableUp v2.0 프로토타입](tableup/) | 팀플 테이블 플래너 앱 개선안 | 약&nbsp;20시간 | [바로&nbsp;보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/tableup/) |
+| 2026.11.29 | [TableUp v2.0 프로토타입](tableup/) | 팀 모임 테이블 플래너 앱 개선안 | 약&nbsp;20시간 | [바로&nbsp;보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/tableup/) |
 | 2026.11.29 | [REMILE v3.0 프로토타입](remile/) | 캠퍼스 분리배출 보상 앱 개선안 | 약&nbsp;16시간 | [바로&nbsp;보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/remile/) |
 | 2026.11.28 | [맞춤표 v5.0 프로토타입](matchumpyo/) | 대학생 주간 플래너 웹 개선안 | 약&nbsp;22시간 | [바로&nbsp;보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/matchumpyo/) |
 | 2026.11.17 | [우리 집 3D 룸 투어](room-tour/) | 평면도로 세운 집을 걸어서 둘러보는 3D 투어 | 약&nbsp;10시간 | [바로&nbsp;보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/room-tour/) |
