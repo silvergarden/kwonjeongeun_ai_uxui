@@ -289,14 +289,14 @@ const burst=()=>{const cols=['#ff4f9a','#3c7bff','#ffe14d','#b69cff','#2bd67b','
 const R={};
 R.appts=()=>{const up=S.appts.filter(a=>!a.past).sort((a,b)=>wk(a.day)-wk(b.day)||DAYS.indexOf(a.day)-DAYS.indexOf(b.day)||a.time-b.time);const past=S.appts.filter(a=>a.past);
  let body;
- if(!up.length&&!past.length) body=`<div class="empty"><div class="syms">${['A','B','C','D'].map(L=>sym(L,36)).join('')}</div><p class="h-title">아직 정한 모임이 없어요</p><p style="font:400 15px/22px var(--kr);color:var(--ink2);margin:8px 0 24px">단톡방에서 모일 시간을 정했다면,<br>그 시간에 다 같이 앉을 테이블을 찾아 드려요</p><button class="btn dark hug" data-a="new">새로운 팀플 자리 찾기</button></div>`;
+ if(!up.length&&!past.length) body=`<div class="empty"><div class="syms">${['A','B','C','D'].map(L=>sym(L,36)).join('')}</div><p class="h-title">아직 정한 모임이 없어요</p><p style="font:400 15px/22px var(--kr);color:var(--ink2);margin:8px 0 24px">단톡방에서 모일 시간을 정했다면,<br>그 시간에 다 같이 앉을 테이블을 찾아 드려요</p><button class="btn dark hug" data-a="new">새로운 팀 모임 자리 찾기</button></div>`;
  else{ const seg=past.length?`<div class="seg" role="tablist"><button class="${S.seg==='up'?'on':''}" data-a="seg" data-v="up">예정</button><button class="${S.seg==='past'?'on':''}" data-a="seg" data-v="past">지난</button></div>`:'';
   if(past.length&&S.seg==='past') body=seg+past.map(apptCard).join('');
   else{const td=up.filter(a=>a.day===TODAY),nx=up.filter(a=>a.day!==TODAY);body=(S.netOff?`<div class="banner" role="status">${ic('info',16)}<span>인터넷에 연결되지 않았어요. 9:41에 마지막으로 받은 정보예요.</span></div>`:'')+seg+(up.length?'':`<div class="note">${ic('info',16)}예정된 모임이 없어요. + 버튼으로 새 모임을 정해 보세요.</div>`)+(td.length?`<p class="sec-h">오늘</p>${td.map(apptCard).join('')}`:'')+(nx.length?`<p class="sec-h" style="margin-top:20px">다가오는 모임</p>${nx.map(apptCard).join('')}`:'')+'<div style="height:70px"></div>';}
   body=`<div>${body}</div>`;}
- return `${sbar}${topTab('팀 모임')}<main class="bd" style="display:flex;flex-direction:column">${body}</main>${gnb()}<button class="fab" data-a="new" aria-label="새로운 팀플 자리 찾기">${ic('plus',28)}</button>`;};
+ return `${sbar}${topTab('팀 모임')}<main class="bd" style="display:flex;flex-direction:column">${body}</main>${gnb()}<button class="fab" data-a="new" aria-label="새로운 팀 모임 자리 찾기">${ic('plus',28)}</button>`;};
 R.search=()=>{const d=S.draft;const can=d.day&&d.time;
- return `${sbar}${topBack(d.edit?'시간 바꾸기':'새로운 팀플 자리 찾기')}<main class="bd"><h2 class="h-disp">${d.edit?'언제로<br>바꿀까요?':'몇 명이,<br>언제 모이세요?'}</h2>
+ return `${sbar}${topBack(d.edit?'시간 바꾸기':'새로운 팀 모임 자리 찾기')}<main class="bd"><h2 class="h-disp">${d.edit?'언제로<br>바꿀까요?':'몇 명이,<br>언제 모이세요?'}</h2>
  <div class="grp"><p class="lbl">장소</p><div class="chips"><button class="chip on" data-a="place">${PLACE}</button></div></div>
  <div class="grp"><p class="lbl">인원</p><div class="chips">${[2,3,4,5,6].map(n=>`<button class="chip${d.people===n?' on':''}" data-a="people" data-v="${n}">${n===6?'6명+':n+'명'}</button>`).join('')}</div><p class="cap" style="margin-top:8px">${d.edit?'이 모임의 인원이에요. 바꿀 수 있어요':`지난번 인원(${S.lastPeople}명)을 기억해 두었어요`}</p></div>
  <div class="grp"><p class="lbl">날짜</p><div class="chips">${ORDER.map(x=>`<button class="chip${d.day===x?' on':''}" data-a="day" data-v="${x}" aria-label="${x===TODAY?'오늘, ':''}${dl(x)}">${x===TODAY?'오늘':ds(x).split(' ')[0]} <span style="opacity:.7">${x}</span></button>`).join('')}</div><p class="cap" style="margin-top:8px">오늘부터 평일 5일 중에서 골라요</p></div>
@@ -402,7 +402,7 @@ const A={
  flag:v=>{S[v]=!S[v];render();},
  mapview:v=>{S.mapView=v;render();},
  mappeople:v=>{S.mapPeople=S.mapPeople===+v?null:+v;render();},
- tellhere:v=>{const L=v,ta=todayAppt();S.ov={t:'text',copy:true,head:'친구에게 보낼 내용',note:'복사해서 단톡방에 붙여 넣어 주세요',txt:`지금 공대 5호관 4층 로비 ${L} 테이블이 비어 있어요 (${T[L].where}, ${T[L].seats}석). 여기로 와!`+(ta&&ta.table===L?`\n${ta.time}:00부터는 내 팀플(${title(ta)}) 자리라 그 전까지 쓸 수 있어요.`:'')};render();},
+ tellhere:v=>{const L=v,ta=todayAppt();S.ov={t:'text',copy:true,head:'친구에게 보낼 내용',note:'복사해서 단톡방에 붙여 넣어 주세요',txt:`지금 공대 5호관 4층 로비 ${L} 테이블이 비어 있어요 (${T[L].where}, ${T[L].seats}석). 여기로 와!`+(ta&&ta.table===L?`\n${ta.time}:00부터는 내 팀 모임(${title(ta)}) 자리라 그 전까지 쓸 수 있어요.`:'')};render();},
  copytxt:()=>{const o=S.ov;const done=()=>{S.ov=null;toast('복사했어요','단톡방에 붙여 넣어 주세요');};const bad=()=>{S.ov={...o,copy:false,note:'복사하지 못했어요. 아래 글을 길게 눌러 전체 선택한 뒤 복사해 주세요'};render();focusOv();};try{navigator.clipboard.writeText(o.txt).then(done,bad);}catch(err){bad();}},
  notifyon:()=>{S.notifyDay=true;toast('당일 알림을 켰어요','모임 30분 전에 실제 테이블 상태를 알려 드려요');},
  rmname:v=>{const n=S.names[+v];S.names.splice(+v,1);toast('팀 이름을 지웠어요',`‘${n}’은 최근 이름에서 사라졌어요`);},
