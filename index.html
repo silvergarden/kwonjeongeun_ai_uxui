@@ -21,6 +21,13 @@
   h2 { font-size:19px; margin:0; line-height:1.4; }
   p { margin:0; color:var(--sub); font-size:15px; }
   .links { margin-top:auto; padding-top:10px; display:flex; gap:10px; flex-wrap:wrap; }
+  /* 한 줄에 놓인 카드끼리 날짜·제목·설명·내가 한 일·버튼의 시작선을 맞춘다 (설명이 짧은 카드는 아래가 빈다) */
+  @supports (grid-template-rows: subgrid) {
+    li { display:grid; grid-row:span 6; grid-template-rows:subgrid; row-gap:0; }
+    .body { grid-row:2 / span 5; display:grid; grid-template-rows:subgrid; row-gap:8px; }
+    .body > * { align-self:start; }
+    .links { margin-top:0; }
+  }
   a.btn { display:inline-flex; align-items:center; min-height:44px; padding:0 18px; border-radius:999px; font-size:15px; font-weight:700; text-decoration:none; }
   a.go { background:var(--ink); color:#fff; }
   a.doc { border:1px solid #8C8C88; color:var(--ink); }
