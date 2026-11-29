@@ -205,7 +205,6 @@ body.mobile #demo{display:none}
 .tagbig{width:132px;height:132px;border-radius:50%;background:var(--color-bg-surface);display:grid;place-items:center;align-self:center}.tagbig .ic{width:56px;height:56px}
 .tagbig.on{background:var(--color-bg-reward)}
 .legend .lgn{font-size:10px;line-height:12px;font-weight:500;color:var(--color-text-muted);border-left:1px solid var(--color-border-line);padding-left:8px;display:block}
-.legend:has(.lgn){gap:var(--space-2);padding:0 12px}
 .walkpill{display:flex;align-items:center;gap:var(--space-2);min-height:44px;padding:0 16px;border-radius:var(--radius-pill);background:var(--color-bg-ink);color:var(--color-text-on-ink);font-size:14px;font-weight:700;flex:none;text-align:left}.walkpill i{width:8px;height:8px;border-radius:50%;background:var(--color-bg-reward);flex:none}.walkpill span{flex:1}.walkpill b{text-decoration:underline}
 .ex{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:var(--radius-pill);background:rgba(0,0,0,.12);font-size:12px;line-height:16px;font-weight:700;vertical-align:1px}
 </style>
@@ -267,7 +266,7 @@ start:()=>`<div class="scr green start">${status()}<div style="flex:1;padding:17
 perm:()=>`<div class="scr">${status()}<div class="body center" style="justify-content:center;gap:var(--space-4)"><div class="big" data-pop>${I.mark}</div><div class="h1">가까운 수거함을 찾으려면<br>위치가 필요해요</div><div class="sub">걸은 거리를 계산해<br>마일리지에 더해 드려요.<br>위치는 수거함 찾기와 거리 계산에만 써요.</div></div><div class="cta"><button class="btn" data-a="locok" data-v="go">위치 허용하기</button><button class="btn sec" data-a="locno" data-v="go">나중에 하기</button></div></div>`,
 map:()=>{const b=bin(S.sel);const near=S.near;
 return `<div class="scr" style="background:none">${mapLayer(S.route&&!near,S.sel,true)}<div style="position:relative;z-index:5" class="primary">${status()}</div>
-<div class="legend fl" role="img" aria-label="마커는 수거함이 주로 받는 품목이에요. 병 모양은 캔과 유리병, 종이 모양은 종이, 쓰레기통 모양은 일반 쓰레기. 받는 품목 전체는 수거함을 누르면 보여요">${[['var(--color-marker-can)','캔·유리병','bottle'],['var(--color-marker-paper)','종이','paper'],['var(--color-marker-general)','일반 쓰레기','trash']].map(x=>`<span><i style="background:${x[0]}">${I[x[2]]}</i>${x[1]}</span>`).join('')}<span class="lgn">주로<br>받는 품목</span></div>
+<div class="legend fl" role="img" aria-label="마커는 수거함이 주로 받는 품목이에요. 병 모양은 캔과 유리병, 종이 모양은 종이, 쓰레기통 모양은 일반 쓰레기. 받는 품목 전체는 수거함을 누르면 보여요">${[['var(--color-marker-can)','캔·유리병','bottle'],['var(--color-marker-paper)','종이','paper'],['var(--color-marker-general)','일반 쓰레기','trash']].map(x=>`<span><i style="background:${x[0]}">${I[x[2]]}</i>${x[1]}</span>`).join('')}</div>
 <button class="rb fl ${S.center?'on':''}" style="right:12px;top:calc(var(--sat) + 8px)" data-a="gps" aria-label="현재 위치" aria-pressed="${S.center}">${I.gps}</button>
 <div class="mcard"><button class="pill" style="bottom:calc(100% + 8px)" data-a="go" data-v="list">목록 보기 ${I.chev}</button>
 <div class="mrow">${S.loc?`<div class="num">${near?5:b.dist}m</div>`:`<span class="badge">${I.pin}</span>`}<div style="flex:1;min-width:0"><div class="t-body-15b">${b.name}</div><div class="t-body-14 muted">${near?'수거함 바로 앞이에요':S.loc?'도보 '+b.walk+'분':'위치를 켜면 거리를 알려 드려요'}</div></div>${near?'':`<button class="dir ${S.route?'on':''}" data-a="route" aria-pressed="${S.route}">${I.dir}길찾기</button>`}</div><div class="sm" style="margin-top:-4px">${near?'비추기와 걷기를 건너뛰어요':b.types}</div>
