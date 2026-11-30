@@ -2,14 +2,16 @@
 
 | 항목 | 내용 |
 |---|---|
-| 문서 버전 | v2.0 · 2026. 11. 29. |
+| 문서 버전 | v2.0 · 2026. 11. 30. |
 | 상태 | 프로토타입 검증 완료 (가상 사용성 테스트 2회) |
 | 바로 보기 | https://silvergarden.github.io/kwonjeongeun_ai_uxui/tableup/ |
-| 디자인 시스템 | [DESIGN.md](DESIGN.md) |
+| 디자인 시스템 | [DESIGN.md](https://github.com/silvergarden/kwonjeongeun_ai_uxui/blob/main/tableup/DESIGN.md) |
+| 디자인 | [Figma 디자인 파일 (v2.0 섹션)](https://www.figma.com/design/9tVIQOP2xFQ0HazHRADVSZ) |
+| 프로토타입 (Claude) | [TableUp v2.0 아티팩트](https://claude.ai/artifact/AUFvY7oP89oLNjrXLxyEkg) (비공개, 공유 시 열람 가능) |
 
 ## 1. 한 줄 정의
 
-단톡방에서 정한 팀 모임 시간에, 팀이 다 같이 앉을 공대 5호관 4층 로비 테이블을 지난 기록으로 골라 두고, 당일에는 센서로 실제 상태를 다시 확인해 알려 주는 앱.
+단톡방에서 정한 팀 작업 시간에 모두가 앉을 수 있는 교내 테이블을 결정하고, 당일에는 센서로 테이블 사용 유무를 재확인하는 앱입니다. 팀 작업 시간은 단톡방에서, 팀 작업 장소는 TableUp 앱에서 정합니다.
 
 ## 2. 배경과 문제
 
