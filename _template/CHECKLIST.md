@@ -11,8 +11,8 @@
 
 ## 1-1. 멘토링 작업이면
 
-- [ ] 기존 첫 화면 `before-home.png`와 개선한 첫 화면 `after-home.png`를 같은 크기로 넣었다
-- [ ] README '내가 한 일' 다음에 `## 기존과 v버전` 칸(두 화면 + 비교표)을 넣었다. 형식은 `matchumpyo/README.md`
+- [ ] 초안 첫 화면 `before-home.png`와 개선한 첫 화면 `after-home.png`를 같은 크기로 넣었다
+- [ ] README '내가 한 일' 다음에 `## 초안과 v버전` 칸(두 화면 + 비교표)을 넣었다. 형식은 `matchumpyo/README.md`
 - [ ] 원본 화면의 학교 이름, 실제 지도 같은 부분을 흐리게 처리했다
 
 ## 2. 개인 정보 확인
