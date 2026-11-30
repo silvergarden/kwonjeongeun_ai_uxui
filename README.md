@@ -4,7 +4,7 @@ UX/UI 디자이너 권정은의 바이브코딩 작업 모음입니다. AI와 �
 
 [바로 보기 사이트](https://silvergarden.github.io/kwonjeongeun_ai_uxui/) · [LinkedIn](https://www.linkedin.com/in/jeongeunkwon/)
 
-## 최근 작업
+## 작업 둘러보기
 
 가장 최근에 만든 작업 3개입니다.
 
@@ -41,9 +41,9 @@ UX/UI 디자이너 권정은의 바이브코딩 작업 모음입니다. AI와 �
 ![맞춤표 v5.0 시연: 첫 화면에 강의계획서를 붙여 넣고 반영한 뒤, 못 한 공부를 옮기는 화면](matchumpyo/%28Fable%2BOpus%29%20Matchumpyo-v5.0.gif)
 <!-- works:latest:end -->
 
-## 전체 작업
+## 작업 목록
 
-최근 작업이 위에 옵니다. 이 부분과 위 최근 작업은 [works.json](works.json)으로 자동으로 만들어집니다.
+최근 작업이 위에 옵니다. 이 표와 위 작업 둘러보기는 [works.json](works.json)으로 자동으로 만들어집니다.
 
 <!-- works:all:start -->
 <!-- 자동으로 맞춰지는 부분입니다. 카드의 제목·날짜·설명·내가 한 일, 표의 제목·날짜·한 줄 설명·작업 시간은 여기서 고쳐도 1~2분 뒤 사이트 첫 화면에 반영됩니다. 링크와 순서는 고치지 마세요. -->
