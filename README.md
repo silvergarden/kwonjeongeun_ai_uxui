@@ -10,7 +10,7 @@ UX/UI 디자이너 권정은의 바이브코딩 작업 모음입니다. AI와 �
 
 <!-- works:latest:start -->
 <!-- 자동으로 맞춰지는 부분입니다. 카드의 제목·날짜·설명·내가 한 일, 표의 제목·날짜·한 줄 설명·작업 시간은 여기서 고쳐도 1~2분 뒤 사이트 첫 화면에 반영됩니다. 링크와 순서는 고치지 마세요. -->
-### TableUp v2.0 프로토타입 (2026.11.29)
+### TableUp v2.0 프로토타입 (2026. 11. 29.)
 
 단톡방에서 정한 팀 모임 시간에 팀이 다 같이 앉을 로비 테이블을 지난 기록으로 골라 단톡방에 알리고, 당일에는 센서로 다시 확인하는 앱의 개선안입니다. 시간은 단톡방에서, 장소는 TableUp에서 정합니다.
 
@@ -20,7 +20,7 @@ UX/UI 디자이너 권정은의 바이브코딩 작업 모음입니다. AI와 �
 
 ![TableUp v2.0 시연: 단톡방에서 시간을 정한 뒤 TableUp에서 테이블을 고르는 화면](tableup/%28Opus%29%20TableUp-v2.0.gif)
 
-### REMILE v3.0 프로토타입 (2026.11.29)
+### REMILE v3.0 프로토타입 (2026. 11. 29.)
 
 캠퍼스를 걷는 김에 쓰레기를 제대로 버리고 마일리지를 받는 앱의 개선안 프로토타입입니다. 버릴 쓰레기를 비추고, 맞는 수거함까지 걸어가, 사진 한 장으로 인증합니다.
 
@@ -30,7 +30,7 @@ UX/UI 디자이너 권정은의 바이브코딩 작업 모음입니다. AI와 �
 
 ![REMILE v3.0 시연: 시작 화면에서 지도로 들어가 가까운 수거함을 찾는 화면](remile/%28Fable%2BOpus%29%20Remile-v3.0.gif)
 
-### 맞춤표 v5.0 프로토타입 (2026.11.28)
+### 맞춤표 v5.0 프로토타입 (2026. 11. 28.)
 
 대학 수업 팀의 플래너 CampusFlow를 멘토링하며 만든 개선안입니다. 첫 화면에 강의계획서를 붙여 넣으면 강의, 마감, 공부 계획이 한 번에 들어가고, 못 한 공부가 있으면 앱이 먼저 묻고 그 자리에서 옮겨 줍니다.
 
@@ -49,11 +49,11 @@ UX/UI 디자이너 권정은의 바이브코딩 작업 모음입니다. AI와 �
 <!-- 자동으로 맞춰지는 부분입니다. 카드의 제목·날짜·설명·내가 한 일, 표의 제목·날짜·한 줄 설명·작업 시간은 여기서 고쳐도 1~2분 뒤 사이트 첫 화면에 반영됩니다. 링크와 순서는 고치지 마세요. -->
 | 날짜 | 작업 | 한 줄 설명 | 작업 시간 | 링크 |
 |---|---|---|---|---|
-| 2026.11.29 | [TableUp v2.0 프로토타입](tableup/) | 팀 모임 자리 찾기 앱 개선안 | 약&nbsp;20시간 | [바로&nbsp;보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/tableup/) |
-| 2026.11.29 | [REMILE v3.0 프로토타입](remile/) | 캠퍼스 분리배출 보상 앱 개선안 | 약&nbsp;16시간 | [바로&nbsp;보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/remile/) |
-| 2026.11.28 | [맞춤표 v5.0 프로토타입](matchumpyo/) | 대학생 주간 플래너 웹 개선안 | 약&nbsp;22시간 | [바로&nbsp;보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/matchumpyo/) |
-| 2026.11.17 | [우리 집 3D 룸 투어](room-tour/) | 평면도로 세운 집을 걸어서 둘러보는 3D 투어 | 약&nbsp;10시간 | [바로&nbsp;보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/room-tour/) |
-| 2026.11.13 | [태양계 3D 모형](solar-system/) | 초등 6학년~중학생 과학 수업용 모형 | 약&nbsp;8시간 | [바로&nbsp;보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/solar-system/) |
+| 2026.&nbsp;11.&nbsp;29. | [TableUp v2.0 프로토타입](tableup/) | 팀 모임 자리 찾기 앱 개선안 | 약&nbsp;20시간 | [바로&nbsp;보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/tableup/) |
+| 2026.&nbsp;11.&nbsp;29. | [REMILE v3.0 프로토타입](remile/) | 캠퍼스 분리배출 보상 앱 개선안 | 약&nbsp;16시간 | [바로&nbsp;보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/remile/) |
+| 2026.&nbsp;11.&nbsp;28. | [맞춤표 v5.0 프로토타입](matchumpyo/) | 대학생 주간 플래너 웹 개선안 | 약&nbsp;22시간 | [바로&nbsp;보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/matchumpyo/) |
+| 2026.&nbsp;11.&nbsp;17. | [우리 집 3D 룸 투어](room-tour/) | 평면도로 세운 집을 걸어서 둘러보는 3D 투어 | 약&nbsp;10시간 | [바로&nbsp;보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/room-tour/) |
+| 2026.&nbsp;11.&nbsp;13. | [태양계 3D 모형](solar-system/) | 초등 6학년~중학생 과학 수업용 모형 | 약&nbsp;8시간 | [바로&nbsp;보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/solar-system/) |
 <!-- works:all:end -->
 
 ## 폴더 구성
