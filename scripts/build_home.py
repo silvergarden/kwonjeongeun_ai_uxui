@@ -178,7 +178,7 @@ def main():
     works = load()
     plan = {
         "README.md": [("latest", readme_latest(works)), ("all", readme_all(works))],
-        "index.html": [("latest", page_latest(works))],
+        "index.html": [("latest", page_latest(works)), ("all", page_all(works))],
     }
     changed = []
     for path, parts in plan.items():
