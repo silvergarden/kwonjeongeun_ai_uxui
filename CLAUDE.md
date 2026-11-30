@@ -21,3 +21,8 @@
 - 이메일 주소를 README나 페이지에 글자로 적지 않는다. 사이트 첫 화면의 [이메일 복사] 버튼만 쓴다.
 - `room-tour/photos/`는 올리지 않는다(`.gitignore`에 있음).
 - 사용자는 README를 GitHub에서 직접 고치기도 한다. 그러면 Actions가 고친 글을 `works.json`과 첫 화면에 옮긴다. 문구를 바꿀 때는 먼저 `python3 scripts/build_home.py --from-readme`를 돌려 사용자 문구를 가져온 뒤 작업한다.
+
+## 링크드인 글
+
+- 작업 폴더의 `linkedin-post.md`는 사용자가 링크드인에 실제로 올린 글과 글자 하나까지 같게 둔다. 사용자가 올린 글을 붙여 주면 그대로 맞춘다.
+- 해시태그는 2개만 넣는다.
