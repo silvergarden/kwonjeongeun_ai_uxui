@@ -1,6 +1,6 @@
-![태양계 3D 모형 시연 영상](3D-Solar-System-v1.0.gif)
+![태양계 3D 모형 시연 영상](%28Fable%29%20solar-system-v1.0.gif)
 
-[전체 영상(MP4, 1분 8초)](3D-Solar-System-v1.0.mp4)
+[전체 영상(MP4, 1분 8초)](%28Fable%29%20solar-system-v1.0.mp4)
 
 [Fable 5.2] 태양계 3D 모형
 
