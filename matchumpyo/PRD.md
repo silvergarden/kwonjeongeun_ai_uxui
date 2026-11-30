@@ -1,6 +1,6 @@
-# 맞춤표 v5.0 프로토타입 PRD
+# 맞춤표 v5.0 PRD
 
-기준일: 2026. 11. 29. · 상태: v5.0 프로토타입 기준 초안
+기준일: 2026. 11. 30. · 상태: v5.0 프로토타입 기준
 
 ## 1. 한 줄 정의
 
@@ -8,7 +8,7 @@
 
 ## 2. 배경
 
-- 원본은 대학 수업의 한 팀이 만든 CampusFlow입니다. 이 문서에서는 '초안'이라고 부릅니다.
+- 대학 수업의 한 팀이 만든 CampusFlow를 이 문서에서는 '초안'이라고 부릅니다.
 - 초안은 규칙 기반 데모였고 실제 AI는 연결되어 있지 않았습니다. 메뉴가 기능마다 따로 있었고, 공부 계획은 우선순위를 입력하는 화면에서 따로 만들었습니다. 계획이 틀어졌을 때 다시 짜는 길은 없었습니다.
 - v5.0은 멘토링 과정에서 만든 개선안입니다. 하는 일이 이름에 드러나도록 이름을 맞춤표로 바꿨습니다. Claude 아티팩트 안에서 열면 실제 AI에 연결됩니다.
 
@@ -106,7 +106,7 @@
 
 ## 7. 초안과 달라진 것
 
-| | 초안 | v5.0 |
+|   | 초안 | v5.0 |
 |---|---|---|
 | 이름 | CampusFlow | 맞춤표 |
 | 메뉴 | 기능마다 메뉴가 따로 있음 | 내 시간표, AI 도우미, 설정 |
@@ -121,7 +121,7 @@
 - 카드 하나에 검은 채움 버튼은 하나입니다.
 - 앱이 정한 것과 사용자가 넣은 것을 나눠 보여 줍니다.
 - 질문은 앱이 먼저 하고, 답은 버튼 하나로 끝납니다. 사용자가 설정 화면에 다녀오지 않아도 됩니다.
-- 자세한 값은 [DESIGN.md](DESIGN.md)를 따릅니다.
+- 자세한 값은 [DESIGN.md](https://github.com/silvergarden/kwonjeongeun_ai_uxui/blob/main/matchumpyo/DESIGN.md)를 따릅니다.
 
 ## 9. 알려진 한계
 
@@ -137,7 +137,7 @@
 
 ## 10. 확인이 필요한 것
 
-- 대상 사용자와 해결하려는 문제는 원본 사이트와 화면에서 읽어 낸 것입니다. 원본을 만든 팀이 정한 정의와 맞는지 확인이 필요합니다.
+- 대상 사용자와 해결하려는 문제는 초안 사이트와 화면에서 읽어 낸 것입니다. 초안을 만든 팀이 정한 정의와 맞는지 확인이 필요합니다.
 - 세 Task의 성공 기준은 실제 사용자로 재 보지 않았습니다.
 - 공부 시간을 재는 기능을 뺀 판단이 맞는지 사용자에게 확인이 필요합니다.
 
@@ -145,4 +145,6 @@
 
 - 웹 프로토타입: https://silvergarden.github.io/kwonjeongeun_ai_uxui/matchumpyo/
 - Claude 아티팩트(AI 연결): https://claude.ai/artifact/PS6euc7hXvELSAVoubkNQk
-- 디자인 시스템: [DESIGN.md](DESIGN.md)
+- 디자인 시스템: [DESIGN.md](https://github.com/silvergarden/kwonjeongeun_ai_uxui/blob/main/matchumpyo/DESIGN.md)
+- 초안 사이트: https://yeeun9205.github.io/campusflow/
+- Figma: https://www.figma.com/design/0uChDD41pjFrqLoWsMJkQ2 (After v5.0 섹션)
