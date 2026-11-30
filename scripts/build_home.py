@@ -16,7 +16,8 @@ from urllib.parse import quote
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://silvergarden.github.io/kwonjeongeun_ai_uxui/"
 REPO = "https://github.com/silvergarden/kwonjeongeun_ai_uxui"
-LATEST = 3
+LATEST = 3          # README의 최근 작업 카드 수
+PAGE_CARDS = None   # 사이트 첫 화면 카드 수 (None이면 모든 작업을 최근 순으로)
 NEED = ["folder", "title", "date", "summary", "oneLine", "hours", "roles", "gif", "gifAlt", "docs"]
 
 
@@ -72,7 +73,7 @@ def readme_all(works):
 def page_latest(works):
     e = html.escape
     out = []
-    for w in works[:LATEST]:
+    for w in works[:PAGE_CARDS]:
         f = w["folder"]
         out.append("""    <li>
       <img loading="lazy" src="%s" alt="%s">
@@ -177,7 +178,7 @@ def main():
     works = load()
     plan = {
         "README.md": [("latest", readme_latest(works)), ("all", readme_all(works))],
-        "index.html": [("latest", page_latest(works)), ("all", page_all(works))],
+        "index.html": [("latest", page_latest(works))],
     }
     changed = []
     for path, parts in plan.items():
