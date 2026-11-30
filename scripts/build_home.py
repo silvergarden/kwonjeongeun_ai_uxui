@@ -1,14 +1,14 @@
 """works.json을 읽어 README.md와 index.html의 작업 목록 부분을 다시 쓴다.
 
-- 최근 작업: 날짜가 가장 최근인 3개 (GIF 카드)
-- 전체 작업: 모든 작업을 최신순 표로
+- 작업 둘러보기: GIF 카드 (README는 날짜가 가장 최근인 3개, 사이트는 전부)
+- 작업 목록: 모든 작업을 최신순 표로
 
 각 파일의 <!-- works:latest:start --> ~ end, <!-- works:all:start --> ~ end 사이만 바꾸고 나머지는 건드리지 않는다.
 실행: python3 scripts/build_home.py               (works.json 기준으로 README와 index.html을 고침)
       python3 scripts/build_home.py --from-readme (README에서 직접 고친 글을 works.json에 먼저 옮긴 뒤 위와 같이 고침)
       python3 scripts/build_home.py --check       (고칠 것이 있으면 실패, 자동 점검용)
 
---from-readme가 옮기는 것: 최근 작업 카드의 제목·날짜·설명·내가 한 일, 전체 작업 표의 제목·날짜·한 줄 설명·작업 시간.
+--from-readme가 옮기는 것: 작업 둘러보기 카드의 제목·날짜·설명·내가 한 일, 작업 목록 표의 제목·날짜·한 줄 설명·작업 시간.
 """
 import html, json, os, re, sys
 from urllib.parse import quote
@@ -16,7 +16,7 @@ from urllib.parse import quote
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://silvergarden.github.io/kwonjeongeun_ai_uxui/"
 REPO = "https://github.com/silvergarden/kwonjeongeun_ai_uxui"
-LATEST = 3          # README의 최근 작업 카드 수
+LATEST = 3          # README의 작업 둘러보기 카드 수
 PAGE_CARDS = None   # 사이트 첫 화면 카드 수 (None이면 모든 작업을 최근 순으로)
 NEED = ["folder", "title", "date", "summary", "oneLine", "hours", "roles", "gif", "gifAlt", "docs"]
 
@@ -132,7 +132,7 @@ def from_readme():
         if v and v != orig[w["folder"]].get(k) and w.get(k) != v:
             changes.append("%s.%s" % (w["folder"], k)); w[k] = v
 
-    # 최근 작업 카드: ### 제목 (YYYY.MM.DD) / 설명 / 내가 한 일: ... / ... [작업 설명](폴더/)
+    # 작업 둘러보기 카드: ### 제목 (YYYY.MM.DD) / 설명 / 내가 한 일: ... / ... [작업 설명](폴더/)
     for block in re.split(r"(?m)^### ", section("latest"))[1:]:
         lines = [l.strip() for l in block.strip().split("\n")]
         fm = re.search(r"\[작업 설명\]\(([^)/]+)/\)", block)
@@ -151,7 +151,7 @@ def from_readme():
         if plain:
             setv(w, "summary", " ".join(plain))
 
-    # 전체 작업 표: | 날짜 | [제목](폴더/) | 한 줄 설명 | 작업 시간 | 링크 |
+    # 작업 목록 표: | 날짜 | [제목](폴더/) | 한 줄 설명 | 작업 시간 | 링크 |
     for row in section("all").strip().split("\n")[2:]:
         cells = [c.strip() for c in row.strip().strip("|").split("|")]
         if len(cells) < 4:
