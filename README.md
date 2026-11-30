@@ -1,6 +1,6 @@
 # 권정은(kwonjeongeun)의 AI UX/UI 작업
 
-UX/UI 디자이너 권정은의 바이브코딩 작업 모음입니다. AI와 대화하며 프로토타입을 만들고, 기획 문서와 디자인 시스템을 함께 정리하며, 유니버설 디자인과 사용성 관점에서 점검합니다. 코드는 직접 쓰지 않습니다.
+UX/UI 디자이너 권정은의 바이브코딩 작업 모음입니다. AI와 대화하며 프로토타입을 만들고, 기획 문서와 디자인 시스템을 함께 정리합니다. 코드는 직접 쓰지 않습니다.
 
 [바로 보기 사이트](https://silvergarden.github.io/kwonjeongeun_ai_uxui/) · [LinkedIn](https://www.linkedin.com/in/jeongeunkwon/)
 
