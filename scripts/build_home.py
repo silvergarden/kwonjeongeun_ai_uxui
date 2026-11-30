@@ -56,7 +56,7 @@ def readme_latest(works):
         links = ["[바로 보기](%s%s/)" % (SITE, f), "[작업 설명](%s/)" % f]
         links += ["[%s](%s)" % (d["label"], url(f, d["file"])) for d in w["docs"]]
         out.append("### %s (%s)\n\n%s\n\n내가 한 일: %s\n\n%s\n\n![%s](%s)"
-                   % (w["title"], dot(w["date"], False), w["summary"], w["roles"], " · ".join(links), w["gifAlt"], url(f, w["gif"])))
+                   % (w["title"], dot(w["date"], True), w["summary"], w["roles"], " · ".join(links), w["gifAlt"], url(f, w["gif"])))
     return "\n\n".join(out)
 
 
@@ -66,7 +66,7 @@ def readme_all(works):
         f = w["folder"]
         # 작업 이름에 작업 설명(폴더) 링크를 걸고, 링크 칸에는 바로 보기만 둔다. &nbsp;로 짧은 칸이 두 줄로 깨지지 않게 한다.
         rows.append("| %s | [%s](%s/) | %s | %s | [바로&nbsp;보기](%s%s/) |"
-                    % (dot(w["date"], False), w["title"], f, w["oneLine"], w["hours"].replace(" ", "&nbsp;"), SITE, f))
+                    % (dot(w["date"], True).replace(" ", "&nbsp;"), w["title"], f, w["oneLine"], w["hours"].replace(" ", "&nbsp;"), SITE, f))
     return "\n".join(rows)
 
 
@@ -91,7 +91,7 @@ def page_latest(works):
 def page_all(works):
     e = html.escape
     return "\n".join('          <tr><td class="date">%s</td><td><a href="%s/">%s</a></td><td>%s</td><td>%s</td></tr>'
-                     % (dot(w["date"], False), e(w["folder"]), e(w["title"]), e(w["oneLine"]), e(w["hours"])) for w in works)
+                     % (dot(w["date"], True), e(w["folder"]), e(w["title"]), e(w["oneLine"]), e(w["hours"])) for w in works)
 
 
 def put(text, name, body, path):
@@ -119,7 +119,7 @@ def from_readme():
         return re.sub(r"<!--.*?-->", "", m.group(1), flags=re.S) if m else ""
 
     def ymd(s):
-        m = re.fullmatch(r"\s*(\d{4})\.\s*(\d{1,2})\.\s*(\d{1,2})\.?\s*", s)
+        m = re.fullmatch(r"\s*(\d{4})\.\s*(\d{1,2})\.\s*(\d{1,2})\.?\s*", s.replace("&nbsp;", " "))
         return "%s-%02d-%02d" % (m.group(1), int(m.group(2)), int(m.group(3))) if m else None
 
     changes = []
