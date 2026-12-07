@@ -1,12 +1,12 @@
-# TANGERINE Caffee v2.0 프로토타입
+# TANGERINE Cafe Menu v2.0
 
-![TANGERINE Caffee v2.0 시연](%28Opus%29%20TANGERINE-Caffee-v2.0.gif)
+![TANGERINE Cafe Menu v2.0 시연](%28Opus%29%20TANGERINE-Cafe-Menu-v2.0.gif)
 
 Claude와 대화하며 만든 동네 카페의 태블릿 주문 메뉴판입니다. 코드는 직접 쓰지 않았습니다.
 
 TANGERINE COFFEE CLUB은 직접 만든 재료로 기본 커피는 진지하게, 시그니처 음료는 재밌게 내는 동네 카페입니다. 귤은 카페 이름과 색, 그리고 오렌지 계열 커피 맛을 위해 가져왔습니다. 손님은 동네 단골과 근처 산업단지 직장인이고, 자리에 앉아 테이블의 태블릿으로 메뉴를 고르고 옵션을 정해 직원을 부르지 않고 주문합니다.
 
-- 바로 보기: https://silvergarden.github.io/kwonjeongeun_ai_uxui/tangerine-caffee/
+- 바로 보기: https://silvergarden.github.io/kwonjeongeun_ai_uxui/tangerine-cafe-menu/
 - Claude 아티팩트: https://claude.ai/artifact/3uw78gQG5Jkm49xVmq4BeS
 - Figma 디자인: https://www.figma.com/design/41jTOAf9MAyr2oih5OJjsu
 - 작업 기간: 2026. 12. 4.~2026. 12. 7.
@@ -48,7 +48,7 @@ TANGERINE COFFEE CLUB은 직접 만든 재료로 기본 커피는 진지하게, 
 | `images/` | 메뉴 사진 13장과 히어로 사진 2장 |
 | `before-home.png`, `after-home.png` | 초안 v1.0과 v2.0의 첫 화면(834×1194) |
 | `PRD.md` | 기획 문서. Figma 스펙(https://www.figma.com/spec/EjE30BAujJU2KUk8ZSM0q7)과 같은 내용입니다. |
-| `(Opus) TANGERINE-Caffee-v2.0.mp4`, `(Opus) TANGERINE-Caffee-v2.0.gif` | 시연 영상(34초, 소리 없음)과 미리 보기 GIF |
+| `(Opus) TANGERINE-Cafe-Menu-v2.0.mp4`, `(Opus) TANGERINE-Cafe-Menu-v2.0.gif` | 시연 영상(34초, 소리 없음)과 미리 보기 GIF |
 
 ## 알아 둘 점
 
