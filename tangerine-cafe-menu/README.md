@@ -20,7 +20,7 @@ TANGERINE COFFEE CLUB은 직접 만든 재료로 기본 커피는 진지하게, 
 |---|---|
 | ![초안 v1.0 첫 화면](before-home.png) | ![v2.0 첫 화면](after-home.png) |
 
-초안은 처음 만든 v1.0 「느린 오후」 메뉴판(https://claude.ai/artifact/Gk8aB8qSARQaLqNpoAPn1m)을 그대로 열어 찍었습니다. 두 장 모두 834×1194 태블릿 세로 크기입니다.
+초안은 처음 만든 [v1.0 「느린 오후」 메뉴판](https://claude.ai/artifact/Gk8aB8qSARQaLqNpoAPn1m#artboard-d2a505927832)을 그대로 열어 찍었습니다. 두 장 모두 834×1194 태블릿 세로 크기입니다.
 
 | | 초안 v1.0 | v2.0 |
 |---|---|---|
@@ -47,7 +47,7 @@ TANGERINE COFFEE CLUB은 직접 만든 재료로 기본 커피는 진지하게, 
 | `index.html` | 메뉴판 전체. 브라우저로 열면 됩니다(글꼴은 인터넷 연결 필요). |
 | `images/` | 메뉴 사진 13장과 히어로 사진 2장 |
 | `before-home.png`, `after-home.png` | 초안 v1.0과 v2.0의 첫 화면(834×1194) |
-| `PRD.md` | 기획 문서. Figma 스펙(https://www.figma.com/spec/EjE30BAujJU2KUk8ZSM0q7)과 같은 내용입니다. |
+| `PRD.md` | 기획 문서. [Figma 스펙](https://www.figma.com/spec/EjE30BAujJU2KUk8ZSM0q7)과 같은 내용입니다. |
 | `(Opus) TANGERINE-Cafe-Menu-v2.0.mp4`, `(Opus) TANGERINE-Cafe-Menu-v2.0.gif` | 시연 영상(34초, 소리 없음)과 미리 보기 GIF |
 
 ## 알아 둘 점
