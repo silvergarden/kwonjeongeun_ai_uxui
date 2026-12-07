@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><script>if(/[?&]embed/.test(location.search))document.documentElement.classList.add("embed");</script><style>.embed .controls{display:none}.embed .stage{padding:8px}</style>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TANGERINE 태블릿 메뉴판</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400..800&family=Gothic+A1:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: the café's own poster menu, nothing added around it.
+   IDEA: a TANGERINE ordering tablet (Tablet Portrait 834x1194) standing on the counter.
+   PICTURE: the tablet itself; photos exported from the Figma design file.
+   COLOUR and TYPE: Figma Tokens (ink, red, yellow, cream, paper, stage); Anton, Archivo, Gothic A1.
+   LAYOUT: fixed 834x1194 canvas in a plain ink tablet case, scaled to fit the stage under a small control bar. */
+:root{--stage:var(--cream);--ink:#19140f;--red:#f04420;--yellow:#ffd51e;--cream:#f4ead4;--paper:#fffaf0;--white:#ffffff;--case:#141414;--surface-header:var(--yellow);--surface-brand:var(--red);--state-selected:var(--yellow);--action-primary:var(--red);--action-highlight:var(--yellow);--accent-bang:var(--yellow);--accent-count:var(--red);--space-hair:2px;--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-7:32px;--radius-sm:8px;--radius-lg:16px;--radius-case:30px;--fs-11:11px;--fs-12:12px;--fs-13:13px;--fs-14:14px;--fs-15:15px;--fs-16:16px;--fs-17:17px;--fs-18:18px;--fs-20:20px;--fs-22:22px;--fs-26:26px;--fs-28:28px;--fs-30:30px;--fs-34:34px;--fs-38:38px;--fs-42:42px;--fs-46:46px;--fs-56:56px;--fs-60:60px;--fs-92:92px;--fs-150:150px;
+--font-display:"Anton","Gothic A1",sans-serif;--font-text:"Archivo","Gothic A1",sans-serif;--font-ko:"Gothic A1",sans-serif;--radius-md:14px;--radius-pill:999px;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--stage);color:var(--ink);font-family:var(--font-text);overflow:hidden;overscroll-behavior:none;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+img{display:block}
+.showcase{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;
+background:var(--stage)}
+.controls{position:relative;flex:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:var(--space-3);padding:12px 16px}
+.segmented{display:inline-flex;padding:4px;gap:var(--space-1);background:var(--white);border:1px solid rgba(25,20,15,.16);border-radius:var(--radius-pill)}
+.segmented button,.ghost-btn{min-height:40px;padding:0 18px;border-radius:var(--radius-pill);font-family:var(--font-ko);font-weight:800;font-size:var(--fs-14);line-height:1;white-space:nowrap;display:inline-flex;align-items:center;gap:var(--space-2)}
+.segmented button[aria-pressed="true"]{background:var(--ink);color:var(--white)}
+.segmented button[aria-pressed="false"]:hover,.ghost-btn:hover{background:var(--cream)}
+.ghost-btn{background:var(--white);border:1px solid rgba(25,20,15,.16)}
+.ghost-btn svg{width:18px;height:18px;flex:none}
+.size-note{pointer-events:none;position:absolute;right:16px;top:50%;transform:translateY(-50%);font-family:var(--font-text);font-size:var(--fs-12);font-weight:700;letter-spacing:.08em;opacity:.55}
+.stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:20px 16px}
+.tablet-fit{position:relative;flex:none}
+.tablet-device,.tablet-bare{position:absolute;left:0;top:0;width:max-content;transform-origin:0 0}
+.tablet-bare .tablet-frame{box-shadow:0 18px 40px rgba(25,20,15,.22)}
+.tablet-device{padding:14px;border-radius:var(--radius-case);background:var(--case);box-shadow:0 18px 40px rgba(20,20,20,.22)}
+.tablet-device .tablet-frame{border-radius:var(--radius-lg)}
+.tablet-frame{position:relative;width:834px;height:1194px;overflow:hidden}
+.concept{position:relative;width:100%;height:100%;overflow:hidden;display:flex;flex-direction:column;gap:var(--space-3);padding:22px;background:var(--cream);color:var(--ink);font-family:var(--font-text)}
+.tangerine-header{flex:none;height:100px;display:grid;grid-template-columns:72px 1fr auto;align-items:center;border:3px solid var(--ink);background:var(--surface-header)}
+.tangerine-mark{height:100%;display:grid;place-items:center;border-right:3px solid var(--ink);background:var(--surface-brand);color:var(--white);font-family:var(--font-display);font-size:var(--fs-42)}
+.tangerine-header h1{padding-left:16px;font-family:var(--font-display);font-size:var(--fs-42);font-weight:400;line-height:1}
+.tangerine-subline{display:flex;gap:var(--space-3);padding:7px 0 0 16px;font-size:var(--fs-11);font-weight:700;letter-spacing:.1em}
+.tangerine-open{margin-right:16px;padding:9px 14px;transform:rotate(3deg);border:2px solid var(--ink);border-radius:var(--radius-pill);background:var(--white);font-family:var(--font-display);font-size:var(--fs-22)}
+.tangerine-hero{position:relative;flex:none;height:250px;overflow:hidden;border:3px solid var(--ink);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.tangerine-hero.is-dragging{cursor:grabbing}
+.tangerine-hero img{width:100%;height:100%;object-fit:cover;object-position:center 40%;-webkit-user-drag:none;pointer-events:none}
+.hero-slide{position:absolute;inset:0;visibility:hidden}
+.hero-slide.is-active,.hero-slide.is-leaving,.hero-slide.is-manual{visibility:visible}
+.hero-slide.is-settling{transition:transform 280ms cubic-bezier(.2,.8,.2,1)}
+.hero-slide.is-animated.is-active{animation:hero-in 800ms cubic-bezier(.65,0,.35,1) both}
+.hero-slide.is-animated.is-leaving{animation:hero-out 800ms cubic-bezier(.65,0,.35,1) both}
+.hero-slide.is-animated.is-flung{animation-duration:460ms;animation-timing-function:cubic-bezier(.25,.9,.35,1)}
+.hero-slide.is-animated.is-active .tangerine-hero-type{animation:hero-type-in 700ms 260ms cubic-bezier(.2,.8,.2,1) both}
+.hero-slide.is-animated.is-flung.is-active .tangerine-hero-type{animation-delay:120ms}
+.hero-slide.is-animated.is-reverse.is-active{animation-name:hero-in-reverse}
+.hero-slide.is-animated.is-reverse.is-leaving{animation-name:hero-out-reverse}
+.hero-slide.is-animated.is-reverse.is-active .tangerine-hero-type{animation-name:hero-type-in-reverse}
+@keyframes hero-in{from{transform:translateX(calc(100% + var(--from,0px)))}to{transform:translateX(0)}}
+@keyframes hero-out{from{transform:translateX(var(--from,0px))}to{transform:translateX(-100%)}}
+@keyframes hero-in-reverse{from{transform:translateX(calc(-100% + var(--from,0px)))}to{transform:translateX(0)}}
+@keyframes hero-out-reverse{from{transform:translateX(var(--from,0px))}to{transform:translateX(100%)}}
+@keyframes hero-type-in{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+@keyframes hero-type-in-reverse{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:translateX(0)}}
+.hero-dots{position:absolute;z-index:2;right:18px;bottom:18px;display:flex;gap:var(--space-2)}
+.hero-dots span{width:10px;height:10px;border:2px solid var(--ink);border-radius:var(--radius-pill);background:var(--white);transition:width 300ms ease,background 300ms ease}
+.hero-dots span.is-active{width:28px;background:var(--state-selected)}
+.tangerine-sticker{z-index:2;position:absolute;top:17px;right:17px;width:78px;height:78px;display:grid;place-items:center;transform:rotate(8deg);border:2px solid var(--ink);border-radius:var(--radius-pill);background:var(--surface-header);text-align:center;font-family:var(--font-display);font-size:var(--fs-16);line-height:1.05}
+.tangerine-hero-type{position:absolute;left:20px;bottom:18px;color:var(--white);text-shadow:0 2px 14px rgba(0,0,0,.25)}
+.tangerine-hero-type>span{font-size:var(--fs-12);font-weight:700;letter-spacing:.1em}
+.tangerine-hero-type h2{margin-top:8px;font-family:var(--font-ko);font-size:var(--fs-46);font-weight:800;line-height:1.08;letter-spacing:-.04em}
+.tangerine-menu{flex:1;min-height:0;display:grid;grid-template-columns:196px 1fr;border:3px solid var(--ink)}
+.tangerine-menu-nav{display:flex;flex-direction:column;padding:18px 16px;border-right:3px solid var(--ink);background:var(--surface-brand);color:var(--white)}
+.tangerine-menu-nav h2{margin-bottom:20px;font-family:var(--font-ko);font-size:var(--fs-38);font-weight:800;line-height:1.08;letter-spacing:-.05em}
+.category-actions{display:grid;gap:var(--space-2)}
+.category-actions button{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border:1.5px solid var(--white);border-radius:var(--radius-pill);color:var(--white);font-size:var(--fs-13);font-weight:700;letter-spacing:.1em;transition:140ms ease}
+.category-actions button span{opacity:.6}
+.category-actions button:hover{background:rgba(255,255,255,.16)}
+.category-actions button.is-active{border-color:var(--state-selected);background:var(--state-selected);color:var(--ink)}
+.tangerine-menu-nav p{margin-top:auto;font-family:var(--font-ko);font-size:var(--fs-11);font-weight:600;line-height:1.7}
+.tangerine-list{display:flex;flex-direction:column;overflow-y:auto;background:var(--paper)}
+.tangerine-item{flex:1 0 104px;width:100%;display:grid;grid-template-columns:80px 1fr auto 44px;align-items:center;gap:var(--space-4);padding:10px 16px 10px 14px;border-bottom:2px solid var(--ink);text-align:left;transition:background 140ms ease}
+.tangerine-item:last-child{border-bottom:0}
+.tangerine-item:hover{background:var(--state-selected)}
+.tangerine-item-photo{position:relative;width:80px;height:80px;border:2px solid var(--ink);border-radius:var(--radius-sm);background:var(--cream)}
+.tangerine-item-photo img{width:100%;height:100%;object-fit:cover;border-radius:var(--radius-sm)}
+.tangerine-item-copy{display:grid;gap:var(--space-2)}
+.tangerine-item-name{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-1) 8px}
+.tangerine-item-name strong{white-space:nowrap;font-family:var(--font-display);font-size:var(--fs-30);font-weight:400;line-height:1}
+.item-tag{display:inline-block;padding:3px 7px;border-radius:var(--radius-pill);font-size:var(--fs-11);font-weight:800;letter-spacing:.08em}
+.item-tag--best{background:var(--ink);color:var(--accent-bang)}
+.item-tag--new{background:var(--accent-count);color:var(--white)}
+.tangerine-item-ko{font-family:var(--font-ko);font-size:var(--fs-17);font-weight:600}
+.tangerine-item-copy small{font-size:var(--fs-12);font-weight:500;opacity:.6}
+.tangerine-item-price{font-size:var(--fs-14);font-weight:700;font-variant-numeric:tabular-nums}
+.tangerine-item-add{position:relative;width:42px;height:42px;display:grid;place-items:center;border:2px solid var(--ink);border-radius:var(--radius-pill);background:var(--white);transition:140ms ease}
+.tangerine-item-add svg{width:18px}
+.tangerine-item.is-in-cart .tangerine-item-add{background:var(--ink);color:var(--state-selected)}
+.tangerine-item-count{position:absolute;top:-7px;right:-7px;min-width:22px;height:22px;display:grid;place-items:center;padding:0 5px;border:2px solid var(--ink);border-radius:var(--radius-pill);background:var(--accent-count);color:var(--white);font-size:var(--fs-12);font-weight:800}
+.order-bar{flex:none;height:76px;display:grid;grid-template-columns:48px minmax(0,1fr) auto auto;align-items:center;gap:var(--space-4);padding:0 12px 0 14px;border:3px solid var(--ink);background:var(--paper);transition:background 200ms ease}
+.order-bar.has-items{background:var(--ink);color:var(--white)}
+.order-bar-count{width:46px;height:46px;display:grid;place-items:center;border:2px solid currentColor;border-radius:var(--radius-pill);font-family:var(--font-display);font-size:var(--fs-22)}
+.order-bar.has-items .order-bar-count{border-color:var(--state-selected);background:var(--state-selected);color:var(--ink);animation:pop 320ms cubic-bezier(.3,1.6,.5,1)}
+.order-bar-copy span{font-size:var(--fs-11);font-weight:700;letter-spacing:.1em;opacity:.6}
+.order-bar-copy p{margin-top:3px;overflow:hidden;font-family:var(--font-ko);font-size:var(--fs-14);font-weight:600;white-space:nowrap;text-overflow:ellipsis}
+.order-bar-total{font-family:var(--font-display);font-size:var(--fs-28);font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}
+.order-bar-action{height:52px;display:flex;align-items:center;gap:var(--space-2);padding:0 22px;border:2px solid var(--ink);border-radius:var(--radius-pill);background:var(--action-highlight);color:var(--ink);font-family:var(--font-ko);font-size:var(--fs-15);font-weight:800;white-space:nowrap}
+.order-bar-action svg{width:18px}
+.order-bar-action:disabled{background:transparent;opacity:.35;cursor:default}
+.sheet-layer{position:absolute;z-index:20;inset:0;display:flex;align-items:flex-end;background:rgba(25,20,15,.55);animation:fade-in 180ms ease}
+.sheet{width:100%;max-height:92%;overflow-y:auto;padding:22px 26px 26px;border-top:3px solid var(--ink);background:var(--cream);animation:sheet-in 260ms cubic-bezier(.2,.8,.2,1)}
+.sheet-top{display:flex;justify-content:space-between;align-items:center;font-size:var(--fs-12);font-weight:800;letter-spacing:.1em}
+.sheet-close{width:44px;height:44px;display:grid;place-items:center;border:2px solid var(--ink);border-radius:var(--radius-pill);background:var(--white)}
+.sheet-close svg{width:18px}
+.item-sheet-head{display:flex;align-items:stretch;gap:var(--space-6);margin-top:8px;padding-bottom:16px;border-bottom:3px solid var(--ink)}
+.item-sheet-photo{flex:none;width:280px;height:280px;transform:rotate(-2deg);border:3px solid var(--ink);border-radius:var(--radius-md);background:var(--paper);box-shadow:4px 4px 0 var(--ink);overflow:hidden}
+.item-sheet-photo img{width:100%;height:100%;object-fit:cover}
+.item-sheet-title{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+.item-sheet-head .item-tag{margin-bottom:10px}
+.item-sheet-head h2{font-family:var(--font-display);font-size:var(--fs-56);font-weight:400;line-height:.95}
+.item-sheet-ko{margin-top:8px;font-family:var(--font-ko);font-size:var(--fs-20);font-weight:700}
+.item-sheet-price{margin-top:auto;padding-top:12px;font-family:var(--font-display);font-size:var(--fs-34);font-weight:400;white-space:nowrap}
+.item-sheet-story{margin-top:12px;font-family:var(--font-ko);font-size:var(--fs-14);line-height:1.7}
+.item-sheet-note{display:block;margin-top:6px;font-size:var(--fs-12);font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.55}
+.option-groups{margin-top:18px;border-top:2px solid var(--ink)}
+.option-group{display:grid;grid-template-columns:150px 1fr;align-items:center;padding:12px 0;border-bottom:1.5px solid rgba(25,20,15,.18)}
+.option-label span{display:block;font-size:var(--fs-11);font-weight:800;letter-spacing:.1em}
+.option-label small{display:block;margin-top:3px;font-family:var(--font-ko);font-size:var(--fs-16);font-weight:600;opacity:.6}
+.option-choices{display:grid;grid-auto-columns:1fr;grid-auto-flow:column;gap:var(--space-2)}
+.option-choices button{height:52px;display:flex;justify-content:center;align-items:center;gap:var(--space-2);border:2px solid var(--ink);border-radius:var(--radius-pill);background:var(--paper);font-family:var(--font-ko);font-size:var(--fs-15);font-weight:800;transition:120ms ease}
+.option-choices button small{font-size:var(--fs-12);font-weight:700;opacity:.65}
+.option-choices button.is-active{background:var(--ink);color:var(--state-selected)}
+.option-fixed{justify-self:start;padding:10px 16px;border:2px dashed var(--ink);border-radius:var(--radius-pill);font-size:var(--fs-13);font-weight:800;letter-spacing:.08em}
+.option-empty{padding:16px 0;font-family:var(--font-ko);font-size:var(--fs-13);font-weight:600;opacity:.7}
+.sheet-actions{display:flex;gap:var(--space-3);margin-top:22px}
+.primary-action{flex:1;height:64px;border:3px solid var(--ink);border-radius:var(--radius-pill);background:var(--action-primary);color:var(--white);box-shadow:4px 4px 0 var(--ink);font-family:var(--font-ko);font-size:var(--fs-18);font-weight:800;transition:100ms ease}
+.primary-action:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.primary-action:disabled{opacity:.4;cursor:default}
+.secondary-action{height:64px;padding:0 26px;border:3px solid var(--ink);border-radius:var(--radius-pill);background:var(--paper);font-family:var(--font-ko);font-size:var(--fs-15);font-weight:800}
+.stepper{display:flex;align-items:center;border:3px solid var(--ink);border-radius:var(--radius-pill);background:var(--white)}
+.stepper button{display:grid;place-items:center}
+.stepper button:disabled{opacity:.25;cursor:default}
+.stepper span{text-align:center;font-family:var(--font-display);font-variant-numeric:tabular-nums}
+.stepper--md{height:64px}.stepper--md button{width:58px;height:58px}.stepper--md svg{width:20px}.stepper--md span{min-width:36px;font-size:var(--fs-26)}
+.stepper--sm{height:46px;border-width:2px}.stepper--sm button{width:42px;height:42px}.stepper--sm svg{width:16px}.stepper--sm span{min-width:26px;font-size:var(--fs-20)}
+.cart-top{align-items:center;margin-top:18px;padding-bottom:18px;border-bottom:3px solid var(--ink)}
+.cart-title{letter-spacing:0;font-family:var(--font-display);font-size:var(--fs-56);font-weight:400;line-height:.95}
+.cart-lines{max-height:560px;overflow-y:auto}
+.cart-line{display:grid;grid-template-columns:44px 168px 1fr auto 104px;align-items:center;gap:var(--space-5);padding:8px 0;border-bottom:2px solid var(--ink)}
+.cart-line-photo{width:168px;height:168px;object-fit:cover;border:2px solid var(--ink);border-radius:var(--radius-md)}
+.cart-line strong{font-family:var(--font-display);font-size:var(--fs-26);font-weight:400;line-height:1}
+.cart-line-ko{margin-top:5px;font-family:var(--font-ko);font-size:var(--fs-16);font-weight:600}
+.cart-line-btns{margin-top:6px;display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.cart-line-change{min-height:44px;padding:0 16px;display:inline-flex;align-items:center;gap:var(--space-hair);border:2px solid var(--ink);border-radius:var(--radius-pill);background:var(--paper);color:var(--ink);font-family:var(--font-ko);font-size:var(--fs-13);font-weight:800;cursor:pointer}
+.cart-line-change svg{width:14px;height:14px}
+.cart-line-del{width:44px;height:44px;margin-right:-4px;display:grid;place-items:center;padding:0;border:2px solid var(--ink);border-radius:var(--radius-pill);background:var(--white);color:var(--ink);cursor:pointer}
+.cart-line-del svg{width:18px;height:18px}
+.cart-line-options{margin-top:4px;font-family:var(--font-ko);font-size:var(--fs-12);font-weight:700;letter-spacing:.04em;opacity:.6}
+.cart-line-total{text-align:right;font-size:var(--fs-16);font-weight:800;font-variant-numeric:tabular-nums}
+.cart-empty{padding:32px 0 108px;text-align:center;font-family:var(--font-ko);font-size:var(--fs-14);font-weight:600}
+.cart-summary{position:relative;display:grid;grid-template-columns:44px 168px 1fr;column-gap:20px;justify-content:space-between;align-items:baseline;padding-top:18px}
+.cart-summary>span{font-size:var(--fs-12);font-weight:800;letter-spacing:.1em}
+.cart-summary strong{font-family:var(--font-display);font-size:var(--fs-46);font-weight:400;font-variant-numeric:tabular-nums}
+.complete-layer{position:absolute;z-index:30;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:60px;background:var(--surface-header);text-align:center;animation:fade-in 220ms ease}
+.complete-layer>span:first-child{font-size:var(--fs-12);font-weight:800;letter-spacing:.14em}
+.complete-layer h2{margin-top:18px;font-family:var(--font-display);font-size:var(--fs-150);font-weight:400;line-height:.85}
+.complete-number{width:210px;height:210px;display:grid;place-content:center;gap:var(--space-2);margin-top:30px;transform:rotate(-6deg);border:3px solid var(--ink);border-radius:var(--radius-pill);background:var(--surface-brand);color:var(--white);box-shadow:6px 6px 0 var(--ink)}
+.complete-number small{font-family:var(--font-ko);font-size:var(--fs-14);font-weight:700}
+.complete-number strong{font-family:var(--font-display);font-size:var(--fs-92);font-weight:400;line-height:1}
+.complete-layer p{margin-top:32px;font-family:var(--font-ko);font-size:var(--fs-16);font-weight:600;line-height:1.7}
+.complete-summary{margin-top:10px;font-family:var(--font-ko);font-size:var(--fs-13);font-weight:700;opacity:.7}
+.complete-layer .primary-action{flex:none;width:320px;margin-top:34px}
+@keyframes fade-in{from{opacity:0}}
+@keyframes sheet-in{from{transform:translateY(100%)}}
+@keyframes pop{40%{transform:scale(1.25)}}
+.brand-bang{color:var(--accent-bang)}
+.brand-bang--outlined{-webkit-text-stroke:5px var(--ink);paint-order:stroke fill;text-shadow:6px 6px 0 var(--ink)}
+.tangerine-item-bang{position:absolute;bottom:30px;left:9px;font-family:var(--font-display);font-size:var(--fs-60);line-height:1;-webkit-text-stroke:4px var(--ink);paint-order:stroke fill;transform-origin:50% 100%;pointer-events:none;animation:bang 900ms linear both}
+.tangerine-item.is-banging .tangerine-item-add{animation:add-press 360ms cubic-bezier(.2,.9,.3,1)}
+@keyframes add-press{0%{transform:scale(.8)}45%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes bang{0%{opacity:0;transform:translateY(34px) scale(1.3,.3)}16%{opacity:1;transform:translateY(-20px) rotate(-4deg) scale(.8,1.3)}30%{transform:translateY(0) rotate(-8deg) scale(1.16,.82)}42%{transform:rotate(-8deg) scale(.96,1.05)}52%,82%{opacity:1;transform:rotate(-8deg) scale(1)}90%{opacity:1;transform:rotate(-8deg) scale(1.22)}100%{opacity:0;transform:rotate(-8deg) scale(0)}}
+.complete-bang{display:inline-block;transform-origin:50% 100%;cursor:pointer;animation:complete-bang-in 520ms 220ms cubic-bezier(.2,.9,.3,1) both,complete-bang-hop 2400ms 1200ms linear infinite}
+.complete-bang.is-tapped{animation:complete-bang-tap 380ms cubic-bezier(.2,.9,.3,1) both,complete-bang-hop 2400ms 1600ms linear infinite}
+@keyframes complete-bang-in{0%{opacity:0;transform:translateY(70px) scale(1.4,.3)}40%{opacity:1;transform:translateY(-26px) scale(.82,1.28)}62%{transform:translateY(0) scale(1.18,.8)}80%{transform:scale(.96,1.06)}100%{transform:scale(1)}}
+@keyframes complete-bang-tap{0%{transform:scale(1.2,.78)}40%{transform:translateY(-30px) rotate(-6deg) scale(.86,1.2)}70%{transform:translateY(0) scale(1.14,.84)}100%{transform:scale(1)}}
+@keyframes complete-bang-hop{0%,84%,100%{transform:none}87%{transform:scale(1.16,.8)}91%{transform:translateY(-24px) rotate(-5deg) scale(.88,1.16)}95%{transform:translateY(0) scale(1.1,.88)}98%{transform:scale(.98,1.03)}}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+
+/* v2.1 universal design fixes (review 2026-12-07 #1-4): no text under 11px, 48px touch targets, Korean before English, undo for removed cart lines */
+
+.category-actions button{min-height:48px;padding:12px 14px}
+.tangerine-menu-nav p{letter-spacing:-.01em}
+.item-tag{padding:3px 8px}
+.tangerine-item-ko{font-weight:800}
+.tangerine-item-count{min-width:24px;height:24px}
+.sheet-count{color:var(--accent-count)}
+.cart-summary>span{white-space:nowrap}
+.cart-summary .sheet-count{justify-self:end;white-space:nowrap}
+.cart-summary strong{justify-self:end}
+.cart-summary .sheet-count{font-family:var(--font-ko);font-size:var(--fs-26);font-weight:800;letter-spacing:0}
+.item-sheet-ko{font-weight:800}
+.option-label{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.option-label small{margin:0;font-weight:800;opacity:1}
+.option-label span{margin-top:3px;font-weight:700;opacity:.6}
+.stepper--sm{height:52px}
+.stepper--sm button{width:48px;height:48px}
+.cart-line-ko{font-weight:800}
+.cart-undo{position:absolute;left:0;right:0;bottom:calc(100% + 10px);z-index:2;display:flex;justify-content:space-between;align-items:center;gap:var(--space-3);padding:8px 8px 8px 20px;border:2px solid var(--ink);border-radius:var(--radius-pill);background:var(--ink);color:var(--white);font-family:var(--font-ko);font-size:var(--fs-15);font-weight:700;animation:fade-in 180ms ease}
+.cart-undo button{min-height:48px;padding:0 22px;border-radius:var(--radius-pill);background:var(--action-highlight);color:var(--ink);font-size:var(--fs-15);font-weight:800}
+.cart-undo-actions{display:flex;align-items:center;gap:var(--space-2)}
+.cart-undo .cart-undo-close{width:48px;min-height:48px;height:48px;padding:0;display:grid;place-items:center;border:2px solid var(--white);border-radius:var(--radius-pill);background:transparent;color:var(--white)}
+.cart-undo-close svg{width:18px;height:18px}
+@media (prefers-reduced-motion:reduce){.cart-undo{animation:none}}
+/* v2.1 additions (2026-12-07): OPEN! as sticker text, hero gradient, tap hero to open its menu */
+.tangerine-open{padding:0;border:0;background:none;transform:rotate(-4deg)}
+.hero-slide::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(25,20,15,.62) 0%,rgba(25,20,15,.55) 18%,rgba(25,20,15,.42) 32%,rgba(25,20,15,.24) 45%,rgba(25,20,15,.09) 57%,rgba(25,20,15,0) 68%),linear-gradient(to top,rgba(25,20,15,.22) 0%,rgba(25,20,15,0) 45%);pointer-events:none}
+.tangerine-hero-type{z-index:1}
+.tangerine-hero{cursor:pointer}
+@media (prefers-reduced-motion:reduce){.sheet-layer,.sheet,.complete-layer,.order-bar.has-items .order-bar-count,.tangerine-item-bang,.tangerine-item.is-banging .tangerine-item-add,.complete-bang,.hero-slide.is-animated.is-active,.hero-slide.is-animated.is-leaving,.hero-slide.is-animated.is-active .tangerine-hero-type{animation:none}.hero-slide.is-leaving{visibility:hidden}}
+.option-groups{margin-top:0;border-top:0} /* 2026-12-07: one thick line under the sheet head */
+</style><style>
+/* background: type wall (v2.0, 2026. 12. 7.) */
+.showcase{position:relative}
+.stage{position:relative;z-index:1}
+.type-wall{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:10px 0;pointer-events:none;font-family:var(--font-display);font-size:min(30vh,300px);line-height:.9;letter-spacing:.01em;white-space:nowrap;overflow:hidden;color:transparent;-webkit-text-stroke:1.5px var(--ink);opacity:.35}
+.type-wall div:nth-child(2){align-self:flex-end}
+.type-wall b{font-weight:400}
+</style></head>
+<body>
+<div class="showcase">
+<div class="stage" id="stage"><div class="tablet-fit" id="fit"><div id="dev">
+<div class="tablet-frame"><div class="concept" id="app">
+<header class="tangerine-header"><div class="tangerine-mark">T!</div><div><h1>TANGERINE</h1><div class="tangerine-subline"><span>COFFEE CLUB</span><span>GOOD MOOD, BETTER COFFEE.</span></div></div><div class="tangerine-open">OPEN!</div></header>
+<section class="tangerine-hero" id="hero" aria-roledescription="carousel" aria-label="BEST 메뉴 소개"></section>
+<div class="tangerine-menu"><nav class="tangerine-menu-nav" aria-label="메뉴 카테고리"><h2>오늘의<br>기분을<br>골라요</h2><div class="category-actions" id="cats"></div><p>디카페인 +500 · 오트 밀크 +700<br>옵션은 메뉴를 눌러 고르세요</p></nav><div class="tangerine-list" id="list"></div></div>
+<div class="order-bar" id="bar"></div>
+<div id="layer"></div>
+</div></div></div></div></div></div>
+<script>
+{
+const A=id=>'images/'+id+'.jpg';
+const IMG={'flat-white':'flat-white','long-black':'long-black','cloud-espresso':'cloud-espresso','yuzu-tea':'yuzu-tea','lemon-cake':'lemon-cake','cafe-latte':'cafe-latte','green-matcha':'green-matcha','butter-croissant':'butter-croissant','citrus-tonic':'citrus-tonic','hand-drip':'hand-drip','pink-soda':'pink-soda','sesame-knot':'sesame-knot','honey-butter-latte':'honey-butter-latte','hero-citrus':'hero-citrus','hero-sesame':'hero-sesame'};
+const img=k=>A(IMG[k]);
+const ICON={chev:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>',plus:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>',minus:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/></svg>',close:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6 6 18"/></svg>',arrow:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h13M13 6l6 6-6 6"/></svg>'};
+const categories=['SIGNATURE','COFFEE','NON-COFFEE','BAKE'];
+const menu=[
+{id:1,category:'SIGNATURE',name:'Cloud Espresso',image:'cloud-espresso',ko:'클라우드 에스프레소',note:'sea salt cream · double shot',story:'바다 소금 크림을 올려 첫 모금은 짭짤하고, 끝은 달게 남습니다.',price:6500,options:['temp','size','shot']},
+{id:2,category:'SIGNATURE',name:'Citrus Tonic',image:'citrus-tonic',ko:'시트러스 토닉',note:'espresso · orange · tonic',story:'직접 졸인 귤 시럽과 차가운 토닉 위에 밝은 산미의 에스프레소를 띄웠습니다.',price:7000,options:['size','shot'],icedOnly:true,tag:'BEST',feature:{image:'hero-citrus',headline:['한 모금마다','톡 쏘는 기분']}},
+{id:3,category:'SIGNATURE',name:'Honey Butter Latte',image:'honey-butter-latte',ko:'허니 버터 라떼',note:'wildflower honey · brown butter',story:'갈색이 날 때까지 태운 버터와 야생화 꿀을 더한, 고소하고 둥근 라떼.',price:6800,options:['temp','size','milk','shot'],tag:'NEW'},
+{id:4,category:'COFFEE',name:'Long Black',image:'long-black',ko:'롱 블랙',note:'daily blend · cacao finish',story:'매일 아침 첫 추출로 맛을 다시 맞추는, 기본에 충실한 한 잔.',price:5000,options:['temp','size','shot']},
+{id:5,category:'COFFEE',name:'Café Latte',image:'cafe-latte',ko:'카페 라떼',note:'daily blend · steamed milk',story:'카카오 향의 하우스 블렌드에 부드럽게 데운 우유를 넉넉히 부었습니다.',price:5500,options:['temp','size','milk','shot']},
+{id:6,category:'COFFEE',name:'Flat White',image:'flat-white',ko:'플랫 화이트',note:'double ristretto · silky milk',story:'리스트레토 두 샷 위에 얇게 편 우유. 작지만 진한 한 잔입니다.',price:5800,options:['temp','milk','shot']},
+{id:7,category:'COFFEE',name:'Hand Drip',image:'hand-drip',ko:'핸드 드립',note:'single origin · ask the barista',story:'그날 가장 맛있는 싱글 오리진을 바리스타가 한 잔씩 천천히 내립니다.',price:7000,options:['temp']},
+{id:8,category:'NON-COFFEE',name:'Green Matcha',image:'green-matcha',ko:'그린 말차',note:'uji matcha · whisked to order',story:'교토 우지의 첫물 말차를 주문 즉시 곱게 풀어 우유에 더했습니다.',price:6500,options:['temp','size','milk']},
+{id:9,category:'NON-COFFEE',name:'Pink Soda',image:'pink-soda',ko:'핑크 소다',note:'rhubarb · basil · sparkling',story:'루바브와 바질을 매주 직접 담가 만드는 새콤한 탄산 음료.',price:6200,options:['size'],icedOnly:true},
+{id:10,category:'NON-COFFEE',name:'Yuzu Tea',image:'yuzu-tea',ko:'유자 티',note:'house yuzu · honey',story:'겨울마다 직접 담그는 유자청에 꿀을 조금 더해 상큼하게.',price:5800,options:['temp','size']},
+{id:11,category:'BAKE',name:'Sesame Knot',image:'sesame-knot',ko:'참깨 노트',note:'black sesame · cultured butter',story:'흑임자 반죽을 매듭으로 꼬아 매일 아침 8시에 굽습니다.',price:4800,options:['warm'],tag:'BEST',feature:{image:'hero-sesame',headline:['고소함을','꼭 묶었어요'],position:'center 60%'}},
+{id:12,category:'BAKE',name:'Butter Croissant',image:'butter-croissant',ko:'버터 크루아상',note:'french butter · 27 layers',story:'프랑스 버터를 스물일곱 겹으로 접어 겉은 바삭, 속은 촉촉하게.',price:4500,options:['warm']},
+{id:13,category:'BAKE',name:'Lemon Cake',image:'lemon-cake',ko:'레몬 케이크',note:'lemon curd · olive oil',story:'레몬 커드와 올리브 오일로 촉촉하게 구운 파운드 케이크.',price:5500,options:[]}];
+const optionDefs={temp:{label:'TEMPERATURE',ko:'온도',choices:[{value:'HOT',label:'HOT',extra:0},{value:'ICED',label:'ICED',extra:0}]},
+size:{label:'SIZE',ko:'사이즈',choices:[{value:'REGULAR',label:'REGULAR',extra:0},{value:'LARGE',label:'LARGE',extra:500}]},
+milk:{label:'MILK',ko:'우유',choices:[{value:'MILK',label:'일반 우유',extra:0},{value:'OAT',label:'오트 밀크',extra:700}]},
+shot:{label:'SHOT',ko:'샷',choices:[{value:'REGULAR',label:'기본',extra:0},{value:'DECAF',label:'디카페인',extra:500}]},
+warm:{label:'WARM UP',ko:'데우기',choices:[{value:'NO',label:'그대로',extra:0},{value:'YES',label:'따뜻하게',extra:0}]}};
+const rank=i=>i.tag==='BEST'?0:i.tag==='NEW'?2:1;
+const itemsIn=c=>menu.filter(i=>i.category===c).sort((a,b)=>rank(a)-rank(b)||a.name.localeCompare(b.name,'en'));
+const slides=menu.filter(i=>i.tag==='BEST'&&i.feature).sort((a,b)=>a.name.localeCompare(b.name,'en'));
+const fmt=p=>p.toLocaleString('ko-KR')+'원';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const choiceOf=(k,v)=>optionDefs[k].choices.find(c=>c.value===v);
+const defaultOptions=item=>Object.fromEntries(item.options.map(k=>[k,optionDefs[k].choices[0].value]));
+const unitPrice=(item,o)=>item.options.reduce((s,k)=>s+(choiceOf(k,o[k])?.extra||0),item.price);
+const describe=(item,o)=>{const p=item.icedOnly?['ICED']:[];item.options.forEach(k=>{const c=choiceOf(k,o[k]);if(c&&(k==='temp'||c!==optionDefs[k].choices[0]))p.push(c.label)});return p.join(' · ')};
+
+/* state */
+const S={category:'SIGNATURE',detail:null,opts:{},qty:1,cartOpen:false,orderNo:null,nextOrderNo:42,lines:[],bang:null,bangTaps:0,edit:null};
+const count=()=>S.lines.reduce((s,l)=>s+l.qty,0);
+const total=()=>S.lines.reduce((s,l)=>s+unitPrice(l.item,l.options)*l.qty,0);
+const addToCart=(item,options,qty)=>{const key=[item.id,...item.options.map(g=>options[g])].join('|');const f=S.lines.find(l=>l.key===key);if(f)f.qty+=qty;else S.lines.push({key,item,options,qty})};
+let undoTimer=0;
+const setQty=(key,q,keep)=>{if(q<=0){const i=S.lines.findIndex(l=>l.key===key);S.removed={line:{...S.lines[i],qty:keep?S.lines[i].qty:1},index:i,at:Date.now()};S.lines=S.lines.filter(l=>l.key!==key);
+    clearTimeout(undoTimer);undoTimer=setTimeout(()=>{S.removed=null;renderLayer()},5000)}else S.lines.find(l=>l.key===key).qty=q};
+const undoRemove=()=>{const r=S.removed;if(!r)return;S.lines.splice(Math.min(r.index,S.lines.length),0,r.line);S.removed=null;clearTimeout(undoTimer)};
+const $=id=>document.getElementById(id);
+const stepper=(size,val,min,max,act,label)=>`<div class="stepper stepper--${size}" role="group" aria-label="${esc(label)}"><button type="button" aria-label="수량 줄이기" data-act="${act}" data-d="-1" ${val<=min?'disabled':''}>${ICON.minus}</button><span aria-live="polite">${val}</span><button type="button" aria-label="수량 늘리기" data-act="${act}" data-d="1" ${val>=max?'disabled':''}>${ICON.plus}</button></div>`;
+
+/* Keyed DOM patch, so elements persist between renders like React's: CSS transitions run,
+   images are not reloaded, and only nodes whose data-key changes are re-created (re-running their animations). */
+function morph(el,html){const t=document.createElement('template');t.innerHTML=html;patchKids(el,t.content)}
+function keyOf(n){return n.nodeType===1?n.getAttribute('data-key'):null}
+function same(a,b){return a.nodeType===b.nodeType&&a.nodeName===b.nodeName&&keyOf(a)===keyOf(b)}
+function patchKids(el,src){const want=[...src.childNodes];
+  want.forEach((w,i)=>{const cur=el.childNodes[i];
+    if(cur&&same(cur,w)){patch(cur,w);return}
+    const k=keyOf(w);let found=null;
+    if(k!==null)for(let j=i+1;j<el.childNodes.length;j++){const c=el.childNodes[j];if(same(c,w)){found=c;break}}
+    if(found){el.insertBefore(found,cur||null);patch(found,w)}else el.insertBefore(w.cloneNode(true),cur||null)});
+  while(el.childNodes.length>want.length)el.removeChild(el.lastChild)}
+function patch(a,b){if(a.nodeType===3){if(a.nodeValue!==b.nodeValue)a.nodeValue=b.nodeValue;return}
+  if(a.nodeType!==1)return;
+  for(const at of [...a.attributes])if(!b.hasAttribute(at.name))a.removeAttribute(at.name);
+  for(const at of [...b.attributes])if(a.getAttribute(at.name)!==at.value)a.setAttribute(at.name,at.value);
+  if('disabled' in a)a.disabled=b.hasAttribute('disabled');
+  patchKids(a,b)}
+function renderCats(){morph($('cats'),categories.map(c=>`<button type="button" data-cat="${c}" class="${c===S.category?'is-active':''}" aria-pressed="${c===S.category}">${c}<span>${menu.filter(m=>m.category===c).length}</span></button>`).join(''))}
+function renderList(){
+  const countOf=id=>S.lines.filter(l=>l.item.id===id).reduce((s,l)=>s+l.qty,0);
+  morph($('list'),itemsIn(S.category).map(item=>{const n=countOf(item.id),b=S.bang&&S.bang.id===item.id;
+  return `<button type="button" class="tangerine-item ${n?'is-in-cart':''} ${b?'is-banging':''}" data-item="${item.id}" data-key="i${item.id}"><span class="tangerine-item-photo"><img src="${img(item.image)}" alt="" loading="lazy"></span><span class="tangerine-item-copy"><span class="tangerine-item-name"><strong>${esc(item.name)}</strong>${item.tag?`<span class="item-tag item-tag--${item.tag.toLowerCase()}">${item.tag}</span>`:''}</span><span class="tangerine-item-ko">${esc(item.ko)}</span><small>${esc(item.note)}</small></span><span class="tangerine-item-price">${fmt(item.price)}</span><span class="tangerine-item-add">${ICON.plus}${n?`<span class="tangerine-item-count">${n}</span>`:''}${b?`<span class="brand-bang tangerine-item-bang" aria-hidden="true" data-key="b${S.bang.key}">!</span>`:''}</span></button>`}).join(''))}
+function renderBar(){const c=count(),first=S.lines[0];const bar=$('bar');bar.className='order-bar'+(c?' has-items':'');
+  morph(bar,`<span class="order-bar-count" data-key="c${c}">${c}</span><div class="order-bar-copy"><span>MY ORDER</span><p>${first?esc(first.item.ko+(S.lines.length>1?` 외 ${S.lines.length-1}개`:'')):'메뉴를 눌러 담아보세요'}</p></div><strong class="order-bar-total">${fmt(total())}</strong><button type="button" class="order-bar-action" data-act="open-cart" ${c?'':'disabled'}>주문 확인${ICON.arrow}</button>`)}
+function renderItemSheet(){const item=S.detail,o=S.opts;const price=unitPrice(item,o)*S.qty;
+  return `<div class="sheet-layer" data-layer="1" data-key="item${item.id}"><section class="sheet" role="dialog" aria-modal="true" aria-labelledby="ist"><div class="sheet-top"><span>${item.category}</span><button type="button" class="sheet-close" aria-label="닫기" data-act="close">${ICON.close}</button></div>
+  <div class="item-sheet-head"><div class="item-sheet-photo"><img src="${img(item.image)}" alt="${esc(item.ko)}"></div><div class="item-sheet-title">${item.tag?`<span class="item-tag item-tag--${item.tag.toLowerCase()}">${item.tag}</span>`:''}<h2 id="ist">${esc(item.name)}</h2><p class="item-sheet-ko">${esc(item.ko)}</p><p class="item-sheet-story">${esc(item.story)}</p><span class="item-sheet-note">${esc(item.note)}</span><strong class="item-sheet-price">${fmt(item.price)}</strong></div></div>
+  <div class="option-groups">${item.icedOnly?`<div class="option-group"><div class="option-label"><span>TEMPERATURE</span><small>온도</small></div><span class="option-fixed">ICED ONLY</span></div>`:''}${item.options.map(k=>`<div class="option-group"><div class="option-label"><span>${optionDefs[k].label}</span><small>${optionDefs[k].ko}</small></div><div class="option-choices">${optionDefs[k].choices.map(c=>`<button type="button" data-opt="${k}" data-val="${c.value}" class="${o[k]===c.value?'is-active':''}" aria-pressed="${o[k]===c.value}">${esc(c.label)}${c.extra>0?`<small>+${c.extra.toLocaleString('ko-KR')}</small>`:''}</button>`).join('')}</div></div>`).join('')}${item.options.length===0&&!item.icedOnly?'<p class="option-empty">추가 옵션 없이 바로 담을 수 있어요.</p>':''}</div>
+  <div class="sheet-actions">${stepper('md',S.qty,1,20,'qty','수량')}<button type="button" class="primary-action" data-act="add">${S.edit?'바꾸기':'담기'} · ${fmt(price)}</button></div></section></div>`}
+function renderCart(){const c=count(),t=total();
+  return `<div class="sheet-layer" data-layer="1" data-key="cart"><section class="sheet" role="dialog" aria-modal="true" aria-labelledby="cst"><div class="sheet-top cart-top"><h2 id="cst" class="cart-title">MY ORDER</h2><button type="button" class="sheet-close" aria-label="닫기" data-act="close">${ICON.close}</button></div>
+  ${S.lines.length===0?'<p class="cart-empty">담은 메뉴가 없어요. 메뉴판에서 골라주세요.</p>':`<div class="cart-lines">${S.lines.map(l=>{const d=describe(l.item,l.options);return `<div class="cart-line" data-key="${esc(l.key)}"><button type="button" class="cart-line-del" data-act="del:${esc(l.key)}" aria-label="${esc(l.item.ko)} 빼기">${ICON.minus}</button><img class="cart-line-photo" src="${img(l.item.image)}" alt=""><div><strong>${esc(l.item.name)}</strong><p class="cart-line-ko">${esc(l.item.ko)}</p>${d?`<p class="cart-line-options">${esc(d)}</p>`:''}<div class="cart-line-btns">${l.item.options.length?`<button type="button" class="cart-line-change" data-act="edit:${esc(l.key)}">옵션 바꾸기${ICON.chev}</button>`:''}</div></div>${stepper('sm',l.qty,0,20,'line:'+l.key,l.item.ko+' 수량')}<span class="cart-line-total">${fmt(unitPrice(l.item,l.options)*l.qty)}</span></div>`}).join('')}</div>`}
+  
+  <div class="cart-summary">${S.removed?`<div class="cart-undo" role="status" data-key="u${S.removed.at}"><span>「${esc(S.removed.line.item.ko)}」 메뉴를 뺐어요</span><span class="cart-undo-actions"><button type="button" data-act="undo">되돌리기</button><button type="button" class="cart-undo-close" data-act="undo-close" aria-label="안내 닫기">${ICON.close}</button></span></div>`:''}<span>TOTAL</span><b class="sheet-count">${c}개 담김</b><strong>${fmt(t)}</strong></div><div class="sheet-actions"><button type="button" class="secondary-action" data-act="close">메뉴 더 담기</button><button type="button" class="primary-action" data-act="order" ${c?'':'disabled'}>주문하기 · ${fmt(t)}</button></div></section></div>`}
+function renderComplete(){return `<section class="complete-layer" data-key="complete" role="dialog" aria-modal="true" aria-labelledby="cpt"><span>ORDER RECEIVED</span><h2 id="cpt">THANK<br>YOU<span class="brand-bang brand-bang--outlined complete-bang ${S.bangTaps?'is-tapped':''}" data-act="bang" data-key="t${S.bangTaps}">!</span></h2><div class="complete-number"><small>주문 번호</small><strong>${String(S.orderNo).padStart(3,'0')}</strong></div><p>음료가 준비되면 자리로 가져다 드릴게요.</p><span class="complete-summary">${count()}개 · ${fmt(total())}</span><button type="button" class="primary-action" data-act="done">처음으로</button></section>`}
+function renderLayer(){morph($('layer'),S.orderNo!==null?renderComplete():S.detail?renderItemSheet():S.cartOpen?renderCart():'');
+  Hero.setPaused(S.detail!==null||S.cartOpen||S.orderNo!==null)}
+function renderAll(){renderCats();renderList();renderBar();renderLayer()}
+let bangTimer=0;
+
+document.getElementById('app').addEventListener('click',e=>{
+  const t=e.target.closest('[data-cat],[data-item],[data-opt],[data-act]');
+  if(!t){if(e.target.dataset&&e.target.dataset.layer){closeLayer()}return}
+  if(t.dataset.cat){S.category=t.dataset.cat;renderCats();renderList();$('list').scrollTop=0;return}
+  if(t.dataset.item){S.detail=menu.find(m=>m.id===+t.dataset.item);S.opts=defaultOptions(S.detail);S.qty=1;renderLayer();return}
+  if(t.dataset.opt){S.opts={...S.opts,[t.dataset.opt]:t.dataset.val};renderLayer();return}
+  const a=t.dataset.act;
+  if(a==='close')return closeLayer();
+  if(a==='qty'){S.qty=Math.min(20,Math.max(1,S.qty+ +t.dataset.d));return renderLayer()}
+  if(a&&a.startsWith('line:')){const key=a.slice(5);const l=S.lines.find(x=>x.key===key);setQty(key,Math.min(20,l.qty+ +t.dataset.d));renderList();renderBar();return renderLayer()}
+  if(a==='add'&&S.edit){const item=S.detail,i=S.lines.findIndex(l=>l.key===S.edit);const key=[item.id,...item.options.map(g=>S.opts[g])].join('|');S.lines.splice(i,1);const f=S.lines.find(l=>l.key===key);if(f)f.qty=Math.min(20,f.qty+S.qty);else S.lines.splice(i,0,{key,item,options:{...S.opts},qty:S.qty});S.edit=null;S.detail=null;renderList();renderBar();return renderLayer()}
+  if(a&&a.startsWith('del:')){setQty(a.slice(4),0,true);renderList();renderBar();return renderLayer()}
+  if(a&&a.startsWith('edit:')){const l=S.lines.find(x=>x.key===a.slice(5));if(!l)return;S.edit=l.key;S.detail=l.item;S.opts={...l.options};S.qty=l.qty;S.removed=null;return renderLayer()}
+  if(a==='add'){const item=S.detail;addToCart(item,S.opts,S.qty);S.bang={id:item.id,key:Date.now()};S.detail=null;renderList();renderBar();renderLayer();clearTimeout(bangTimer);bangTimer=setTimeout(()=>{S.bang=null;renderList()},1000);return}
+  if(a==='undo-close'){S.removed=null;clearTimeout(undoTimer);return renderLayer()}
+  if(a==='undo'){undoRemove();renderList();renderBar();return renderLayer()}
+  if(a==='open-cart'){S.cartOpen=true;return renderLayer()}
+  if(a==='order'){S.orderNo=S.nextOrderNo;S.nextOrderNo++;S.cartOpen=false;S.bangTaps=0;S.removed=null;return renderLayer()}
+  if(a==='done'){S.lines=[];S.orderNo=null;S.category='SIGNATURE';return renderAll()}
+});
+document.getElementById('app').addEventListener('pointerdown',e=>{if(!e.target.closest('[data-act="bang"]'))return;S.bangTaps++;renderLayer()});
+function closeLayer(){if(S.edit){S.edit=null;S.detail=null;return renderLayer()}S.detail=null;S.cartOpen=false;S.removed=null;renderLayer()}
+
+/* hero carousel: autoplay 5 s, drag/swipe 40 px, follows the pointer 1:1 */
+const Hero=(()=>{const el=$('hero');const wrap=i=>(i+slides.length)%slides.length;
+  let st={index:0,prev:null,reverse:false,from:0,flung:false},drag=null,start=null,paused=false,timer=0,settleT=0;
+  el.innerHTML=slides.map((item,i)=>`<div class="hero-slide" data-i="${i}"><img src="${img(item.feature.image)}" alt="${esc(item.ko)}" style="${item.feature.position?'object-position:'+item.feature.position:''}"><div class="tangerine-hero-type"><span>하우스 스페셜 No. ${String(i+1).padStart(2,'0')} · ${esc(item.ko)}</span><h2>${esc(item.feature.headline[0])}<br>${esc(item.feature.headline[1])}</h2></div></div>`).join('')+`<div class="tangerine-sticker">FRESH<br>DAILY</div><div class="hero-dots" aria-hidden="true">${slides.map(()=>'<span></span>').join('')}</div>`;
+  const sl=[...el.querySelectorAll('.hero-slide')],dots=[...el.querySelectorAll('.hero-dots span')];
+  function paint(){const{index,prev,reverse,from,flung}=st;
+    if(drag){const nb=drag.dx!==0?wrap(index+(drag.dx<0?1:-1)):null,side=drag.dx>0?-1:1;
+      sl.forEach((s,i)=>{const cur=i===index,isN=i===nb&&!cur;if(!cur&&!isN){s.className='hero-slide';s.style.transform='';return}
+        s.className='hero-slide is-manual'+(drag.settling?' is-settling':'');s.style.transform=`translateX(calc(${isN?side*100+'% + ':''}${drag.dx}px))`});}
+    else sl.forEach((s,i)=>{s.style.transform='';const state=i===index?'is-active':i===prev?'is-leaving':'';
+      const cls=`hero-slide ${state} ${prev!==null?'is-animated':''} ${reverse?'is-reverse':''} ${flung?'is-flung':''}`;
+      if(s.className!==cls){s.className='hero-slide';void s.offsetWidth;s.className=cls}s.style.setProperty('--from',from+'px');s.setAttribute('aria-hidden',i!==index)});
+    dots.forEach((d,i)=>d.className=i===index?'is-active':'');el.classList.toggle('is-dragging',!!drag&&!drag.settling)}
+  function go(step,offset=0){st={index:wrap(st.index+step),prev:st.index,reverse:step<0,from:offset,flung:offset!==0};paint();arm()}
+  function arm(){clearInterval(timer);if(paused||drag||slides.length<2)return;timer=setInterval(()=>go(1),5000)}
+  el.addEventListener('pointerdown',e=>{if(slides.length<2||(e.pointerType==='mouse'&&e.button!==0))return;try{el.setPointerCapture(e.pointerId)}catch(_){}
+    const r=el.getBoundingClientRect();start={x:e.clientX,scale:r.width/el.offsetWidth||1};clearTimeout(settleT);drag={dx:0,settling:false};clearInterval(timer);paint()});
+  el.addEventListener('pointermove',e=>{if(!start)return;drag={dx:(e.clientX-start.x)/start.scale,settling:false};paint()});
+  const end=()=>{if(!start||!drag)return;start=null;const dx=drag.dx;
+    if(Math.abs(dx)<6){drag=null;st={...st,prev:null};paint();arm();const it=slides[st.index];S.detail=it;S.opts=defaultOptions(it);S.qty=1;renderLayer();return}
+    if(Math.abs(dx)>=40){drag=null;go(dx<0?1:-1,dx)}else{drag={dx:0,settling:true};paint();settleT=setTimeout(()=>{drag=null;st={...st,prev:null};paint();arm()},280)}};
+  el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
+  paint();arm();
+  return{setPaused(p){if(p===paused)return;paused=p;arm()}}})();
+
+/* fit the 834x1194 canvas (+ case) into the stage below the controls */
+function fit(){const dev=$('dev');dev.className='tablet-device';
+  const w=dev.offsetWidth,h=dev.offsetHeight,st=$('stage'),cs=getComputedStyle(st);
+  const aw=st.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),ah=st.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
+  const s=Math.max(.2,Math.min(1,aw/w,ah/h));dev.style.transform=`scale(${s})`;const f=$('fit');f.style.width=w*s+'px';f.style.height=h*s+'px';}
+{const W=document.createElement('div');W.className='type-wall';W.setAttribute('aria-hidden','true');W.innerHTML='<div>GOOD MOOD</div><div>BETTER COFFEE</div><div>TANGERINE!</div>';document.querySelector('.showcase').prepend(W)}
+addEventListener('resize',fit);fit();
+renderAll();
+}
+</script>
+</body></html>
