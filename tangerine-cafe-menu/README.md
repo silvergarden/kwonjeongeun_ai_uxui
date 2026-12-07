@@ -9,7 +9,7 @@ TANGERINE COFFEE CLUB은 직접 만든 재료로 기본 커피는 진지하게, 
 - 바로 보기: https://silvergarden.github.io/kwonjeongeun_ai_uxui/tangerine-cafe-menu/
 - Claude 아티팩트: https://claude.ai/artifact/3uw78gQG5Jkm49xVmq4BeS
 - Figma 디자인: https://www.figma.com/design/41jTOAf9MAyr2oih5OJjsu
-- 작업 기간: 2026. 12. 4.~2026. 12. 7.
+- 작업 기간: 2026. 12. 7.
 - 작업 시간: 약 7시간
 - 대상: 동네 단골, 산업단지 직장인, 처음 온 손님 (포장 주문은 다루지 않음)
 - 내가 한 일: 기획 · PRD · 디자인 시스템 · 유니버설 디자인 · 접근성 점검 · 사용성 평가
