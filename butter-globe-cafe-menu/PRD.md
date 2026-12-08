@@ -4,7 +4,7 @@
 | --- | --- |
 | 문서 버전 | v1.6 · 2026. 12. 8. |
 | 상태 | 초안 (사용성 평가까지 반영했고, 한 줄 정의와 주요 Task를 확정했습니다) |
-| 바로 보기 | [포트폴리오에서 바로 보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/butter-globe-cafe-menu/) · [버터글로브 태블릿 메뉴 프로토타입](https://claude.ai/artifact/G3QFJ8YJG39jUJANM138Qm) |
+| 바로 보기 | [포트폴리오에서 바로 보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/butter-globe-cafe-menu/) · [Butter Globe Cafe Menu 프로토타입](https://claude.ai/artifact/G3QFJ8YJG39jUJANM138Qm) |
 | 디자인 시스템 문서 | [DESIGN.md](https://github.com/silvergarden/kwonjeongeun_ai_uxui/blob/main/butter-globe-cafe-menu/DESIGN.md) · [Figma 디자인 파일](https://www.figma.com/design/xqpjb730SIwTMKP9J9Bj0E?node-id=3-76) |
 
 ## 1. 한 줄 정의
