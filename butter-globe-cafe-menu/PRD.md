@@ -1,15 +1,15 @@
-# [Tablet] Butter Globe Cafe Menu v1.0
+# [Tablet] Butter Globe Cafe Menu PRD
 
 | **항목** | **내용** |
 | --- | --- |
-| 문서 버전 | v1.4 · 2026. 12. 8. |
+| 문서 버전 | v1.5 · 2026. 12. 8. |
 | 상태 | 초안 (사용성 평가까지 반영했고, 한 줄 정의와 주요 Task를 확정했습니다) |
 | 바로 보기 | [포트폴리오에서 바로 보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/butter-globe-cafe-menu/) · [버터글로브 태블릿 메뉴 프로토타입](https://claude.ai/artifact/G3QFJ8YJG39jUJANM138Qm) |
 | 디자인 시스템 문서 | [DESIGN.md](https://github.com/silvergarden/kwonjeongeun_ai_uxui/blob/main/butter-globe-cafe-menu/DESIGN.md) · [Figma 디자인 파일](https://www.figma.com/design/xqpjb730SIwTMKP9J9Bj0E?node-id=3-76) |
 
 ## 1. 한 줄 정의
 
-자리에 앉아 태블릿으로 메뉴를 보고 주문하는 버터글로브 카페의 테이블 주문 메뉴.
+북서울꿈의숲 앞에 위치한 카페 Butter Globe의 테이블에서 쓸 태블릿 메뉴판입니다. 실제로 있는 카페를 위한 제안이고, 메뉴 사진은 AI로 만든 목업 이미지입니다.
 
 ## 2. 배경과 문제
 
@@ -299,3 +299,4 @@ Figma 디자인 파일의 검토 기록에 있는 내용을 옮겼습니다. 사
 | v1.2 | 고친 날 2026. 12. 8. | 사용성 평가 뒤 고친 5건(주문 내역과 테이블 번호, 디저트 종류 버튼, 메뉴 이름, 되돌리기, 카드 담기)을 5·6·7·11·12장에 반영했습니다. |
 | v1.3 | 고친 날 2026. 12. 8. | 한 줄 정의와 주요 Task를 확정했습니다. Task 2 이름을 "메뉴를 골라 장바구니에 담기"로 바꿨습니다. DESIGN.md 위치를 적었습니다. |
 | v1.4 | 고친 날 2026. 12. 8. | 포트폴리오에 올리면서 바로 보기와 DESIGN.md 주소를 넣었습니다. 메뉴 사진 43장이 모두 AI 목업이라는 점을 12장에 바로 적었습니다. |
+| v1.5 | 고친 날 2026. 12. 8. | 한 줄 정의를 포트폴리오 첫 화면 설명과 같은 문장으로 바꿨습니다. |
