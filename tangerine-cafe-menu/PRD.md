@@ -6,7 +6,7 @@
 | 상태 | 작성 중 · 검토 전 |
 | 바로 보기 | [프로토타입 (Claude 아티팩트)](https://claude.ai/artifact/3uw78gQG5Jkm49xVmq4BeS) |
 | 디자인 파일 | [Figma 디자인 v2.0](https://www.figma.com/design/41jTOAf9MAyr2oih5OJjsu) |
-| 디자인 시스템 | Figma 디자인 파일의 v2.0 Design System 섹션 (Tokens 보드). DESIGN.md는 [Figma Make 원본](https://www.figma.com/make/QT6a4b2YLfj24swKvsja1G)에 있음 |
+| 디자인 시스템 | Figma 디자인 파일의 v2.0 Design System 섹션 (Tokens 보드)과 포트폴리오의 [DESIGN.md](https://github.com/silvergarden/kwonjeongeun_ai_uxui/blob/main/tangerine-cafe-menu/DESIGN.md) |
 
 ## 1. 한 줄 정의
 
