@@ -1,4 +1,4 @@
-# [Tablet] Butter Globe Cafe Menu v1.0
+# [Tablet] Butter Globe Cafe Menu PRD
 
 | **항목** | **내용** |
 | --- | --- |
