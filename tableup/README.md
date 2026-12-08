@@ -6,7 +6,7 @@ Claude(Opus 5.5)와 대화하며 만든 팀 모임 자리 찾기 앱 프로토�
 
 대학 수업의 한 팀이 만든 공대 로비 빈자리 찾기 앱을 멘토링하면서, 개선안을 직접 눌러 볼 수 있게 만든 것입니다. 초안과 센서 아이디어는 그 팀의 것입니다. v2.0에서는 "지금 빈자리 보기"에서 한 걸음 나아가, 단톡방에서 정한 팀 작업 시간에 모두가 앉을 수 있는 교내 테이블을 결정하고, 당일에는 센서로 테이블 사용 유무를 재확인하는 앱으로 바꿨습니다. 팀 작업 시간은 단톡방에서, 팀 작업 장소는 TableUp 앱에서 정합니다. 앱 이름은 TableUp으로 정했습니다.
 
-- 바로 보기: https://silvergarden.github.io/kwonjeongeun_ai_uxui/tableup/
+- [바로 보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/tableup/)
 - PRD: [PRD.md](PRD.md)
 - 디자인 시스템: [DESIGN.md](DESIGN.md)
 - 작업 기간: 2026. 11. 16.~2026. 11. 29.

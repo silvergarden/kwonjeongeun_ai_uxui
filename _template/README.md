@@ -6,7 +6,7 @@
 
 (한두 문장: 왜 만들었는지, 누구를 위한 것인지)
 
-- 바로 보기: https://silvergarden.github.io/kwonjeongeun_ai_uxui/폴더이름/
+- [바로 보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/폴더이름/)
 - 작업 기간: 2026. 00. 00.~2026. 00. 00.
 - 작업 시간: 약 00시간
 - 대상: (누가 쓰는지)
