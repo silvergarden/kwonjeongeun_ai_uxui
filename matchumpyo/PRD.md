@@ -146,5 +146,5 @@
 - [웹 프로토타입](https://silvergarden.github.io/kwonjeongeun_ai_uxui/matchumpyo/)
 - [Claude 아티팩트(AI 연결)](https://claude.ai/artifact/PS6euc7hXvELSAVoubkNQk)
 - 디자인 시스템: [DESIGN.md](https://github.com/silvergarden/kwonjeongeun_ai_uxui/blob/main/matchumpyo/DESIGN.md)
-- [초안 사이트](https://yeeun9205.github.io/campusflow/)
+- 초안 사이트: 대학 수업 팀이 만든 사이트라 주소는 싣지 않습니다.
 - [Figma](https://www.figma.com/design/0uChDD41pjFrqLoWsMJkQ2) (After v5.0 섹션)
