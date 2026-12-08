@@ -1,10 +1,10 @@
-# TANGERINE Cafe Menu v2.0
+# TANGERINE Cafe Menu 프로토타입
 
-![TANGERINE Cafe Menu v2.0 시연](%28Opus%29%20TANGERINE-Cafe-Menu-v2.0.gif)
+![TANGERINE Cafe Menu 프로토타입 시연](%28Opus%29%20TANGERINE-Cafe-Menu-v2.0.gif)
 
-Claude와 대화하며 만든 동네 카페의 태블릿 주문 메뉴판입니다. 코드는 직접 쓰지 않았습니다.
+Claude와 대화하며 만든 가상 동네 카페의 태블릿 주문 메뉴판입니다. 코드는 직접 쓰지 않았습니다.
 
-TANGERINE COFFEE CLUB은 직접 만든 재료로 기본 커피는 진지하게, 시그니처 음료는 재밌게 내는 동네 카페입니다. 귤은 카페 이름과 색, 그리고 오렌지 계열 커피 맛을 위해 가져왔습니다. 손님은 동네 단골과 근처 산업단지 직장인이고, 자리에 앉아 테이블의 태블릿으로 메뉴를 고르고 옵션을 정해 직원을 부르지 않고 주문합니다.
+TANGERINE COFFEE CLUB은 직접 만든 재료로 기본 커피는 진지하게, 시그니처 음료는 재밌게 내는 가상의 동네 카페입니다. 귤은 카페 이름과 색, 그리고 오렌지 계열 커피 맛을 위해 가져왔습니다. 손님은 동네 단골과 근처 산업단지 직장인이고, 자리에 앉아 테이블의 태블릿으로 메뉴를 고르고 옵션을 정해 직원을 부르지 않고 주문합니다.
 
 - [바로 보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/tangerine-cafe-menu/)
 - [Claude 아티팩트](https://claude.ai/artifact/3uw78gQG5Jkm49xVmq4BeS)
@@ -50,7 +50,7 @@ TANGERINE COFFEE CLUB은 직접 만든 재료로 기본 커피는 진지하게, 
 | `before-home.png`, `after-home.png` | 초안 v1.0과 v2.0의 첫 화면(834×1194) |
 | `DESIGN.md` | 디자인 방향, 색·글자·간격·그림자·움직임 토큰, 컴포넌트, 유니버설 디자인 기준, 고치는 순서 |
 | `PRD.md` | 기획 문서. [Figma 스펙](https://www.figma.com/spec/EjE30BAujJU2KUk8ZSM0q7)과 같은 내용입니다. |
-| `(Opus) TANGERINE-Cafe-Menu-v2.0.mp4`, `(Opus) TANGERINE-Cafe-Menu-v2.0.gif` | 시연 영상(34초, 소리 없음)과 미리 보기 GIF |
+| `(Opus) TANGERINE-Cafe-Menu-v2.0.mp4`, `(Opus) TANGERINE-Cafe-Menu-v2.0.gif` | 시연 영상(36초, 소리 없음)과 미리 보기 GIF |
 
 ## 알아 둘 점
 
