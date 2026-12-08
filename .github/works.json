@@ -29,14 +29,14 @@
     },
     {
       "folder": "tangerine-cafe-menu",
-      "title": "TANGERINE Cafe Menu v2.0",
+      "title": "TANGERINE Cafe Menu 프로토타입",
       "date": "2026-12-07",
-      "summary": "동네 카페 TANGERINE의 테이블에서 쓰는 태블릿 메뉴판입니다.",
+      "summary": "가상 동네 카페 TANGERINE의 테이블에서 쓸 태블릿 메뉴판입니다.",
       "oneLine": "동네 카페 자리 주문용 태블릿 메뉴판",
       "hours": "약 7시간",
       "roles": "기획 · PRD · 디자인 시스템 · 유니버설 디자인 · 접근성 점검 · 사용성 평가",
       "gif": "(Opus) TANGERINE-Cafe-Menu-v2.0.gif",
-      "gifAlt": "TANGERINE Cafe Menu v2.0 시연: 메뉴를 골라 옵션을 정하고 주문을 마치는 화면",
+      "gifAlt": "TANGERINE Cafe Menu 프로토타입 시연: 메뉴를 골라 옵션을 정하고 주문을 마치는 화면",
       "docs": [
         {
           "label": "PRD",

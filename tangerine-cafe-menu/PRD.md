@@ -1,4 +1,4 @@
-# [2026] TANGERINE 태블릿 메뉴판 v2.0 PRD
+# [2026] TANGERINE Cafe Menu 프로토타입 PRD
 
 | **항목** | **내용** |
 |---|---|
@@ -10,7 +10,9 @@
 
 ## 1. 한 줄 정의
 
-동네 카페 TANGERINE의 테이블에서 쓰는 태블릿 메뉴판입니다.
+가상 동네 카페 TANGERINE의 테이블에서 쓸 태블릿 메뉴판입니다.
+
+손님이 메뉴를 고르고 옵션을 정해 직원을 부르지 않고 주문합니다.
 
 ## 2. 배경과 문제
 
@@ -135,7 +137,8 @@ TANGERINE COFFEE CLUB은 직접 만든 재료로 기본 커피는 진지하게, 
 ## 10. 디자인 원칙과 디자인 시스템·접근성 요건
 
 - **목소리:** 카페가 직접 만든 포스터 메뉴처럼 보이게 합니다. 굵은 Anton 영문, 3px 잉크 테두리, 노랑·빨강, 흐림 없는 오프셋 그림자를 씁니다.
-- **색 토큰:** ink #19140f, red #f04420, yellow #ffd51e, cream #f4ead4, paper #fffaf0, stage #d9d8d3, white #ffffff. 화면에는 역할 이름으로 연결합니다(surface/header, surface/brand, state/selected, action/primary, action/highlight, accent/bang, accent/count).
+- **색 토큰:** ink #19140f, red #f04420, yellow #ffd51e, cream #ffffff, paper #ffffff(2026. 12. 8. 베이지에서 흰색으로 바꿈), stage #d9d8d3, white #ffffff. 화면에는 역할 이름으로 연결합니다(surface/header, surface/brand, state/selected, action/primary, action/highlight, accent/bang, accent/count).
+- **배경:** 흰 바탕에 GOOD MOOD, BETTER COFFEE, TANGERINE! 외곽선 글자를 12% 진하기로 깔아, 태블릿 화면보다 눈에 덜 띄게 합니다.
 - **글꼴:** Anton(로고, 제목, 메뉴명, 가격), Archivo(영문 라벨), Gothic A1(한글). 글자 크기는 11~22, 26, 28, 30, 34, 38, 42, 46, 56, 60, 92, 150px 단계 안에서 씁니다.
 - **간격과 반경:** 간격 2·4·8·12·16·20·24·32px, 반경 8·14·16·30px과 pill.
 - **그라데이션·그림자:** 그라데이션은 히어로 글자 영역에만, 흐린 그림자는 태블릿 틀과 히어로 글자에만 씁니다.
@@ -204,3 +207,5 @@ TANGERINE COFFEE CLUB은 직접 만든 재료로 기본 커피는 진지하게, 
 | **버전** | **내용** |
 |---|---|
 | v2.0 | 처음 작성, 지금 프로토타입 기준 (2026. 12. 7.) |
+| v2.0 고침 | 한 줄 정의를 포트폴리오 첫 화면 설명과 같게 맞춤 (2026. 12. 7.) |
+| v2.0 고침 | 배경과 화면의 베이지(cream, paper)를 흰색으로, 배경 글자를 12% 진하기로 바꿈. 한 줄 정의 앞에 「가상」을 붙임. 이름을 TANGERINE Cafe Menu 프로토타입으로 바꿈 (2026. 12. 8.) |
