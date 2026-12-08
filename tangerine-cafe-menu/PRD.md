@@ -1,4 +1,4 @@
-# [2026] TANGERINE Cafe Menu 프로토타입 PRD
+# [Tablet] TANGERINE Cafe Menu PRD
 
 | **항목** | **내용** |
 |---|---|
@@ -132,7 +132,7 @@ TANGERINE COFFEE CLUB은 직접 만든 재료로 기본 커피는 진지하게, 
 | 메뉴 | 3개(아메리카노, 말차 라떼, 크로플), 카테고리 없음 | 13개, 카테고리 4개, BEST·NEW 태그, BEST 메뉴 히어로 |
 | 옵션 | 태그 글자로만 표시(HOT · ICE, 오트밀크 변경 +500) | 온도·사이즈·우유·샷·데우기를 고르고 금액에 바로 반영 |
 | 주문 | 없음 | 담기, 주문 확인(수량·옵션 바꾸기·빼기와 되돌리기), 주문 완료와 주문 번호 |
-| 색·글꼴 | 흰색·회색 계열, Pretendard | 노랑·빨강·잉크·크림, Anton·Archivo·Gothic A1 |
+| 색·글꼴 | 흰색·회색 계열, Pretendard | 노랑·빨강·잉크·흰색, Anton·Archivo·Gothic A1 |
 
 ## 10. 디자인 원칙과 디자인 시스템·접근성 요건
 
