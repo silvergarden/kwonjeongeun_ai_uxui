@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>버터글로브 태블릿 메뉴 프로토타입</title>
+<meta name="claude:search" content="버터글로브 카페의 태블릿 메뉴 프로토타입입니다. 카테고리를 바꿔 메뉴를 보고, 상세에서 수량과 HOT/ICE를 골라 장바구니에 담아 주문하는 흐름을 가로·세로 태블릿 틀 안에서 눌러 볼 수 있습니다. 카드에서 바로 담고, 디저트는 종류 버튼으로 나눠 보며, 주문한 뒤에는 주문 내역에서 다시 확인할 수 있습니다. 종이 톤 배경에 검정 글자를 쓴 카페 키오스크, 테이블 오더 화면입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Courier+Prime&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Primitives */
+    --ink-900: #141414; --ink-700: #3A3936; --ink-500: #6E6A63; --ink-300: #A8A299;
+    --paper-white: #FFFFFF; --paper-wall: #F4F1EA; --paper-sleeve: #E8E3D8; --paper-greige: #CFC6B8;
+    --accent-cream: #F6EFD2; --accent-baked: #8A5A2B; --accent-mustard: #D9B867;
+    /* Semantic */
+    --color-bg-canvas: var(--paper-wall);
+    --color-bg-surface: var(--paper-white);
+    --color-bg-inverse: var(--ink-900);
+    --color-bg-pressed: var(--ink-700);
+    --color-bg-placeholder: var(--paper-sleeve);
+    --color-bg-overlay: rgba(20, 20, 20, 0.58);
+    --color-text-primary: var(--ink-900);
+    --color-text-secondary: var(--ink-500);
+    --color-text-inverse: var(--paper-white);
+    --color-text-accent: var(--accent-baked);
+    --color-border-default: var(--paper-greige);
+    --color-border-strong: var(--ink-900);
+    --color-badge-popular: var(--accent-mustard);
+    --color-badge-recommend: var(--ink-900);
+    --color-badge-soldout: var(--ink-500);
+    --spacing-2xs: 4px; --spacing-xs: 8px; --spacing-sm: 12px; --spacing-md: 16px;
+    --spacing-lg: 24px; --spacing-xl: 32px; --spacing-2xl: 48px;
+    --radius-md: 16px; --radius-full: 999px;
+    /* Safe area of an iPad without a home button: status bar on top, home indicator at the bottom. */
+    --safe-top: 24px; --safe-bottom: 20px;
+    --font-display: "Bowlby One", "Arial Black", sans-serif;
+    --font-kr: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    --font-mono: "Courier Prime", "Courier New", monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    /* Cafe wall behind the tablet: warm white wall, a thin rail, greige lower wall, and soft window light. */
+    background:
+      linear-gradient(115deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 38%),
+      linear-gradient(to bottom, var(--paper-wall) 0, var(--paper-wall) 60%, #B8AD9C 60%, #B8AD9C calc(60% + 3px), var(--paper-greige) calc(60% + 3px), var(--paper-greige) 100%);
+    color: var(--color-text-primary);
+    font-family: var(--font-kr);
+    display: flex; flex-direction: column;
+    overflow: hidden;
+  }
+  /* Demo video stage: the recording script adds .video to <body> to hide the controls and centre the tablet. */
+  body.video .controls, body.video .size-label { display: none; }
+  body.video .stage { align-items: center; padding: 0; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; }
+  :focus-visible { outline: 3px solid var(--accent-baked); outline-offset: 2px; }
+
+  /* ───── Controls outside the tablet ───── */
+  .controls {
+    flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px;
+    padding: 16px 16px 0;
+  }
+  .segmented {
+    display: inline-flex; padding: 4px; gap: 4px;
+    background: var(--paper-white); border: 1px solid var(--color-border-default); border-radius: var(--radius-full);
+  }
+  .segmented button {
+    min-height: 40px; padding: 0 18px; border-radius: var(--radius-full);
+    font-weight: 700; font-size: 14px; line-height: 1; white-space: nowrap;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .segmented button[aria-pressed="true"] { background: var(--color-bg-inverse); color: var(--color-text-inverse); }
+  .segmented button[aria-pressed="false"]:hover { background: var(--paper-wall); }
+  .orient-icon { display: inline-block; border: 2px solid currentColor; border-radius: 3px; }
+  .orient-icon.land { width: 18px; height: 13px; }
+  .orient-icon.port { width: 13px; height: 18px; }
+
+  /* ───── Stage and tablet ───── */
+  .stage { flex: 1; min-height: 0; display: flex; align-items: flex-start; justify-content: center; padding: 44px 16px 20px; }
+  .scaler { position: relative; flex: none; }
+  .size-label {
+    position: absolute; left: 0; right: 0; bottom: 100%; margin: 0 0 10px;
+    font-family: var(--font-mono); font-size: 13px; line-height: 1.4; letter-spacing: 0.2px;
+    color: var(--color-text-secondary); white-space: nowrap; text-align: center;
+  }
+  .tablet {
+    position: absolute; left: 0; top: 0; transform-origin: 0 0;
+    padding: 14px; background: var(--ink-900); border-radius: 30px;
+    box-shadow: 0 30px 70px rgba(20, 20, 20, 0.28);
+  }
+  .screen {
+    position: relative; overflow: hidden; border-radius: 16px;
+    background: var(--color-bg-canvas);
+    width: 1194px; height: 834px;
+  }
+  .tablet[data-orient="portrait"] .screen { width: 834px; height: 1194px; }
+
+  /* ───── Menu screen ───── */
+  .menu { position: absolute; inset: 0; display: flex; flex-direction: column; }
+  [hidden] { display: none !important; }
+  .top-bar {
+    flex: none; height: calc(80px + var(--safe-top)); display: flex; align-items: center; justify-content: space-between;
+    padding: calc(var(--spacing-sm) + var(--safe-top)) var(--spacing-xl) var(--spacing-sm);
+    background: var(--color-bg-canvas); border-bottom: 2px solid var(--color-border-strong);
+  }
+  .logo-horizontal { width: 292.498px; height: 44px; flex: none; display: block; }
+  .layout { flex: 1 1 0; min-height: 0; display: flex; align-items: stretch; overflow: hidden; }
+  .category-list {
+    flex: none; width: 248px; padding: 24px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    border-right: 1px solid var(--color-border-default); overflow: hidden;
+  }
+  .tabs { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+  .tab {
+    flex: none; height: 56px; min-height: 56px; width: 100%; padding: var(--spacing-sm) 18px;
+    display: flex; align-items: center; border-radius: var(--radius-full);
+    font-weight: 700; font-size: 16px; line-height: 1.3; white-space: nowrap; color: var(--color-text-primary);
+  }
+  .tab:hover { background: var(--paper-sleeve); }
+  .tab[aria-selected="true"] { background: var(--color-bg-inverse); color: var(--color-text-inverse); }
+  .store-note {
+    width: 100%; padding: 20px 4px 0; border-top: 1px solid var(--color-border-default);
+    display: flex; flex-direction: column; gap: 5px; color: var(--color-text-secondary); white-space: nowrap;
+  }
+  .store-note .over { font-family: var(--font-mono); font-size: 11px; line-height: 1.4; letter-spacing: 0.8px; margin: 0; }
+  .store-note .hours { font-size: 12px; line-height: 1.55; margin: 0; }
+  .content {
+    flex: 1 1 0; min-width: 0; min-height: 0; padding: 32px;
+    display: block;
+    /* A tablet shows no scrollbar. Hiding it keeps the content width identical
+       in every category, whether or not the list is long enough to scroll. */
+    overflow-x: hidden; overflow-y: scroll; scrollbar-width: none; overscroll-behavior: contain;
+  }
+  .content::-webkit-scrollbar { display: none; width: 0; height: 0; }
+  .section-header { margin-bottom: 24px; }
+  .section-header { height: 61px; overflow: hidden; white-space: nowrap; }
+  .section-header h1 { margin: 0 0 var(--spacing-2xs); height: 35px; font-family: var(--font-display); font-weight: 400; font-size: 32px; line-height: 35px; }
+  .section-header p { margin: 0; height: 22px; font-size: 14px; line-height: 22px; color: var(--color-text-secondary); }
+  .grid { display: grid; align-items: start; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; width: 100%; }
+
+  /* Portrait overrides */
+  .tablet[data-orient="portrait"] .top-bar { padding-left: 24px; padding-right: 24px; }
+  .tablet[data-orient="portrait"] .layout { flex-direction: column; }
+  .tablet[data-orient="portrait"] .category-list {
+    width: 100%; height: 85px; padding: 14px 24px; flex-direction: row;
+    border-right: 0; border-bottom: 1px solid var(--color-border-default);
+    overflow-x: auto; overflow-y: hidden; scrollbar-width: none;
+  }
+  .tablet[data-orient="portrait"] .category-list::-webkit-scrollbar { display: none; }
+  .tablet[data-orient="portrait"] .tabs { flex-direction: row; width: auto; }
+  .tablet[data-orient="portrait"] .tab { width: auto; padding-left: 22px; padding-right: 22px; }
+  /* When the tabs do not fit, the row scrolls sideways and the cut-off end fades out. */
+  .tablet[data-orient="portrait"] .category-list.more-end { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent); }
+  .tablet[data-orient="portrait"] .store-note { display: none; }
+  .store-strip {
+    display: none; flex: none; height: calc(44px + var(--safe-bottom)); padding: 0 24px var(--safe-bottom); align-items: center; gap: 12px;
+    border-top: 1px solid var(--color-border-default); background: var(--color-bg-canvas);
+    color: var(--color-text-secondary); white-space: nowrap;
+  }
+  .store-strip .over { font-family: var(--font-mono); font-size: 11px; line-height: 1.4; letter-spacing: 0.8px; margin: 0; }
+  .store-strip .hours { font-size: 12px; line-height: 1.55; margin: 0; }
+  .tablet[data-orient="portrait"] .store-strip { display: flex; }
+  .tablet[data-orient="portrait"] .content { width: 100%; padding: 28px 24px 48px; }
+  .tablet[data-orient="portrait"] .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  /* ───── Standby ───── */
+  .standby {
+    position: absolute; inset: 0; z-index: 30; background: var(--color-bg-canvas);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 32px;
+    transition: opacity .35s ease;
+  }
+  .standby.leaving { opacity: 0; pointer-events: none; }
+  .standby .lockup { flex: none; width: 380px; height: 380px; display: block; }
+  .standby .tagline { margin: 0; font-family: var(--font-mono); font-size: 15px; line-height: 1.45; text-align: center; white-space: nowrap; color: var(--color-text-primary); }
+  .progress-track { flex: none; position: relative; width: 320px; height: 6px; overflow: hidden; border-radius: var(--radius-full); background: var(--color-bg-placeholder); }
+  .progress-bar { position: absolute; left: 0; top: 0; height: 6px; width: 320px; border-radius: 999px; background: var(--color-bg-inverse); transform-origin: 0 50%; transform: scaleX(0); }
+  .standby.running .progress-bar { animation: standby-fill var(--standby-ms, 3000ms) linear forwards; }
+  @keyframes standby-fill { from { transform: scaleX(0.003); } to { transform: scaleX(1); } }
+
+  /* ───── Menu card ───── */
+  .card {
+    display: flex; flex-direction: column; align-items: flex-start; width: 100%; overflow: hidden;
+    background: var(--color-bg-surface); border: 1px solid var(--color-border-default); border-radius: var(--radius-md);
+    transition: border-color .15s ease, transform .15s ease;
+  }
+  .card:hover { border-color: var(--ink-500); }
+  .card:active { transform: scale(0.99); }
+  .card.soldout { opacity: 0.5; }
+  .photo {
+    position: relative; flex: none; width: 100%; height: 225px; overflow: hidden;
+    display: flex; align-items: center; justify-content: center; background: var(--color-bg-placeholder);
+  }
+  .photo-label { font-family: var(--font-mono); font-size: 13px; line-height: 1.4; letter-spacing: 0.2px; color: var(--color-text-secondary); white-space: nowrap; }
+  .photo-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .badges { position: absolute; left: 12px; top: 12px; display: flex; gap: 6px; align-items: flex-start; }
+  .badge {
+    flex: none; display: flex; align-items: center; padding: var(--spacing-2xs) var(--spacing-sm); border-radius: var(--radius-full);
+    font-weight: 500; font-size: 13px; line-height: 1.3; letter-spacing: 0.2px; white-space: nowrap; color: var(--color-text-primary);
+  }
+  .badge.popular { background: var(--color-badge-popular); }
+  .badge.recommend { background: var(--color-badge-recommend); color: var(--color-text-inverse); }
+  .badge.soldout { background: var(--color-badge-soldout); color: var(--color-text-inverse); }
+  .card-body { width: 100%; padding: var(--spacing-md); display: flex; flex-direction: column; gap: var(--spacing-2xs); overflow: hidden; }
+  .card-body > span { display: block; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .c-name { font-weight: 500; font-size: 18px; line-height: 1.4; letter-spacing: -0.2px; }
+  .c-en { font-family: var(--font-mono); font-size: 13px; line-height: 1.4; letter-spacing: 0.2px; color: var(--color-text-secondary); }
+  .c-desc { font-size: 14px; line-height: 1.55; color: var(--color-text-secondary); }
+  .c-price { padding-top: var(--spacing-xs); font-weight: 700; font-size: 20px; line-height: 1.1; }
+
+  /* ───── Detail modal ───── */
+  .backdrop {
+    position: absolute; inset: 0; z-index: 5; padding: 32px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: var(--color-bg-overlay);
+    animation: fade .16s ease-out;
+  }
+  .modal {
+    position: relative; flex: none; width: min(900px, 100%); display: flex; align-items: flex-start; overflow: hidden;
+    background: var(--color-bg-surface); border: 1px solid var(--color-border-default); border-radius: 20px;
+    animation: rise .2s ease-out;
+  }
+  .tablet[data-orient="portrait"] .modal { width: min(770px, 100%); }
+  /* The photo gives way first on a narrower screen; the copy column keeps at least 307px. */
+  .modal .photo { align-self: stretch; flex: 1 1 461px; width: auto; max-width: 461px; min-width: 0; height: auto; min-height: 480px; }
+  .copy {
+    position: relative; flex: 1 0 0; min-width: 307px; padding: 64px 40px 40px;
+    display: flex; flex-direction: column; gap: 28px; align-items: flex-start; overflow: hidden;
+  }
+  .m-head { width: 100%; display: flex; flex-direction: column; gap: 6px; overflow-wrap: break-word; }
+  .m-title { width: 100%; display: flex; flex-direction: column; gap: 12px; }
+  .m-over { margin: 0; font-family: var(--font-mono); font-size: 13px; line-height: 1.4; letter-spacing: 0.8px; color: var(--color-text-accent); }
+  .m-name { margin: 0; font-weight: 700; font-size: 30px; line-height: 1.3; }
+  .m-en { margin: 0; font-family: var(--font-mono); font-size: 15px; line-height: 1.45; color: var(--color-text-secondary); }
+  .m-desc { margin: 0; width: 100%; font-size: 17px; line-height: 1.7; overflow-wrap: break-word; }
+  .m-tail { width: 100%; display: flex; flex-direction: column; gap: 24px; }
+  .m-price-row { width: 100%; padding: 20px 0; border-top: 1px solid var(--color-border-default); border-bottom: 1px solid var(--color-border-default); }
+  .m-price { margin: 0; font-weight: 700; font-size: 24px; line-height: 1.3; white-space: nowrap; }
+  .m-allergy { width: 100%; display: flex; flex-direction: column; gap: 6px; }
+  .m-allergy .over { margin: 0; font-family: var(--font-mono); font-size: 11px; line-height: 1.4; letter-spacing: 0.8px; }
+  .m-allergy .txt { margin: 0; font-size: 14px; line-height: 1.55; color: var(--color-text-secondary); }
+  .close-btn {
+    position: absolute; right: 24px; top: 20px; height: 48px; padding: 0 24px;
+    display: flex; align-items: center; justify-content: center;
+    border: 1.5px solid var(--color-border-strong); border-radius: 999px; background: var(--color-bg-surface);
+    font-weight: 700; font-size: 14px; line-height: 1; white-space: nowrap;
+  }
+  .close-btn:hover { background: var(--accent-cream); }
+  @keyframes fade { from { opacity: 0; } }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+  /* ───── Ordering ───── */
+  .top-right { display: flex; align-items: center; gap: 20px; flex: none; }
+  .cart-btn {
+    flex: none; height: 48px; padding: 0 14px 0 18px; display: flex; align-items: center; gap: 8px;
+    border: 1.5px solid var(--color-border-strong); border-radius: var(--radius-full); background: var(--color-bg-surface);
+    font-weight: 700; font-size: 14px; line-height: 1; white-space: nowrap;
+  }
+  .cart-btn:hover { background: var(--accent-cream); }
+  .count-chip {
+    min-width: 24px; height: 24px; padding: 0 7px; display: inline-flex; align-items: center; justify-content: center;
+    border-radius: var(--radius-full); background: var(--color-bg-inverse); color: var(--color-text-inverse);
+    font-weight: 700; font-size: 13px; line-height: 1;
+  }
+  .count-chip[data-empty="true"] { background: var(--paper-greige); color: var(--color-text-primary); }
+
+  .m-tail { gap: 16px; }
+  .m-price-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0; min-height: 81px; }
+  .stepper { flex: none; display: flex; align-items: center; gap: 4px; }
+  .stepper button {
+    width: 48px; height: 48px; display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--color-border-default); border-radius: var(--radius-full); background: var(--color-bg-surface);
+    font-weight: 700; font-size: 20px; line-height: 1;
+  }
+  .stepper button:hover:not(:disabled) { border-color: var(--ink-500); background: var(--paper-wall); }
+  .stepper button:disabled { color: var(--ink-300); cursor: default; }
+  .stepper .qty { min-width: 36px; text-align: center; font-weight: 700; font-size: 18px; line-height: 1; }
+  .opt-group { width: 100%; height: 56px; display: flex; padding: 4px; gap: 4px; box-shadow: inset 0 0 0 1px var(--color-border-default); border-radius: var(--radius-full); }
+  .opt-group button {
+    flex: 1 1 0; height: 48px; border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-mono); font-size: 14px; letter-spacing: 0.8px; line-height: 1;
+  }
+  .opt-group button[aria-pressed="true"] { background: var(--color-bg-inverse); color: var(--color-text-inverse); }
+  .opt-group button[aria-pressed="false"]:hover { background: var(--paper-wall); }
+  .btn-primary {
+    width: 100%; height: 56px; padding: 0 var(--spacing-lg);
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    background: var(--color-bg-inverse); color: var(--color-text-inverse); border-radius: var(--radius-full);
+    font-weight: 700; font-size: 16px; line-height: 1.3; white-space: nowrap;
+  }
+  .btn-primary:hover:not(:disabled) { background: var(--color-bg-pressed); }
+  .btn-primary:disabled { background: var(--paper-greige); color: var(--ink-500); cursor: default; }
+  .btn-text { min-height: 48px; padding: 0 16px; border-radius: var(--radius-full); font-weight: 500; font-size: 14px; color: var(--color-text-secondary); }
+  .btn-text:hover { background: var(--paper-wall); color: var(--color-text-primary); }
+
+  /* Cart drawer */
+  .backdrop.side { align-items: flex-end; justify-content: stretch; padding: 0; }
+  .drawer {
+    width: 440px; max-width: calc(100% - 64px); height: 100%; display: flex; flex-direction: column;
+    background: var(--color-bg-surface); border-left: 1px solid var(--color-border-default);
+    animation: slide .3s cubic-bezier(.2, .8, .2, 1);
+  }
+  .drawer-head { flex: none; height: calc(80px + var(--safe-top)); padding: var(--safe-top) 24px 0; display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid var(--color-border-strong); }
+  .drawer-head h2 { margin: 0; font-weight: 700; font-size: 22px; line-height: 1.3; }
+  .drawer-head .close-btn { position: static; }
+  .drawer-list { flex: 1 1 0; min-height: 0; margin: 0; padding: 0 24px; list-style: none; overflow-y: auto; scrollbar-width: none; }
+  .drawer-list::-webkit-scrollbar { display: none; }
+  .line { padding: 16px 0; border-bottom: 1px solid var(--color-border-default); display: flex; flex-direction: column; gap: 10px; }
+  .line-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .line-name { margin: 0; font-weight: 500; font-size: 16px; line-height: 1.4; letter-spacing: -0.2px; }
+  .line-sub { margin: 2px 0 0; font-family: var(--font-mono); font-size: 13px; line-height: 1.4; letter-spacing: 0.2px; color: var(--color-text-secondary); }
+  .line-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .line-total { font-weight: 700; font-size: 18px; line-height: 1.1; white-space: nowrap; }
+  .line .btn-text { min-height: 48px; min-width: 48px; padding: 0 12px; margin: -12px -12px 0 0; flex: none; }
+  .empty { margin: 0; padding: 64px 0; text-align: center; font-size: 14px; line-height: 1.55; color: var(--color-text-secondary); }
+  .drawer-foot { flex: none; padding: 20px 24px calc(var(--safe-bottom) + 12px); border-top: 1px solid var(--color-border-default); display: flex; flex-direction: column; gap: 12px; }
+  .sum-row { display: flex; align-items: baseline; justify-content: space-between; }
+  .sum-row .lbl { font-size: 14px; line-height: 1.55; color: var(--color-text-secondary); }
+  .sum-row .val { font-weight: 700; font-size: 24px; line-height: 1.3; }
+
+  /* Order confirmation */
+  .done {
+    width: min(480px, 100%); padding: 40px; display: flex; flex-direction: column; gap: 20px; align-items: stretch; text-align: center;
+    background: var(--color-bg-surface); border: 1px solid var(--color-border-default); border-radius: 20px; animation: rise .2s ease-out;
+  }
+  .done .m-over { text-align: center; }
+  .done h2 { margin: 0; font-weight: 700; font-size: 24px; line-height: 1.3; }
+  .order-no { margin: 0; font-family: var(--font-display); font-size: 72px; line-height: 1.1; }
+  .done-list { margin: 0; padding: 16px 0; list-style: none; border-top: 1px solid var(--color-border-default); border-bottom: 1px solid var(--color-border-default); text-align: left; max-height: 220px; overflow-y: auto; scrollbar-width: none; }
+  .done-list::-webkit-scrollbar { display: none; }
+  .done-list li { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; line-height: 1.9; }
+  .done-list li span:last-child { flex: none; color: var(--color-text-secondary); }
+  .done .note { margin: 0; font-size: 13px; line-height: 1.55; color: var(--color-text-secondary); }
+
+  .toast {
+    position: absolute; left: 50%; bottom: 32px; z-index: 6; transform: translateX(-50%);
+    padding: 14px 24px; border-radius: var(--radius-full); background: var(--color-bg-inverse); color: var(--color-text-inverse);
+    font-weight: 500; font-size: 14px; line-height: 1.3; white-space: nowrap; pointer-events: none;
+    opacity: 0; transition: opacity .2s ease;
+  }
+  .toast.show { opacity: 1; }
+  .tablet[data-orient="portrait"] .toast { bottom: calc(44px + var(--safe-bottom) + 32px); }
+  @keyframes slide { from { transform: translateX(100%); } }
+  @keyframes slide-out { to { transform: translateX(100%); } }
+  /* Only the dim layer changes colour. The drawer itself stays fully opaque while it moves. */
+  @keyframes dim-in { from { background-color: rgba(20, 20, 20, 0); } }
+  @keyframes dim-out { to { background-color: rgba(20, 20, 20, 0); } }
+  .backdrop.side { animation: dim-in .3s ease-out; }
+  .backdrop.side.closing { animation: dim-out .3s ease-in forwards; pointer-events: none; }
+  .backdrop.side.closing .drawer { animation: slide-out .3s cubic-bezier(.4, 0, .6, 1) forwards; }
+  @media (prefers-reduced-motion: reduce) { .backdrop, .modal, .card, .drawer, .done, .toast { animation: none; transition: none; } }
+
+  /* ───── Universal design fixes U1–U4. They apply only while <body> has .ud ───── */
+  body:not(.ud) .ud-only { display: none !important; }
+  /* U4: labels a guest must read to operate the screen are 16px or larger */
+  .ud .cart-btn, .ud .close-btn, .ud .btn-text { font-size: 16px; }
+  .ud .count-chip { min-width: 28px; height: 28px; font-size: 15px; }
+  .ud .line-name { font-size: 18px; }
+  .ud .line-sub { font-family: var(--font-kr); font-size: 15px; letter-spacing: 0; }
+  .ud .sum-row .lbl, .ud .empty, .ud .toast { font-size: 16px; }
+  .ud .done-list li { font-size: 16px; line-height: 1.75; }
+  /* U2: temperature choice in Korean, with a tick on the chosen side */
+  .opt-label { margin: 0 0 -8px; font-weight: 700; font-size: 16px; line-height: 1.3; }
+  .opt-group .check { display: none; }
+  .ud .opt-group { height: 56px; padding: 0; gap: 8px; box-shadow: none; }
+  .ud .btn-primary.need:disabled { color: var(--ink-900); }
+  .ud .opt-group button { height: 56px; font-family: var(--font-kr); font-weight: 700; font-size: 16px; letter-spacing: 0; line-height: 1.3; white-space: nowrap; }
+  .ud .opt-group button[aria-pressed="false"] { box-shadow: inset 0 0 0 1px var(--ink-500); }
+  .ud .opt-group button[aria-pressed="true"] .check { display: inline; margin-right: 4px; }
+  /* Korean only */
+  .ud .opt-group .en { display: none; }
+  /* U3: the way to finish the order stays on screen once something is in the cart */
+  .order-bar { flex: none; padding: 12px 32px calc(12px + var(--safe-bottom)); border-top: 2px solid var(--color-border-strong); background: var(--color-bg-canvas); }
+  .tablet[data-orient="portrait"] .order-bar { padding: 12px 24px; }
+  .order-bar-btn {
+    width: 100%; height: 64px; padding: 0 28px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    border-radius: var(--radius-full); background: var(--color-bg-inverse); color: var(--color-text-inverse);
+    font-weight: 700; font-size: 18px; line-height: 1.3; white-space: nowrap;
+  }
+  .order-bar-btn:hover { background: var(--color-bg-pressed); }
+  .screen.has-bar .toast { bottom: calc(32px + 90px + var(--safe-bottom)); }
+  .tablet[data-orient="portrait"] .screen.has-bar .toast { bottom: calc(44px + var(--safe-bottom) + 90px + 32px); }
+  /* U1: what happens after ordering */
+  .ud .done { width: min(520px, 100%); padding: 32px; gap: 16px; }
+  .ud .done .m-over { font-family: var(--font-kr); font-weight: 700; font-size: 16px; letter-spacing: 0; color: var(--color-text-primary); }
+  .ud .done-list { max-height: 160px; }
+  .done .next { margin: 0; font-weight: 500; font-size: 17px; line-height: 1.6; }
+  .done .help { margin: 0; font-size: 16px; line-height: 1.55; color: var(--color-text-secondary); }
+
+  /* ───── Universal design round 2 (U5, U7, U13). Applies only while <body> has .r2 ───── */
+  /* U5: Korean first, English as a small companion */
+  .r2 .section-header h1 { display: flex; align-items: baseline; gap: 12px; font-family: var(--font-kr); font-weight: 700; }
+  .section-header .t-en { font-family: var(--font-display); font-weight: 400; font-size: 16px; line-height: 1; color: var(--color-text-secondary); }
+  .opt-fixed { margin: 0; width: 100%; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-size: 16px; line-height: 1.3; }
+  .opt-fixed b { font-weight: 700; }
+  .opt-fixed span { color: var(--color-text-secondary); }
+  /* U7: allergens per menu */
+  .r2 .m-allergy .over { font-family: var(--font-kr); font-weight: 700; font-size: 14px; letter-spacing: 0; }
+  .r2 .m-allergy .txt { font-weight: 500; font-size: 16px; color: var(--color-text-primary); }
+  .m-allergy .note { margin: 0; font-size: 13px; line-height: 1.5; color: var(--color-text-secondary); }
+  /* U13: in portrait the copy column is wide enough for price and stepper on one line */
+  .r2 .tablet[data-orient="portrait"] .modal .photo { max-width: 400px; }
+  /* ───── Accessibility and platform fixes A1, A5, P3 (2026-12-08). They apply only while <body> has .ax ───── */
+  /* A1: the sold-out card keeps full-contrast text. The photo keeps its colour under a paper-toned veil, and the
+     sold-out badge is outlined so it differs in shape from the filled 추천 and 인기 badges (option A, 2026-12-08). */
+  .ax .card.soldout { opacity: 1; }
+  .badges { z-index: 1; }
+  /* Detail modal: the photo is about 1.6 times as wide as a card photo, so the badges step up with it (2026-12-08) */
+  .ax .modal .badges { left: 20px; top: 20px; gap: 8px; }
+  .ax .modal .badge { padding: 6px 14px; font-size: 16px; }
+  .ax .modal .badge.soldout { box-shadow: inset 0 0 0 2px var(--ink-900); }
+  .ax .card.soldout .photo::after, .ax .modal.soldout .photo::after { content: ''; position: absolute; inset: 0; background: rgba(244, 241, 234, 0.6); }
+  .ax .badge.soldout { background: var(--color-bg-surface); color: var(--ink-900); box-shadow: inset 0 0 0 1.5px var(--ink-900); }
+  /* A5: the sold-out notice on the disabled button stays readable */
+  .ax .btn-primary.is-soldout:disabled { color: var(--ink-900); }
+  /* ───── Usability review fixes H2, H4, H6, H8, H10 (2026-12-08). They apply only while <body> has .us ───── */
+  body:not(.us) .us-only { display: none !important; }
+  .content { position: relative; }
+  /* H10: add straight from the card, and show what is already in the cart */
+  .card-wrap { position: relative; width: 100%; }
+  .quick {
+    position: absolute; right: 16px; bottom: 16px; height: 48px; padding: 0 20px; display: flex; align-items: center;
+    border: 1.5px solid var(--color-border-strong); border-radius: var(--radius-full); background: var(--color-bg-surface);
+    font-weight: 700; font-size: 16px; line-height: 1; white-space: nowrap;
+  }
+  .quick:hover { background: var(--accent-cream); }
+  .us .c-price { height: 48px; display: flex; align-items: center; padding-top: 0; margin-top: 4px; }
+  .in-cart {
+    position: absolute; right: 12px; bottom: 12px; z-index: 1; padding: 4px 12px; border-radius: var(--radius-full);
+    background: var(--accent-baked); color: var(--color-text-inverse); font-weight: 700; font-size: 14px; line-height: 1.3; white-space: nowrap;
+  }
+  /* H4: a long category is split into kinds, with chips that show one kind at a time */
+  .groups { width: 100%; }
+  .group-title { margin: 0 0 16px; display: flex; align-items: baseline; gap: 8px; font-weight: 700; font-size: 22px; line-height: 1.3; }
+  .g-count { font-weight: 500; font-size: 16px; color: var(--color-text-secondary); }
+  .group-nav {
+    position: sticky; top: -32px; z-index: 2; display: flex; gap: 8px; margin: -12px -32px 12px; padding: 12px 32px;
+    background: var(--color-bg-canvas); overflow-x: auto; scrollbar-width: none;
+  }
+  .group-nav::-webkit-scrollbar { display: none; }
+  .tablet[data-orient="portrait"] .group-nav { top: -28px; margin: -12px -24px 12px; padding: 12px 24px; }
+  .g-chip {
+    flex: none; height: 48px; padding: 0 18px; border-radius: var(--radius-full); box-shadow: inset 0 0 0 1px var(--ink-500);
+    background: var(--color-bg-surface); font-weight: 700; font-size: 16px; line-height: 1; white-space: nowrap;
+  }
+  .g-chip[aria-pressed="true"] { background: var(--color-bg-inverse); color: var(--color-text-inverse); box-shadow: none; }
+  /* H2: table number, order history, and a confirmation built around them */
+  .table-no { font-weight: 700; font-size: 24px; line-height: 1.3; letter-spacing: -0.2px; white-space: nowrap; }
+  .drawer-head .tbl { margin-left: 8px; font-weight: 500; font-size: 16px; color: var(--color-text-secondary); }
+  .hist-order { padding: 20px 0; border-bottom: 1px solid var(--color-border-default); display: flex; flex-direction: column; gap: 10px; }
+  .hist-head, .hist-sub { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .hist-head p { margin: 0; }
+  .hist-time { font-weight: 700; font-size: 18px; line-height: 1.4; }
+  .hist-no { font-family: var(--font-mono); font-size: 14px; line-height: 1.4; color: var(--color-text-secondary); }
+  .hist-lines { margin: 0; padding: 0; list-style: none; }
+  .hist-lines li { display: flex; justify-content: space-between; gap: 12px; font-size: 16px; line-height: 1.75; }
+  .hist-lines li span:last-child { flex: none; color: var(--color-text-secondary); }
+  .hist-sub { font-weight: 700; font-size: 16px; line-height: 1.4; }
+  .hist-help { margin: 0; font-size: 16px; line-height: 1.55; color: var(--color-text-secondary); }
+  .us .order-no, .us .done .help { display: none; }
+  .us .done h2 { font-size: 30px; }
+  /* Room to breathe: around the total and the button in the confirmation and at the foot of the drawers */
+  .us .done { padding: 40px; gap: 20px; }
+  .us .done-list { padding: 20px 0; }
+  .us .done .btn-primary { margin-top: 16px; }
+  .us .drawer-foot { padding-top: 24px; gap: 20px; }
+  .us .drawer-foot .btn-text { margin-top: -8px; }
+  /* H8: a deleted line can be brought back */
+  .undo-bar {
+    flex: none; margin: 20px 24px 24px; padding: 8px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    border: 1px solid var(--color-border-default); border-radius: 12px; background: var(--paper-wall); font-size: 16px; line-height: 1.4;
+  }
+  .undo-bar span { word-break: keep-all; }
+  /* The word 되돌리기 ends 20px from the box edge, the same as the message starts on the left. */
+  .undo-btn { flex: none; min-height: 48px; padding: 0 12px; margin-right: -12px; border-radius: var(--radius-full); font-weight: 700; font-size: 16px; text-decoration: underline; text-underline-offset: 3px; }
+  .undo-btn:hover { background: var(--paper-sleeve); }
+  /* Pill buttons take the same 24px side padding as 닫기. The cart button keeps a little less beside its count chip. */
+  .us .cart-btn { padding: 0 24px; }
+  .us #btn-cart { padding: 0 16px 0 24px; }
+  .quick, .g-chip { padding-left: 24px; padding-right: 24px; }
+</style>
+</head>
+<body class="ud r2 ax us">
+
+<div class="controls">
+  <div class="segmented" role="group" aria-label="태블릿 방향">
+    <button type="button" id="btn-landscape" aria-pressed="true"><span class="orient-icon land" aria-hidden="true"></span>가로</button>
+    <button type="button" id="btn-portrait" aria-pressed="false"><span class="orient-icon port" aria-hidden="true"></span>세로</button>
+  </div>
+</div>
+
+<div class="stage" id="stage">
+  <div class="scaler" id="scaler">
+    <p class="size-label" id="size-label" aria-live="polite">Tablet Landscape 1194 × 834</p>
+    <div class="tablet" id="tablet" data-orient="landscape">
+      <div class="screen" id="screen">
+
+        <!-- Menu -->
+        <section class="menu" id="menu" aria-label="메뉴">
+          <header class="top-bar">
+            <svg class="logo-horizontal" viewBox="0 0 532 80" fill="none" role="img" aria-label="Butter Globe">
+              <path d="M0 0H60.16C74.88 0 83.84 7.68 83.84 19.84C83.84 28.16 80 34.24 73.6 37.76C82.88 40.64 89.6 48.32 89.6 59.2C89.6 72 80 80 65.28 80H0V0Z" fill="#141414"/>
+              <path d="M41.6 64C54.3246 64 64.64 53.6847 64.64 40.96C64.64 28.2354 54.3246 17.92 41.6 17.92C28.8754 17.92 18.56 28.2354 18.56 40.96C18.56 53.6847 28.8754 64 41.6 64Z" fill="white"/>
+              <path d="M50.24 40.9601C50.24 53.3312 46.3718 63.3601 41.6 63.3601C36.8283 63.3601 32.96 53.3312 32.96 40.9601C32.96 28.5889 36.8283 18.5601 41.6 18.5601C46.3718 18.5601 50.24 28.5889 50.24 40.9601Z" stroke-width="1.28" stroke="#141414"/>
+              <path d="M58.24 40.9601C58.24 53.3312 50.79 63.3601 41.6 63.3601C32.41 63.3601 24.96 53.3312 24.96 40.9601C24.96 28.5889 32.41 18.5601 41.6 18.5601C50.79 18.5601 58.24 28.5889 58.24 40.9601Z" stroke-width="1.28" stroke="#141414"/>
+              <path d="M64 40.96C64 43.2576 53.9712 45.12 41.6 45.12C29.2288 45.12 19.2 43.2576 19.2 40.96C19.2 38.6625 29.2288 36.8 41.6 36.8C53.9712 36.8 64 38.6625 64 40.96Z" stroke-width="1.28" stroke="#141414"/>
+              <path d="M41.6 16V65.92" stroke-width="1.28" stroke-linecap="round" stroke="#141414"/>
+              <text x="109.6" y="61.4" font-family="'Bowlby One', 'Arial Black', sans-serif" font-size="55.4" fill="#141414" textLength="422.2" lengthAdjust="spacingAndGlyphs">Butter Globe</text>
+            </svg>
+            <div class="top-right">
+              <span class="table-no us-only">테이블 7</span>
+              <button type="button" class="cart-btn us-only" id="btn-history" aria-haspopup="dialog">주문 내역</button>
+              <button type="button" class="cart-btn" id="btn-last" aria-haspopup="dialog" hidden></button>
+              <button type="button" class="cart-btn" id="btn-cart" aria-haspopup="dialog">장바구니 <span class="count-chip" id="cart-count" data-empty="true">0</span></button>
+            </div>
+          </header>
+          <div class="layout">
+            <nav class="category-list" id="category-list" aria-label="카테고리">
+              <div class="tabs" id="tabs" role="tablist" aria-label="메뉴 카테고리"></div>
+              <div class="store-note">
+                <p class="over">STORE INFO</p>
+                <p class="hours">화–일 9:00–19:00<br>월요일 휴무</p>
+              </div>
+            </nav>
+            <div class="content" id="content" role="tabpanel" tabindex="-1">
+              <div class="section-header">
+                <h1 id="sec-title"></h1>
+                <p id="sec-sub"></p>
+              </div>
+              <div class="group-nav" id="group-nav" role="group" aria-label="종류 고르기" hidden></div>
+              <div class="grid" id="grid"></div>
+            </div>
+          </div>
+          <div class="order-bar" id="order-bar" hidden>
+            <button type="button" class="order-bar-btn" id="btn-bar" aria-haspopup="dialog"><span id="bar-sum"></span><span>장바구니 보고 주문하기</span></button>
+          </div>
+          <div class="store-strip">
+            <p class="over">STORE INFO</p>
+            <p class="hours">화–일 9:00–19:00 · 월요일 휴무</p>
+          </div>
+        </section>
+
+        <!-- Standby -->
+        <section class="standby" id="standby" aria-label="대기 화면">
+          <svg class="lockup" viewBox="0 0 380 380" fill="none" role="img" aria-label="Butter Globe">
+            <circle cx="190" cy="190" r="188.86" stroke-width="2.28" stroke="#141414"/>
+            <path d="M83.5996 76.9491H226.48C261.44 76.9491 282.72 95.1891 282.72 124.069C282.72 143.829 273.6 158.269 258.4 166.629C280.44 173.469 296.4 191.709 296.4 217.549C296.4 247.949 273.6 266.949 238.64 266.949H83.5996V76.9491Z" fill="#141414"/>
+            <path d="M182.4 228.949C212.621 228.949 237.12 204.45 237.12 174.229C237.12 144.008 212.621 119.509 182.4 119.509C152.179 119.509 127.68 144.008 127.68 174.229C127.68 204.45 152.179 228.949 182.4 228.949Z" fill="white"/>
+            <path d="M202.92 174.229C202.92 203.611 193.733 227.429 182.4 227.429C171.067 227.429 161.88 203.611 161.88 174.229C161.88 144.848 171.067 121.029 182.4 121.029C193.733 121.029 202.92 144.848 202.92 174.229Z" stroke-width="3.04" stroke="#141414"/>
+            <path d="M221.92 174.229C221.92 203.611 204.226 227.429 182.4 227.429C160.574 227.429 142.88 203.611 142.88 174.229C142.88 144.848 160.574 121.029 182.4 121.029C204.226 121.029 221.92 144.848 221.92 174.229Z" stroke-width="3.04" stroke="#141414"/>
+            <path d="M235.599 174.229C235.599 179.686 211.781 184.109 182.399 184.109C153.018 184.109 129.199 179.686 129.199 174.229C129.199 168.772 153.018 164.349 182.399 164.349C211.781 164.349 235.599 168.772 235.599 174.229Z" stroke-width="3.04" stroke="#141414"/>
+            <path d="M182.399 114.949V233.509" stroke-width="3.04" stroke-linecap="round" stroke="#141414"/>
+            <text x="83.6" y="302.5" font-family="'Bowlby One', 'Arial Black', sans-serif" font-size="27.9" fill="#141414" textLength="212.8" lengthAdjust="spacingAndGlyphs">Butter Globe</text>
+          </svg>
+          <p class="tagline">Butter Globe is a place where guests can enjoy<br>a sweet world tour through desserts in a short time.</p>
+          <div class="progress-track" role="progressbar" aria-label="메뉴 불러오는 중" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-bar" id="progress-bar"></div>
+          </div>
+        </section>
+
+        <!-- Cart drawer -->
+        <div class="backdrop side" id="cart-backdrop" hidden>
+          <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+            <div class="drawer-head">
+              <h2 id="cart-title">장바구니</h2>
+              <button type="button" class="close-btn" id="cart-close">닫기</button>
+            </div>
+            <ul class="drawer-list" id="cart-list"></ul>
+            <div class="undo-bar" id="undo-bar" hidden><span id="undo-msg" role="status"></span><button type="button" class="undo-btn" id="undo-btn">되돌리기</button></div>
+            <div class="drawer-foot">
+              <div class="sum-row"><span class="lbl" id="cart-qty">총 0개</span><span class="val" id="cart-total">0원</span></div>
+              <button type="button" class="btn-primary" id="btn-order">주문하기</button>
+              <button type="button" class="btn-text" id="btn-clear">전체 비우기</button>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Order history (H2) -->
+        <div class="backdrop side" id="hist-backdrop" hidden>
+          <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="hist-title">
+            <div class="drawer-head">
+              <h2 id="hist-title">주문 내역<span class="tbl">테이블 7</span></h2>
+              <button type="button" class="close-btn" id="hist-close">닫기</button>
+            </div>
+            <ul class="drawer-list" id="hist-list"></ul>
+            <div class="drawer-foot" id="hist-foot">
+              <div class="sum-row"><span class="lbl" id="hist-qty"></span><span class="val" id="hist-total"></span></div>
+              <p class="hist-help">주문을 바꾸려면 직원에게 말씀해 주세요.</p>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Order confirmation -->
+        <div class="backdrop" id="done-backdrop" hidden>
+          <div class="done" role="dialog" aria-modal="true" aria-labelledby="done-title">
+            <p class="m-over" id="done-over">ORDER NUMBER</p>
+            <p class="order-no" id="order-no"></p>
+            <h2 id="done-title">주문이 접수되었습니다</h2>
+            <p class="next ud-only">자리에서 기다려 주세요.</p>
+            <ul class="done-list" id="done-list"></ul>
+            <div class="sum-row"><span class="lbl" id="done-qty"></span><span class="val" id="done-total"></span></div>
+            <p class="help ud-only">주문을 바꾸려면 직원에게 말씀해 주세요.</p>
+            <button type="button" class="btn-primary" id="done-ok">확인</button>
+          </div>
+        </div>
+
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+        <!-- Detail modal -->
+        <div class="backdrop" id="backdrop" hidden>
+          <div class="modal" role="dialog" aria-modal="true" aria-labelledby="m-name">
+            <div class="photo">
+              <span id="m-photo"></span>
+              <div class="badges" id="m-badges"></div>
+            </div>
+            <div class="copy">
+              <div class="m-head">
+                <div class="m-title">
+                  <p class="m-over">BUTTER GLOBE MENU</p>
+                  <h2 class="m-name" id="m-name"></h2>
+                </div>
+                <p class="m-en" id="m-en"></p>
+              </div>
+              <p class="m-desc" id="m-desc"></p>
+              <div class="m-tail">
+                <div class="m-price-row">
+                  <p class="m-price" id="m-price"></p>
+                  <div class="stepper" id="m-stepper" role="group" aria-label="수량">
+                    <button type="button" id="m-minus" aria-label="수량 줄이기">−</button>
+                    <span class="qty" id="m-qty" aria-live="polite">1</span>
+                    <button type="button" id="m-plus" aria-label="수량 늘리기">+</button>
+                  </div>
+                </div>
+                <p class="opt-label" id="m-opt-label" hidden>온도 선택</p>
+                <div class="opt-group" id="m-opts" role="group" aria-label="온도 선택">
+                  <button type="button" data-opt="HOT" aria-pressed="false"><span class="ud-only"><span class="check" aria-hidden="true">✓</span>따뜻하게</span><span class="en">HOT</span></button>
+                  <button type="button" data-opt="ICE" aria-pressed="true"><span class="ud-only"><span class="check" aria-hidden="true">✓</span>차갑게</span><span class="en">ICE</span></button>
+                </div>
+                <p class="opt-fixed" id="m-opt-fixed" hidden><b>온도</b><span>차갑게만 가능</span></p>
+                <button type="button" class="btn-primary" id="m-add">담기</button>
+                <div class="m-allergy">
+                  <p class="over" id="m-al-over">ALLERGY INFO</p>
+                  <p class="txt" id="m-al-txt">알레르기 정보는 직원에게 문의해 주세요.</p>
+                  <p class="note" id="m-al-note" hidden>예시 정보입니다. 정확한 내용은 직원에게 확인해 주세요.</p>
+                </div>
+              </div>
+              <button type="button" class="close-btn" id="btn-close">닫기</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  // badge codes: P = 인기, R = 추천, S = 품절
+  var MENU = [
+    { id: 'coffee', label: '커피', title: 'Coffee', sub: '마이크로랏 스페셜티 커피', items: [
+      ['아이스크림라떼', 'Ice Cream Latte', '6,500원', '', '연유 베이스 라떼와 상하목장 소프트아이스크림을 함께 즐기는 커피'],
+      ['아메리카노', 'Americano', '3,800원', '', '마이크로랏 스페셜티 원두'],
+      ['카페라떼', 'Caffe Latte', '4,500원', '', '부드럽고 고소한 밀크 베리에이션 커피'],
+      ['수제바닐라빈 라떼', 'Vanilla Bean Latte', '5,000원', 'R', '마다가스카르 바닐라빈의 풍부한 향과 달콤함'],
+      ['콜드브루', 'Cold Brew', '4,800원', '', '100% 스페셜티로 내린 시원한 콜드브루 (Only Iced)'],
+      ['버터글로브 아포가토', 'Butter Globe Affogato', '6,000원', '', '상하목장 소프트아이스크림, 에스프레소, 쿠키'],
+      ['콜드브루큐브라떼', 'Cold Brew Cube Latte', '5,800원', '', '녹아도 맛있는 콜드브루 큐브와 수제 코코넛슈가 시럽 (Only Iced)']
+    ]},
+    { id: 'noncoffee', label: '논커피라떼', title: 'Non-coffee Latte', sub: '우유와 정성으로 만든 달콤한 라떼', items: [
+      ['제주유기농 말차라떼', 'Jeju Organic Matcha Latte', '5,500원', '', '제주 유기농 100% 말차가루로 만든 진한 라떼'],
+      ['발로나 초코라떼', 'Valrhona Chocolate Latte', '5,500원', '', '발로나 초콜릿의 진한 달콤함'],
+      ['수제 블루베리라떼', 'Blueberry Latte', '5,000원', '', '직접 담근 블루베리청과 고소한 우유']
+    ]},
+    { id: 'ade', label: '에이드', title: 'Ade', sub: '직접 담근 수제 과일청 에이드', items: [
+      ['수제 자몽에이드', 'Grapefruit Ade', '5,500원', 'R', '수제 자몽청이 듬뿍, 자몽 알갱이가 톡톡'],
+      ['수제 블루베리에이드', 'Blueberry Ade', '5,500원', '', '달콤한 수제 블루베리청이 가득'],
+      ['수제 레몬에이드', 'Lemon Ade', '5,500원', '', '새콤달콤한 수제 레몬청이 가득']
+    ]},
+    { id: 'tea', label: '티', title: 'Tea', sub: '향긋한 찻잎과 수제 과일청 티', items: [
+      ['홍차-웨딩임페리얼', 'Wedding Imperial Black Tea', '5,000원', '', '마리아쥬 프레르. 골든 아삼 찻잎, 초콜릿, 카라멜 향'],
+      ['캐모마일-스티븐스미스', 'Chamomile, Steven Smith', '5,000원', '', '캐모마일, 루이보스, 장미 꽃잎의 카페인 프리 티'],
+      ['페퍼민트-스티븐스미스', 'Peppermint, Steven Smith', '5,000원', '', '부드럽고 은은한 민트 향'],
+      ['얼그레이 복숭아 아이스티', 'Earl Grey Peach Iced Tea', '5,000원', '', '진한 얼그레이 홍차와 아이스티의 만남'],
+      ['수제 레몬차', 'Lemon Tea', '5,000원', '', '새콤달콤한 수제 레몬청이 가득'],
+      ['수제 자몽차', 'Grapefruit Tea', '5,000원', '', '수제 자몽청이 듬뿍'],
+      ['아이스티(복숭아)', 'Peach Iced Tea', '4,000원', '', '달달 시원 아이스티']
+    ]},
+    { id: 'smoothie', label: '스무디', title: 'Smoothie', sub: '과일을 듬뿍 넣은 요거트 스무디', items: [
+      ['딸기 요거트', 'Strawberry Yogurt', '6,500원', '', '수제 딸기잼과 딸기를 듬뿍 넣은 요거트 스무디'],
+      ['블루베리 요거트', 'Blueberry Yogurt', '6,500원', '', '수제 블루베리청과 블루베리를 넣은 요거트 스무디'],
+      ['망고 요거트 스무디', 'Mango Yogurt Smoothie', '6,500원', '', '망고 다이스가 씹히는 달콤한 망고 스무디']
+    ]},
+    { id: 'softicecream', label: '소프트아이스크림', title: 'Soft Ice Cream', sub: '상하목장 우유 소프트아이스크림', items: [
+      ['상하목장', 'Sangha Farm Soft Ice Cream', '4,500원', '', '우유 향 가득한 상하목장 아이스크림']
+    ]},
+    { id: 'dessert', label: '디저트', title: 'Dessert', sub: '버터글로브의 시그니처 디저트', items: [
+      ['버터 휘낭시에', 'Butter Financier', '3,000원', 'PR', '헤이즐넛 버터의 고소함, 버터글로브의 시그니처'],
+      ['카페모카 휘낭시에', 'Caffe Mocha Financier', '3,300원', '', '스페셜티 에스프레소와 발로나 초콜릿의 만남'],
+      ['시나몬 츄러스 휘낭시에', 'Cinnamon Churros Financier', '3,000원', '', '향긋한 시나몬 향의 달콤한 츄러스 휘낭시에'],
+      ['고흥유자&레몬 휘낭시에', 'Yuja & Lemon Financier', '3,200원', '', '수제 유자청과 생레몬즙을 더한 상큼한 휘낭시에'],
+      ['초콜릿 범벅 아몬드 휘낭시에', 'Chocolate Almond Financier', '3,300원', '', '고소한 아몬드와 진한 밀크초콜릿 코팅'],
+      ['마카다미아 크로캉 카라멜 휘낭시에', 'Macadamia Croquant Caramel Financier', '3,400원', '', '바삭한 마카다미아 크로캉을 듬뿍 넣은 카라멜 휘낭시에'],
+      ['황치즈 휘낭시에', 'Cheddar Cheese Financier', '3,200원', '', '진한 치즈 풍미의 단짠단짠 휘낭시에'],
+      ['유기농 제주말차 휘낭시에', 'Organic Jeju Matcha Financier', '3,200원', '', '유기농 제주말차의 달콤 쌉싸름한 맛'],
+      ['솔티드 초콜릿 휘낭시에', 'Salted Chocolate Financier', '3,400원', '', '발로나 초콜릿과 말돈 소금 토핑'],
+      ['우도땅콩휘낭시에', 'Udo Peanut Financier', '3,300원', '', '고소한 유기농 땅콩 버터가 들어간 휘낭시에'],
+      ['얼그레이휘낭시에', 'Earl Grey Financier', '3,300원', '', '얼그레이 향 가득 휘낭시에'],
+      ['바스크치즈케이크', 'Basque Cheesecake', '6,500원', 'R', '천연 벌꿀과 트리플 치즈를 넣은 진한 맛'],
+      ['마스카포네 티라미수 보틀', 'Mascarpone Tiramisu Bottle', '7,500원', '', '버터글로브의 진한 에스프레소를 더한 티라미수'],
+      ['천연바닐라빈 에그타르트', 'Vanilla Bean Egg Tart', '3,000원', '', '마다가스카르 바닐라빈을 넣은 포르투갈식 에그타르트'],
+      ['꿀버터 러스크', 'Honey Butter Rusk', '4,500원', '', '천연 벌꿀과 고메버터로 만든 러스크'],
+      ['휘낭시에 러스크', 'Financier Rusk', '6,000원', '', '휘낭시에를 러스크로 만든 Mixed 러스크'],
+      ['두바이초코휘낭시에', 'Dubai Chocolate Financier', '4,500원', '', '피스타치오 카다이프로 속을 꽉 채운 휘낭시에'],
+      ['딸기 듬뿍 바스크 치즈케이크', 'Strawberry Basque Cheesecake', '8,500원', 'S', '진한 치즈케이크 위에 새콤달콤한 딸기와 생크림'],
+      ['딸기 가득 티라미수 보틀 케이크', 'Strawberry Tiramisu Bottle Cake', '9,500원', 'S', '수제 라즈베리 소스를 더한 딸기 티라미수 보틀케이크']
+    ]}
+  ];
+  /* Menu photos: 21 regenerated with Figma Weave (2026-12-07), the rest cropped from Naver Place screenshots. Originals of replaced crops are in photos-original/. */
+  var PHOTOS = {
+      "수제바닐라빈 라떼": "vanilla-bean-latte",
+      "수제 자몽에이드": "grapefruit-ade",
+      "버터 휘낭시에": "butter-financier",
+      "바스크치즈케이크": "basque-cheesecake",
+      "아이스크림라떼": "ice-cream-latte",
+      "아메리카노": "americano",
+      "카페라떼": "caffe-latte",
+      "버터글로브 아포가토": "affogato",
+      "제주유기농 말차라떼": "matcha-latte",
+      "발로나 초코라떼": "choco-latte",
+      "콜드브루": "cold-brew",
+      "콜드브루큐브라떼": "cold-brew-cube-latte",
+      "홍차-웨딩임페리얼": "wedding-imperial-tea",
+      "캐모마일-스티븐스미스": "chamomile-tea",
+      "페퍼민트-스티븐스미스": "peppermint-tea",
+      "얼그레이 복숭아 아이스티": "earlgrey-peach-iced-tea",
+      "수제 레몬차": "lemon-tea",
+      "수제 자몽차": "grapefruit-tea",
+      "아이스티(복숭아)": "peach-iced-tea",
+      "수제 블루베리라떼": "blueberry-latte",
+      "수제 블루베리에이드": "blueberry-ade",
+      "수제 레몬에이드": "lemon-ade",
+      "딸기 요거트": "strawberry-yogurt",
+      "블루베리 요거트": "blueberry-yogurt",
+      "망고 요거트 스무디": "mango-smoothie",
+      "상하목장": "soft-ice-cream",
+      "카페모카 휘낭시에": "mocha-financier",
+      "시나몬 츄러스 휘낭시에": "churros-financier",
+      "고흥유자&레몬 휘낭시에": "yuja-financier",
+      "초콜릿 범벅 아몬드 휘낭시에": "almond-financier",
+      "마카다미아 크로캉 카라멜 휘낭시에": "macadamia-financier",
+      "황치즈 휘낭시에": "cheese-financier",
+      "유기농 제주말차 휘낭시에": "matcha-financier",
+      "솔티드 초콜릿 휘낭시에": "salted-choco-financier",
+      "우도땅콩휘낭시에": "peanut-financier",
+      "얼그레이휘낭시에": "earlgrey-financier",
+      "마스카포네 티라미수 보틀": "tiramisu-bottle",
+      "천연바닐라빈 에그타르트": "egg-tart",
+      "꿀버터 러스크": "honey-rusk",
+      "휘낭시에 러스크": "financier-rusk",
+      "두바이초코휘낭시에": "dubai-financier",
+      "딸기 듬뿍 바스크 치즈케이크": "strawberry-basque",
+      "딸기 가득 티라미수 보틀 케이크": "strawberry-tiramisu"
+  };
+  function photoNode(name) {
+    var slug = PHOTOS[name];
+    if (!slug) return el('span', 'photo-label', 'PHOTO 4:3');
+    var img = document.createElement('img');
+    img.className = 'photo-img'; img.alt = ''; img.decoding = 'async';
+    img.src = 'photos/' + slug + '.jpg';
+    return img;
+  }
+  var BADGES = { P: ['popular', '인기'], R: ['recommend', '추천'], S: ['soldout', '품절'] };
+
+  /* Order inside a category: 인기 first, then 추천, then the rest. 가나다 order inside each group. */
+  var featured = function (it) { return /P/.test(it[3]) ? 0 : /R/.test(it[3]) ? 1 : 2; };
+  MENU.forEach(function (cat) {
+    cat.items.sort(function (x, y) {
+      return featured(x) - featured(y) || x[0].localeCompare(y[0], 'ko');
+    });
+  });
+
+  /* Usability review fixes (H2, H4, H6, H8, H10), 2026-12-08. Always on here. */
+  var US = true;
+  var TABLE = '테이블 7';   /* sample table number */
+  /* H6: a name must say what the menu is, also when it stands alone in the cart */
+  var RENAME = { '상하목장': '상하목장 소프트아이스크림', '딸기 요거트': '딸기 요거트 스무디', '블루베리 요거트': '블루베리 요거트 스무디' };
+  var RENAME_EN = { '딸기 요거트': 'Strawberry Yogurt Smoothie', '블루베리 요거트': 'Blueberry Yogurt Smoothie' };
+  var dn = function (n) { return (US && RENAME[n]) || n; };
+  var den = function (it) { return (US && RENAME_EN[it[0]]) || it[1]; };
+  /* H4: the single soft ice cream joins 디저트, and 디저트 is split into kinds */
+  var GROUPS = ['휘낭시에', '케이크·타르트', '러스크', '아이스크림'];
+  var softItems = MENU.filter(function (c) { return c.id === 'softicecream'; })[0].items;
+  function groupOf(it) {
+    if (softItems.indexOf(it) > -1) return '아이스크림';
+    if (it[0].indexOf('러스크') > -1) return '러스크';
+    if (it[0].indexOf('휘낭시에') > -1) return '휘낭시에';
+    return '케이크·타르트';
+  }
+  var MENU_US = MENU.filter(function (c) { return c.id !== 'softicecream'; }).map(function (c) {
+    return c.id !== 'dessert' ? c : { id: c.id, label: c.label, title: c.title, sub: c.sub, items: c.items.concat(softItems), grouped: true };
+  });
+  var cats = function () { return US ? MENU_US : MENU; };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var tablet = $('tablet'), scaler = $('scaler'), stage = $('stage');
+  var menu = $('menu'), backdrop = $('backdrop');
+  var tabsEl = $('tabs'), grid = $('grid'), content = $('content');
+  var state = { orient: 'landscape', cat: 0, lastCard: null };
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function badgeNodes(codes) {
+    return codes.split('').sort(function (a, b) { return 'RPS'.indexOf(a) - 'RPS'.indexOf(b); }).map(function (c) { return el('span', 'badge ' + BADGES[c][0], BADGES[c][1]); });
+  }
+
+  /* Tabs */
+  function buildTabs() { tabsEl.textContent = ''; cats().forEach(function (cat, i) {
+    var b = el('button', 'tab', cat.label);
+    b.type = 'button';
+    b.setAttribute('role', 'tab');
+    b.id = 'tab-' + cat.id;
+    b.addEventListener('click', function () { selectCat(i, true); });
+    b.addEventListener('keydown', function (e) {
+      var d = (e.key === 'ArrowDown' || e.key === 'ArrowRight') ? 1 : (e.key === 'ArrowUp' || e.key === 'ArrowLeft') ? -1 : 0;
+      if (!d) return;
+      e.preventDefault();
+      var n = (i + d + cats().length) % cats().length;
+      selectCat(n, true);
+      tabsEl.children[n].focus({ preventScroll: true });
+    });
+    tabsEl.appendChild(b);
+  }); }
+  buildTabs();
+
+  function selectCat(i, resetScroll) {
+    state.cat = i;
+    var cat = cats()[i];
+    Array.prototype.forEach.call(tabsEl.children, function (b, j) {
+      b.setAttribute('aria-selected', j === i ? 'true' : 'false');
+      b.tabIndex = j === i ? 0 : -1;
+    });
+    content.setAttribute('aria-labelledby', 'tab-' + cat.id);
+    var st = $('sec-title'); st.textContent = '';
+    if (R2) { st.appendChild(el('span', '', cat.label)); st.appendChild(el('span', 't-en', cat.title)); }
+    else st.textContent = cat.title;
+    $('sec-sub').textContent = cat.sub;
+    grid.textContent = ''; grid.style.minHeight = '';
+    var nav = $('group-nav'); nav.textContent = '';
+    var grouped = US && !!cat.grouped;
+    nav.hidden = !grouped;
+    grid.className = grouped ? 'groups' : 'grid';
+    if (grouped) {
+      /* The chips are a filter: the header and the chips stay where they are, and only the list below changes. */
+      var present = GROUPS.filter(function (g) { return cat.items.some(function (it) { return groupOf(it) === g; }); });
+      if (resetScroll || state.group >= present.length) state.group = 0;
+      var gg = el('div', 'grid'); grid.appendChild(gg);
+      var show = function (k, tapped) {
+        var was = content.scrollTop;   /* read before the list is emptied, which can pull the scroll back */
+        state.group = k;
+        gg.textContent = '';
+        cat.items.filter(function (it) { return groupOf(it) === present[k]; }).forEach(function (it) { gg.appendChild(cardNode(it)); });
+        Array.prototype.forEach.call(nav.children, function (c, n) { c.setAttribute('aria-pressed', n === k ? 'true' : 'false'); });
+        markCards();
+        if (tapped) {
+          /* If the list was scrolled, it goes back only as far as the point where the chips stick, so the chips do not move. */
+          var sh = content.querySelector('.section-header'), stickAt = sh.offsetTop + sh.offsetHeight + 12;
+          if (was > stickAt) {
+            grid.style.minHeight = content.clientHeight + 'px';   /* a short list must not pull the chips back down */
+            content.scrollTop = stickAt;
+          } else grid.style.minHeight = '';
+        }
+      };
+      present.forEach(function (g, k) {
+        var n = cat.items.filter(function (it) { return groupOf(it) === g; }).length;
+        var chip = el('button', 'g-chip', g + ' ' + n); chip.type = 'button';
+        chip.addEventListener('click', function () { show(k, true); });
+        nav.appendChild(chip);
+      });
+      show(state.group, false);
+    } else cat.items.forEach(function (it) { grid.appendChild(cardNode(it)); });
+    if (resetScroll) { content.scrollTop = 0; content.scrollLeft = 0; }
+    markCards();
+    var tab = tabsEl.children[i];
+    var list = $('category-list');
+    if (state.orient === 'portrait' && list.scrollWidth > list.clientWidth) {
+      var l = tab.offsetLeft - 24, r = tab.offsetLeft + tab.offsetWidth + 24;
+      if (l < list.scrollLeft) list.scrollLeft = l;
+      else if (r > list.scrollLeft + list.clientWidth) list.scrollLeft = r - list.clientWidth;
+    }
+    tabFade();
+  }
+  function cardNode(it) {
+    var soldout = it[3].indexOf('S') > -1;
+    var wrap = el('div', 'card-wrap'); wrap.dataset.name = it[0];
+    var card = el('button', 'card' + (soldout ? ' soldout' : ''));
+    card.type = 'button';
+    card.setAttribute('aria-label', dn(it[0]) + ', ' + it[2] + (soldout ? ', 품절' : '') + ', 상세 보기');
+    var photo = el('span', 'photo');
+    photo.appendChild(photoNode(it[0]));
+    if (it[3]) {
+      var bw = el('span', 'badges');
+      badgeNodes(it[3]).forEach(function (n) { bw.appendChild(n); });
+      photo.appendChild(bw);
+    }
+    var mark = el('span', 'in-cart us-only'); mark.hidden = true; photo.appendChild(mark);
+    var body = el('span', 'card-body');
+    body.appendChild(el('span', 'c-name', dn(it[0])));
+    body.appendChild(el('span', 'c-en', den(it)));
+    body.appendChild(el('span', 'c-desc', descText(it[4])));
+    body.appendChild(el('span', 'c-price', it[2]));
+    card.appendChild(photo);
+    card.appendChild(body);
+    card.addEventListener('click', function () { openModal(it, card); });
+    wrap.appendChild(card);
+    if (!soldout) {
+      /* H10: one tap adds a menu that has nothing to choose; a menu with a temperature opens its detail */
+      var q = el('button', 'quick us-only', '담기'); q.type = 'button';
+      q.setAttribute('aria-label', dn(it[0]) + ' 담기');
+      q.addEventListener('click', function () { quickAdd(it, card); });
+      wrap.appendChild(q);
+    }
+    return wrap;
+  }
+  /* H10: each card shows how many of it are in the cart */
+  function markCards() {
+    Array.prototype.forEach.call(grid.querySelectorAll('.card-wrap'), function (w) {
+      var n = (cart || []).reduce(function (a, l) { return a + (l.name === w.dataset.name ? l.qty : 0); }, 0);
+      var m = w.querySelector('.in-cart');
+      m.hidden = !n; m.textContent = '✓ ' + n + '개 담음';
+    });
+  }
+
+  /* Fade the end of the tab row only while more tabs are hidden past it. */
+  function tabFade() {
+    var list = $('category-list');
+    list.classList.toggle('more-end', state.orient === 'portrait' && list.scrollLeft + list.clientWidth < list.scrollWidth - 1);
+  }
+  $('category-list').addEventListener('scroll', tabFade);
+
+  /* ───── Ordering (mock: nothing is sent or paid) ───── */
+  /* Drinks served both hot and iced. Assumed from the menu wording; items marked Only Iced, ades, iced teas and smoothies get no choice. */
+  var HOT_ICE = ['아메리카노', '카페라떼', '수제바닐라빈 라떼', '제주유기농 말차라떼', '발로나 초코라떼', '수제 블루베리라떼',
+                 '홍차-웨딩임페리얼', '캐모마일-스티븐스미스', '페퍼민트-스티븐스미스', '수제 레몬차', '수제 자몽차'];
+  var cart = [];            // { key, name, opt, price, qty }
+  var orderSeq = 100;
+  var cur = { it: null, qty: 1, opt: '' };
+  var won = function (n) { return n.toLocaleString('ko-KR') + '원'; };
+  var priceOf = function (it) { return parseInt(it[2].replace(/\D/g, ''), 10); };
+  var cartQty = function () { return cart.reduce(function (a, l) { return a + l.qty; }, 0); };
+  var cartSum = function () { return cart.reduce(function (a, l) { return a + l.qty * l.price; }, 0); };
+  var MAX_QTY = 20;
+  /* Universal design fixes U1–U4 (2026-12-08). Always on here; the before/after page flips this flag. */
+  var UD = true;
+  var OPT_KO = { HOT: '따뜻하게', ICE: '차갑게' };
+  var optText = function (o) { return UD ? OPT_KO[o] : o; };
+  var lastOrder = null, doneClears = false;
+  /* Round 2 fixes (U5, U7, U13), 2026-12-08. Always on here. */
+  var R2 = true;
+  /* Accessibility and platform fixes (A1, A5, P3), 2026-12-08. Always on here. */
+  var AX = true;
+  var onlyIced = function (it) { return it[4].indexOf('(Only Iced)') > -1; };
+  /* U5: the English note leaves the description; the detail says it in Korean where the temperature choice would be. */
+  var descText = function (d) { return R2 ? d.replace(' (Only Iced)', '') : d; };
+  /* U7: allergens guessed from the menu wording, as sample data. The shop must confirm them before real use. */
+  function allergens(it) {
+    var name = it[0], cat = MENU.filter(function (c) { return c.items.indexOf(it) > -1; })[0].id, a = [];
+    var add = function (x) { if (a.indexOf(x) < 0) a.push(x); };
+    if (cat === 'dessert') {
+      add('밀'); add('달걀'); add('우유');
+      if (name.indexOf('휘낭시에') > -1) add('아몬드');
+      if (name.indexOf('땅콩') > -1) add('땅콩');
+      if (name.indexOf('마카다미아') > -1) add('마카다미아');
+      if (name.indexOf('두바이') > -1) add('피스타치오');
+    } else if (cat === 'coffee') {
+      if (/라떼|아포가토/.test(name)) add('우유');
+      if (name.indexOf('아포가토') > -1) add('밀');
+    } else if (cat === 'noncoffee' || cat === 'smoothie' || cat === 'softicecream') {
+      add('우유');
+    } else if (name.indexOf('복숭아') > -1) add('복숭아');
+    return a;
+  }
+
+  /* One overlay at a time: detail modal, cart drawer or order confirmation. */
+  var overlays = [backdrop, $('cart-backdrop'), $('done-backdrop'), $('hist-backdrop')];
+  var openEl = null, returnFocus = null;
+  var closeTimer = 0;
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function showOverlay(elm, focusEl, back) {
+    clearTimeout(closeTimer); clearUndo();
+    overlays.forEach(function (o) { o.classList.remove('closing'); o.hidden = o !== elm; });
+    openEl = elm; if (back !== undefined) returnFocus = back;
+    menu.inert = true;
+    $('toast').classList.remove('show');
+    (focusEl || elm.querySelector('button')).focus({ preventScroll: true });
+  }
+  function hideOverlay(restoreFocus) {
+    if (!openEl) return;
+    var closing = openEl;
+    if (closing.classList.contains('side') && !reduceMotion.matches) {
+      /* The cart slides back out to the right before it is hidden. */
+      closing.classList.add('closing');
+      closeTimer = setTimeout(function () { closing.hidden = true; closing.classList.remove("closing"); }, 300);
+    } else {
+      closing.hidden = true;
+    }
+    openEl = null; menu.inert = false;
+    var t = returnFocus; returnFocus = null;
+    if (restoreFocus !== false) {
+      if (t && document.contains(t)) t.focus({ preventScroll: true });
+      else $('btn-cart').focus({ preventScroll: true });
+    }
+  }
+  var closeModal = hideOverlay;
+  overlays.forEach(function (o) {
+    o.addEventListener('click', function (e) {
+      if (e.target !== o) return;
+      if (o !== $('done-backdrop')) hideOverlay();
+      else if (!UD) finishOrder();   /* U1: the order number stays until 확인 is pressed */
+    });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (!openEl) return;
+    if (e.key === 'Escape') {
+      if (openEl !== $('done-backdrop')) hideOverlay(); else if (!UD) finishOrder();
+      return;
+    }
+    if (e.key !== 'Tab') return;
+    var f = Array.prototype.filter.call(openEl.querySelectorAll('button'), function (n) { return !n.disabled && n.offsetParent !== null; });
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    else if (!openEl.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+  });
+
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $('toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove('show'); }, 1800);
+  }
+
+  /* Detail modal */
+  function renderAdd() {
+    var soldout = cur.it[3].indexOf('S') > -1;
+    $('m-qty').textContent = cur.qty;
+    $('m-minus').disabled = cur.qty <= 1;
+    $('m-plus').disabled = cur.qty >= MAX_QTY;
+    $('m-stepper').hidden = soldout;
+    var needOpt = UD && cur.hasOpt && !cur.opt && !soldout;
+    $('m-opts').hidden = soldout || !cur.hasOpt;
+    $('m-opt-label').hidden = !UD || $('m-opts').hidden;
+    Array.prototype.forEach.call($('m-opts').children, function (b) { b.setAttribute('aria-pressed', b.dataset.opt === cur.opt ? 'true' : 'false'); });
+    $('m-add').disabled = soldout || needOpt;
+    $('m-add').classList.toggle('need', needOpt);
+    $('m-add').classList.toggle('is-soldout', soldout);
+    $('m-add').closest('.modal').classList.toggle('soldout', soldout);
+    $('m-add').textContent = soldout ? '품절된 메뉴입니다' : needOpt ? '온도를 먼저 골라 주세요' : won(priceOf(cur.it) * cur.qty) + ' 담기';
+  }
+  function openModal(it, card) {
+    var hasOpt = HOT_ICE.indexOf(it[0]) > -1;
+    /* U2: nothing is chosen in advance, so a guest cannot order the wrong temperature by default. */
+    cur = { it: it, qty: 1, hasOpt: hasOpt, opt: hasOpt && !UD ? 'ICE' : '' };
+    $('m-name').textContent = dn(it[0]);
+    $('m-en').textContent = den(it);
+    $('m-desc').textContent = descText(it[4]);
+    var al = allergens(it);
+    $('m-al-over').textContent = R2 ? '알레르기 정보' : 'ALLERGY INFO';
+    $('m-al-txt').textContent = !R2 ? '알레르기 정보는 직원에게 문의해 주세요.' : al.length ? al.join(', ') + ' 포함' : '표시 대상 성분 없음';
+    $('m-al-note').hidden = !R2;
+    $('m-opt-fixed').hidden = !(R2 && onlyIced(it));
+    $('m-price').textContent = it[2];
+    var mp = $('m-photo');
+    mp.textContent = '';
+    mp.appendChild(photoNode(it[0]));
+    var mb = $('m-badges');
+    mb.textContent = '';
+    badgeNodes(it[3]).forEach(function (n) { mb.appendChild(n); });
+    renderAdd();
+    showOverlay(backdrop, $('btn-close'), card);
+  }
+  $('btn-close').addEventListener('click', function () { hideOverlay(); });
+  $('m-minus').addEventListener('click', function () { if (cur.qty > 1) { cur.qty--; renderAdd(); } });
+  $('m-plus').addEventListener('click', function () { if (cur.qty < MAX_QTY) { cur.qty++; renderAdd(); } });
+  Array.prototype.forEach.call($('m-opts').children, function (b) {
+    b.addEventListener('click', function () { cur.opt = b.dataset.opt; renderAdd(); });
+  });
+  $('m-add').addEventListener('click', function () {
+    var it = cur.it; if (it[3].indexOf('S') > -1) return;
+    if (cur.hasOpt && !cur.opt) return;
+    var key = it[0] + '|' + cur.opt;
+    var line = cart.filter(function (l) { return l.key === key; })[0];
+    if (line) line.qty = Math.min(MAX_QTY, line.qty + cur.qty);
+    else cart.push({ key: key, name: it[0], opt: cur.opt, price: priceOf(it), qty: cur.qty });
+    renderCart();
+    hideOverlay();
+    toast(dn(it[0]) + (cur.opt ? ' (' + optText(cur.opt) + ')' : '') + ' ' + cur.qty + '개를 담았습니다');
+  });
+
+  function quickAdd(it, card) {
+    if (HOT_ICE.indexOf(it[0]) > -1) { openModal(it, card); return; }
+    var key = it[0] + '|', line = cart.filter(function (l) { return l.key === key; })[0];
+    if (line && line.qty >= MAX_QTY) { toast('한 메뉴는 ' + MAX_QTY + '개까지 담을 수 있습니다'); return; }
+    if (line) line.qty++; else cart.push({ key: key, name: it[0], opt: '', price: priceOf(it), qty: 1 });
+    renderCart();
+    toast(dn(it[0]) + ' 1개를 담았습니다');
+  }
+  /* H8: undo for a deleted line or an emptied cart. It stays until the cart is closed or something else is deleted. */
+  var undoFn = null;
+  function setUndo(msg, fn) { undoFn = fn; $('undo-msg').textContent = msg; $('undo-bar').hidden = false; }
+  function clearUndo() { undoFn = null; $('undo-bar').hidden = true; $('undo-msg').textContent = ''; }
+  $('undo-btn').addEventListener('click', function () {
+    var f = undoFn; clearUndo();
+    if (f) { f(); renderCart(); }
+    $('cart-close').focus({ preventScroll: true });
+  });
+
+  /* Cart */
+  function renderCart() {
+    var n = cartQty();
+    markCards();
+    $('cart-count').textContent = n;
+    $('cart-count').dataset.empty = n ? 'false' : 'true';
+    $('btn-cart').setAttribute('aria-label', '장바구니, ' + n + '개');
+    $('cart-qty').textContent = '총 ' + n + '개';
+    $('cart-total').textContent = won(cartSum());
+    $('btn-order').disabled = !n;
+    $('btn-order').textContent = n ? won(cartSum()) + ' 주문하기' : '주문하기';
+    $('btn-clear').hidden = !n;
+    $('order-bar').hidden = !(UD && n);
+    $('bar-sum').textContent = n + '개 담음 · ' + won(cartSum());
+    $('screen').classList.toggle('has-bar', UD && n > 0);
+    $('btn-last').hidden = !(UD && lastOrder && !R2);   /* round 2: nothing about the last order stays on a shared tablet */
+    if (lastOrder) $('btn-last').textContent = '최근 주문 ' + lastOrder.no;
+    var list = $('cart-list');
+    list.textContent = '';
+    if (!n) { var li0 = el('li'); li0.appendChild(el('p', 'empty', '담은 메뉴가 없습니다. 메뉴를 눌러 담아 보세요.')); list.appendChild(li0); return; }
+    cart.forEach(function (l) {
+      var li = el('li', 'line');
+      var top = el('div', 'line-top'), info = el('div');
+      info.appendChild(el('p', 'line-name', dn(l.name)));
+      info.appendChild(el('p', 'line-sub', (l.opt ? optText(l.opt) + ' · ' : '') + won(l.price)));
+      var del = el('button', 'btn-text', '삭제'); del.type = 'button'; del.setAttribute('aria-label', dn(l.name) + ' 삭제');
+      del.addEventListener('click', function () {
+        var at = cart.indexOf(l); cart.splice(at, 1);
+        if (US) setUndo(dn(l.name) + (l.opt ? ' (' + optText(l.opt) + ')' : '') + ' ' + l.qty + '개를 삭제했습니다', function () { cart.splice(Math.min(at, cart.length), 0, l); }, at);
+        renderCart();
+        (US ? $('undo-btn') : $('cart-close')).focus({ preventScroll: true });
+      });
+      top.appendChild(info); top.appendChild(del);
+      var bottom = el('div', 'line-bottom'), st = el('div', 'stepper');
+      st.setAttribute('role', 'group'); st.setAttribute('aria-label', dn(l.name) + ' 수량');
+      var minus = el('button', '', '−'), qty = el('span', 'qty', l.qty), plus = el('button', '', '+');
+      minus.type = plus.type = 'button';
+      minus.setAttribute('aria-label', '수량 줄이기'); plus.setAttribute('aria-label', '수량 늘리기');
+      minus.disabled = l.qty <= 1; plus.disabled = l.qty >= MAX_QTY;
+      var tot = el('span', 'line-total', won(l.price * l.qty));
+      function bump(d, which) {
+        l.qty = Math.max(1, Math.min(MAX_QTY, l.qty + d)); renderCart();
+        var again = $('cart-list').querySelectorAll('.line')[cart.indexOf(l)].querySelectorAll('.stepper button')[which];
+        (again.disabled ? $('cart-list').querySelectorAll('.line')[cart.indexOf(l)].querySelectorAll('.stepper button')[1 - which] : again).focus({ preventScroll: true });
+      }
+      minus.addEventListener('click', function () { bump(-1, 0); });
+      plus.addEventListener('click', function () { bump(1, 1); });
+      st.appendChild(minus); st.appendChild(qty); st.appendChild(plus);
+      bottom.appendChild(st); bottom.appendChild(tot);
+      li.appendChild(top); li.appendChild(bottom); list.appendChild(li);
+    });
+  }
+  $('btn-cart').addEventListener('click', function () { renderCart(); showOverlay($('cart-backdrop'), $('cart-close'), $('btn-cart')); });
+  $('btn-bar').addEventListener('click', function () { renderCart(); showOverlay($('cart-backdrop'), $('cart-close'), $('btn-bar')); });
+  $('btn-last').addEventListener('click', function () { if (lastOrder) showDone(lastOrder, false, $('btn-last')); });
+  $('cart-close').addEventListener('click', function () { hideOverlay(); });
+  $('btn-clear').addEventListener('click', function () {
+    var old = cart; cart = [];
+    if (US) setUndo('장바구니를 비웠습니다', function () { cart = old; });
+    renderCart();
+    (US ? $('undo-btn') : $('cart-close')).focus({ preventScroll: true });
+  });
+
+  /* Order history (H2): every order of this table, newest first. A real tablet empties it when the table is paid. */
+  var orders = [];
+  function renderHist() {
+    var list = $('hist-list'); list.textContent = '';
+    $('hist-foot').hidden = !orders.length;
+    if (!orders.length) { var li0 = el('li'); li0.appendChild(el('p', 'empty', '아직 주문한 메뉴가 없습니다. 주문하면 여기에 쌓입니다.')); list.appendChild(li0); return; }
+    var q = 0, sum = 0;
+    orders.slice().reverse().forEach(function (o) {
+      q += o.qty; sum += o.sum;
+      var li = el('li', 'hist-order'), head = el('div', 'hist-head');
+      head.appendChild(el('p', 'hist-time', o.time.toLocaleTimeString('ko-KR', { hour: 'numeric', minute: '2-digit' }) + ' 주문'));
+      head.appendChild(el('p', 'hist-no', o.no));
+      var ul = el('ul', 'hist-lines');
+      o.lines.forEach(function (l) {
+        var x = el('li');
+        x.appendChild(el('span', '', dn(l.name) + (l.opt ? ' (' + optText(l.opt) + ')' : '') + ' × ' + l.qty));
+        x.appendChild(el('span', '', won(l.price * l.qty)));
+        ul.appendChild(x);
+      });
+      var sub = el('div', 'hist-sub');
+      sub.appendChild(el('span', '', '총 ' + o.qty + '개')); sub.appendChild(el('span', '', won(o.sum)));
+      li.appendChild(head); li.appendChild(ul); li.appendChild(sub); list.appendChild(li);
+    });
+    $('hist-qty').textContent = '지금까지 총 ' + q + '개';
+    $('hist-total').textContent = won(sum);
+  }
+  $('btn-history').addEventListener('click', function () { renderHist(); showOverlay($('hist-backdrop'), $('hist-close'), $('btn-history')); });
+  $('hist-close').addEventListener('click', function () { hideOverlay(); });
+
+  /* Order confirmation */
+  function showDone(o, clears, back) {
+    doneClears = clears;
+    document.querySelector('.done .next').textContent = US ? '자리로 가져다드릴게요.' : '자리에서 기다려 주세요.';
+    $('done-over').textContent = US ? TABLE + ' · 주문 번호 ' + o.no : UD ? '주문 번호' : 'ORDER NUMBER';
+    $('order-no').textContent = o.no;
+    var dl = $('done-list'); dl.textContent = '';
+    o.lines.forEach(function (l) {
+      var li = el('li');
+      li.appendChild(el('span', '', dn(l.name) + (l.opt ? ' (' + optText(l.opt) + ')' : '') + ' × ' + l.qty));
+      li.appendChild(el('span', '', won(l.price * l.qty)));
+      dl.appendChild(li);
+    });
+    $('done-qty').textContent = '총 ' + o.qty + '개';
+    $('done-total').textContent = won(o.sum);
+    showOverlay($('done-backdrop'), $('done-ok'), back);
+  }
+  $('btn-order').addEventListener('click', function () {
+    if (!cart.length) return;
+    orderSeq++;
+    lastOrder = { no: 'A-' + orderSeq, lines: cart.map(function (l) { return { name: l.name, opt: l.opt, price: l.price, qty: l.qty }; }), qty: cartQty(), sum: cartSum(), time: new Date() };
+    orders.push(lastOrder);
+    showDone(lastOrder, true, $('btn-cart'));
+  });
+  function finishOrder() { if (doneClears) cart = []; doneClears = false; renderCart(); hideOverlay(); }
+  $('done-ok').addEventListener('click', finishOrder);
+  renderCart();
+
+  /* Orientation and scale-to-fit */
+  function fit() {
+    var w = tablet.offsetWidth, h = tablet.offsetHeight;
+    var cs = getComputedStyle(stage);
+    var aw = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    var ah = stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    var s = Math.max(0.2, Math.min(1, aw / w, ah / h));
+    tablet.style.transform = 'scale(' + s + ')';
+    scaler.style.width = (w * s) + 'px';
+    scaler.style.height = (h * s) + 'px';
+  }
+  function setOrient(o) {
+    state.orient = o;
+    tablet.dataset.orient = o;
+    $('size-label').textContent = o === 'portrait' ? 'Tablet Portrait 834 × 1194' : 'Tablet Landscape 1194 × 834';
+    $('btn-landscape').setAttribute('aria-pressed', o === 'landscape' ? 'true' : 'false');
+    $('btn-portrait').setAttribute('aria-pressed', o === 'portrait' ? 'true' : 'false');
+    fit();
+    tabFade();
+    try { localStorage.setItem('bg-orient', o); } catch (e) {}
+  }
+  $('btn-landscape').addEventListener('click', function () { setOrient('landscape'); });
+  $('btn-portrait').addEventListener('click', function () { setOrient('portrait'); });
+  window.addEventListener('resize', fit);
+
+  var saved = null;
+  try { saved = localStorage.getItem('bg-orient'); } catch (e) {}
+  selectCat(0, false);
+  setOrient(saved === 'portrait' ? 'portrait' : 'landscape');
+
+  /* Launch screen (P3): it is a launch screen, not a waiting screen, so it stays only briefly. */
+  var standby = $('standby'), standbyTimer = 0, standbyHide = 0;
+  function leaveStandby() {
+    if (standby.hidden || standby.classList.contains('leaving')) return;
+    standby.classList.add('leaving');
+    menu.inert = !!openEl;
+    standbyHide = setTimeout(function () { standby.hidden = true; }, 380);
+  }
+  function playStandby() {
+    var ms = AX ? 600 : 1800;
+    clearTimeout(standbyTimer); clearTimeout(standbyHide);
+    standby.hidden = false;
+    standby.classList.remove('leaving', 'running');
+    standby.setAttribute('aria-label', AX ? '시작 화면' : '대기 화면');
+    menu.inert = true;
+    standby.style.setProperty('--standby-ms', ms + 'ms');
+    void standby.offsetWidth;
+    standby.classList.add('running');
+    standbyTimer = setTimeout(leaveStandby, ms + 400);
+  }
+  $('progress-bar').addEventListener('animationend', leaveStandby);
+  playStandby();
+})();
+</script>
+</body>
+</html>
