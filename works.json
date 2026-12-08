@@ -8,14 +8,14 @@
   "works": [
     {
       "folder": "butter-globe-cafe-menu",
-      "title": "Butter Globe Cafe Menu v1.0",
+      "title": "Butter Globe Cafe Menu v1.0 프로토타입",
       "date": "2026-12-08",
       "summary": "자리에 앉아 태블릿으로 메뉴를 보고 주문하는 버터글로브 카페의 테이블 주문 메뉴. 실제로 있는 카페를 위한 제안이고, 메뉴 사진은 AI로 만든 목업 이미지입니다.",
       "oneLine": "실제 카페를 위한 태블릿 주문 메뉴 제안",
       "hours": "약 9시간 이상",
       "roles": "기획 · PRD · 디자인 시스템 · 유니버설 디자인 · 접근성 점검 · 플랫폼 가이드라인 점검 · 사용성 평가",
       "gif": "(Fable+Opus) Butter-Globe-Cafe-Menu-v1.0.gif",
-      "gifAlt": "Butter Globe Cafe Menu v1.0 시연: 메뉴를 골라 온도를 정해 담고 주문을 마치는 화면",
+      "gifAlt": "Butter Globe Cafe Menu v1.0 프로토타입 시연: 메뉴를 골라 온도를 정해 담고 주문을 마치는 화면",
       "docs": [
         {
           "label": "PRD",

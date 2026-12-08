@@ -1,6 +1,6 @@
-# Butter Globe Cafe Menu v1.0
+# Butter Globe Cafe Menu v1.0 프로토타입
 
-![Butter Globe Cafe Menu v1.0 시연](%28Fable%2BOpus%29%20Butter-Globe-Cafe-Menu-v1.0.gif)
+![Butter Globe Cafe Menu v1.0 프로토타입 시연](%28Fable%2BOpus%29%20Butter-Globe-Cafe-Menu-v1.0.gif)
 
 Claude와 대화하며 만든, 실제로 있는 카페 버터글로브를 위한 태블릿 주문 메뉴 제안입니다. 코드는 직접 쓰지 않았습니다.
 
