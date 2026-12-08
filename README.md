@@ -10,7 +10,7 @@ UX/UI 디자이너 권정은의 바이브코딩 작업 모음입니다. AI와 �
 
 <!-- works:latest:start -->
 <!-- 자동으로 맞춰지는 부분입니다. 카드의 제목·날짜·설명·내가 한 일, 표의 제목·날짜·한 줄 설명·작업 시간은 여기서 고쳐도 1~2분 뒤 사이트 첫 화면에 반영됩니다. 링크와 순서는 고치지 마세요. -->
-### Butter Globe Cafe Menu v1.0 프로토타입 (2026. 12. 08.)
+### Butter Globe Cafe Menu 프로토타입 (2026. 12. 08.)
 
 북서울꿈의숲 앞에 위치한 카페 Butter Globe의 테이블에서 쓸 태블릿 메뉴판입니다. 실제로 있는 카페를 위한 제안이고, 메뉴 사진은 AI로 만든 목업 이미지입니다.
 
@@ -18,7 +18,7 @@ UX/UI 디자이너 권정은의 바이브코딩 작업 모음입니다. AI와 �
 
 [바로 보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/butter-globe-cafe-menu/) · [작업 설명](butter-globe-cafe-menu/) · [PRD](butter-globe-cafe-menu/PRD.md) · [디자인 시스템](butter-globe-cafe-menu/DESIGN.md)
 
-![Butter Globe Cafe Menu v1.0 프로토타입 시연: 메뉴를 골라 온도를 정해 담고 주문을 마치는 화면](butter-globe-cafe-menu/%28Fable%2BOpus%29%20Butter-Globe-Cafe-Menu-v1.0.gif)
+![Butter Globe Cafe Menu 프로토타입 시연: 메뉴를 골라 온도를 정해 담고 주문을 마치는 화면](butter-globe-cafe-menu/%28Fable%2BOpus%29%20Butter-Globe-Cafe-Menu-v1.0.gif)
 
 ### TANGERINE Cafe Menu 프로토타입 (2026. 12. 07.)
 
@@ -49,7 +49,7 @@ UX/UI 디자이너 권정은의 바이브코딩 작업 모음입니다. AI와 �
 <!-- 자동으로 맞춰지는 부분입니다. 카드의 제목·날짜·설명·내가 한 일, 표의 제목·날짜·한 줄 설명·작업 시간은 여기서 고쳐도 1~2분 뒤 사이트 첫 화면에 반영됩니다. 링크와 순서는 고치지 마세요. -->
 | 날짜 | 작업 | 한 줄 설명 | 작업 시간 | 링크 |
 |---|---|---|---|---|
-| 2026.&nbsp;12.&nbsp;08. | [Butter Globe Cafe Menu v1.0 프로토타입](butter-globe-cafe-menu/) | 실제 카페를 위한 태블릿 메뉴판 제안 | 약&nbsp;9시간&nbsp;이상 | [바로&nbsp;보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/butter-globe-cafe-menu/) |
+| 2026.&nbsp;12.&nbsp;08. | [Butter Globe Cafe Menu 프로토타입](butter-globe-cafe-menu/) | 실제 카페를 위한 태블릿 메뉴판 제안 | 약&nbsp;9시간&nbsp;이상 | [바로&nbsp;보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/butter-globe-cafe-menu/) |
 | 2026.&nbsp;12.&nbsp;07. | [TANGERINE Cafe Menu 프로토타입](tangerine-cafe-menu/) | 동네 카페 자리 주문용 태블릿 메뉴판 | 약&nbsp;7시간 | [바로&nbsp;보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/tangerine-cafe-menu/) |
 | 2026.&nbsp;11.&nbsp;29. | [TableUp v2.0 프로토타입](tableup/) | 팀 모임 자리 찾기 앱 개선안 | 약&nbsp;20시간 | [바로&nbsp;보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/tableup/) |
 | 2026.&nbsp;11.&nbsp;29. | [REMILE v3.0 프로토타입](remile/) | 캠퍼스 분리배출 보상 앱 개선안 | 약&nbsp;16시간 | [바로&nbsp;보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/remile/) |
