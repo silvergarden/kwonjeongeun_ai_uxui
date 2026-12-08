@@ -20,21 +20,33 @@
     --color-bg-inverse: var(--ink-900);
     --color-bg-pressed: var(--ink-700);
     --color-bg-placeholder: var(--paper-sleeve);
+    --color-bg-subtle: var(--paper-sleeve);
+    --color-bg-cream: var(--accent-cream);
+    --color-bg-disabled: var(--paper-greige);
+    --color-bg-accent: var(--accent-baked);
     --color-bg-overlay: rgba(20, 20, 20, 0.58);
     --color-text-primary: var(--ink-900);
     --color-text-secondary: var(--ink-500);
     --color-text-inverse: var(--paper-white);
+    --color-text-disabled: var(--ink-300);
     --color-text-accent: var(--accent-baked);
     --color-border-default: var(--paper-greige);
     --color-border-strong: var(--ink-900);
+    --color-border-control: var(--ink-500);
+    --color-border-focus: var(--accent-baked);
+    --color-logo-ink: var(--ink-900);
+    --color-logo-paper: var(--paper-white);
     --color-badge-popular: var(--accent-mustard);
     --color-badge-recommend: var(--ink-900);
-    --color-badge-soldout: var(--ink-500);
+    --color-badge-soldout: var(--color-bg-surface);
+    --color-badge-soldout-border: var(--color-border-strong);
     --spacing-2xs: 4px; --spacing-xs: 8px; --spacing-sm: 12px; --spacing-md: 16px;
-    --spacing-lg: 24px; --spacing-xl: 32px; --spacing-2xl: 48px;
-    --radius-md: 16px; --radius-full: 999px;
+    --spacing-lg: 24px; --spacing-xl: 32px; --spacing-2xl: 48px; --spacing-3xl: 64px;
+    --radius-sm: 8px; --radius-md: 16px; --radius-lg: 24px; --radius-full: 999px;
+    --radius-dialog: 20px; --radius-notice: 12px;
+    --size-touch-min: 48px; --size-button-m: 48px; --size-button-v2: 56px; --size-button-l: 64px;
     /* Safe area of an iPad without a home button: status bar on top, home indicator at the bottom. */
-    --safe-top: 24px; --safe-bottom: 20px;
+    --safe-area-top: 24px; --safe-area-bottom: 20px;
     --font-display: "Bowlby One", "Arial Black", sans-serif;
     --font-kr: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
     --font-mono: "Courier Prime", "Courier New", monospace;
@@ -55,7 +67,7 @@
   body.video .controls, body.video .size-label { display: none; }
   body.video .stage { align-items: center; padding: 0; }
   button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; }
-  :focus-visible { outline: 3px solid var(--accent-baked); outline-offset: 2px; }
+  :focus-visible { outline: 3px solid var(--color-border-focus); outline-offset: 2px; }
 
   /* ───── Controls outside the tablet ───── */
   .controls {
@@ -64,7 +76,7 @@
   }
   .segmented {
     display: inline-flex; padding: 4px; gap: 4px;
-    background: var(--paper-white); border: 1px solid var(--color-border-default); border-radius: var(--radius-full);
+    background: var(--color-bg-surface); border: 1px solid var(--color-border-default); border-radius: var(--radius-full);
   }
   .segmented button {
     min-height: 40px; padding: 0 18px; border-radius: var(--radius-full);
@@ -72,7 +84,7 @@
     display: inline-flex; align-items: center; gap: 8px;
   }
   .segmented button[aria-pressed="true"] { background: var(--color-bg-inverse); color: var(--color-text-inverse); }
-  .segmented button[aria-pressed="false"]:hover { background: var(--paper-wall); }
+  .segmented button[aria-pressed="false"]:hover { background: var(--color-bg-canvas); }
   .orient-icon { display: inline-block; border: 2px solid currentColor; border-radius: 3px; }
   .orient-icon.land { width: 18px; height: 13px; }
   .orient-icon.port { width: 13px; height: 18px; }
@@ -87,7 +99,7 @@
   }
   .tablet {
     position: absolute; left: 0; top: 0; transform-origin: 0 0;
-    padding: 14px; background: var(--ink-900); border-radius: 30px;
+    padding: 14px; background: var(--ink-900); border-radius: 30px; /* device bezel outside the app screen: not a design token */
     box-shadow: 0 30px 70px rgba(20, 20, 20, 0.28);
   }
   .screen {
@@ -101,8 +113,8 @@
   .menu { position: absolute; inset: 0; display: flex; flex-direction: column; }
   [hidden] { display: none !important; }
   .top-bar {
-    flex: none; height: calc(80px + var(--safe-top)); display: flex; align-items: center; justify-content: space-between;
-    padding: calc(var(--spacing-sm) + var(--safe-top)) var(--spacing-xl) var(--spacing-sm);
+    flex: none; height: calc(80px + var(--safe-area-top)); display: flex; align-items: center; justify-content: space-between;
+    padding: calc(var(--spacing-sm) + var(--safe-area-top)) var(--spacing-xl) var(--spacing-sm);
     background: var(--color-bg-canvas); border-bottom: 2px solid var(--color-border-strong);
   }
   .logo-horizontal { width: 292.498px; height: 44px; flex: none; display: block; }
@@ -118,7 +130,7 @@
     display: flex; align-items: center; border-radius: var(--radius-full);
     font-weight: 700; font-size: 16px; line-height: 1.3; white-space: nowrap; color: var(--color-text-primary);
   }
-  .tab:hover { background: var(--paper-sleeve); }
+  .tab:hover { background: var(--color-bg-subtle); }
   .tab[aria-selected="true"] { background: var(--color-bg-inverse); color: var(--color-text-inverse); }
   .store-note {
     width: 100%; padding: 20px 4px 0; border-top: 1px solid var(--color-border-default);
@@ -136,7 +148,7 @@
   .content::-webkit-scrollbar { display: none; width: 0; height: 0; }
   .section-header { margin-bottom: 24px; }
   .section-header { height: 61px; overflow: hidden; white-space: nowrap; }
-  .section-header h1 { margin: 0 0 var(--spacing-2xs); height: 35px; font-family: var(--font-display); font-weight: 400; font-size: 32px; line-height: 35px; }
+  .section-header h1 { margin: 0 0 var(--spacing-2xs); height: 35px; font-family: var(--font-kr); font-weight: 700; font-size: 32px; line-height: 35px; display: flex; align-items: baseline; gap: 12px; }
   .section-header p { margin: 0; height: 22px; font-size: 14px; line-height: 22px; color: var(--color-text-secondary); }
   .grid { display: grid; align-items: start; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; width: 100%; }
 
@@ -155,7 +167,7 @@
   .tablet[data-orient="portrait"] .category-list.more-end { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent); }
   .tablet[data-orient="portrait"] .store-note { display: none; }
   .store-strip {
-    display: none; flex: none; height: calc(44px + var(--safe-bottom)); padding: 0 24px var(--safe-bottom); align-items: center; gap: 12px;
+    display: none; flex: none; height: calc(44px + var(--safe-area-bottom)); padding: 0 24px var(--safe-area-bottom); align-items: center; gap: 12px;
     border-top: 1px solid var(--color-border-default); background: var(--color-bg-canvas);
     color: var(--color-text-secondary); white-space: nowrap;
   }
@@ -185,9 +197,9 @@
     background: var(--color-bg-surface); border: 1px solid var(--color-border-default); border-radius: var(--radius-md);
     transition: border-color .15s ease, transform .15s ease;
   }
-  .card:hover { border-color: var(--ink-500); }
+  .card:hover { border-color: var(--color-border-control); }
   .card:active { transform: scale(0.99); }
-  .card.soldout { opacity: 0.5; }
+  .card.soldout { opacity: 1; }
   .photo {
     position: relative; flex: none; width: 100%; height: 225px; overflow: hidden;
     display: flex; align-items: center; justify-content: center; background: var(--color-bg-placeholder);
@@ -201,13 +213,13 @@
   }
   .badge.popular { background: var(--color-badge-popular); }
   .badge.recommend { background: var(--color-badge-recommend); color: var(--color-text-inverse); }
-  .badge.soldout { background: var(--color-badge-soldout); color: var(--color-text-inverse); }
+  .badge.soldout { background: var(--color-badge-soldout); color: var(--color-text-primary); box-shadow: inset 0 0 0 1.5px var(--color-badge-soldout-border); }
   .card-body { width: 100%; padding: var(--spacing-md); display: flex; flex-direction: column; gap: var(--spacing-2xs); overflow: hidden; }
   .card-body > span { display: block; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .c-name { font-weight: 500; font-size: 18px; line-height: 1.4; letter-spacing: -0.2px; }
   .c-en { font-family: var(--font-mono); font-size: 13px; line-height: 1.4; letter-spacing: 0.2px; color: var(--color-text-secondary); }
   .c-desc { font-size: 14px; line-height: 1.55; color: var(--color-text-secondary); }
-  .c-price { padding-top: var(--spacing-xs); font-weight: 700; font-size: 20px; line-height: 1.1; }
+  .card-body > .c-price { padding-top: 0; font-weight: 700; font-size: 20px; line-height: 1.1; height: 48px; display: flex; align-items: center; margin-top: 4px; }
 
   /* ───── Detail modal ───── */
   .backdrop {
@@ -218,7 +230,7 @@
   }
   .modal {
     position: relative; flex: none; width: min(900px, 100%); display: flex; align-items: flex-start; overflow: hidden;
-    background: var(--color-bg-surface); border: 1px solid var(--color-border-default); border-radius: 20px;
+    background: var(--color-bg-surface); border: 1px solid var(--color-border-default); border-radius: var(--radius-dialog);
     animation: rise .2s ease-out;
   }
   .tablet[data-orient="portrait"] .modal { width: min(770px, 100%); }
@@ -238,60 +250,52 @@
   .m-price-row { width: 100%; padding: 20px 0; border-top: 1px solid var(--color-border-default); border-bottom: 1px solid var(--color-border-default); }
   .m-price { margin: 0; font-weight: 700; font-size: 24px; line-height: 1.3; white-space: nowrap; }
   .m-allergy { width: 100%; display: flex; flex-direction: column; gap: 6px; }
-  .m-allergy .over { margin: 0; font-family: var(--font-mono); font-size: 11px; line-height: 1.4; letter-spacing: 0.8px; }
-  .m-allergy .txt { margin: 0; font-size: 14px; line-height: 1.55; color: var(--color-text-secondary); }
+  .m-allergy .over { margin: 0; font-family: var(--font-kr); font-size: 14px; line-height: 1.4; letter-spacing: 0; font-weight: 700; }
+  .m-allergy .txt { margin: 0; font-size: 16px; line-height: 1.55; color: var(--color-text-primary); font-weight: 500; }
   .close-btn {
-    position: absolute; right: 24px; top: 20px; height: 48px; padding: 0 24px;
-    display: flex; align-items: center; justify-content: center;
-    border: 1.5px solid var(--color-border-strong); border-radius: 999px; background: var(--color-bg-surface);
-    font-weight: 700; font-size: 14px; line-height: 1; white-space: nowrap;
+    position: absolute; right: 24px; top: 20px; height: var(--size-button-m); padding: 0 24px; display: flex; align-items: center; justify-content: center; border: 1.5px solid var(--color-border-strong); border-radius: 999px; background: var(--color-bg-surface); font-weight: 700; font-size: 16px; line-height: 1; white-space: nowrap;
   }
-  .close-btn:hover { background: var(--accent-cream); }
+  .close-btn:hover { background: var(--color-bg-cream); }
   @keyframes fade { from { opacity: 0; } }
   @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
   /* ───── Ordering ───── */
   .top-right { display: flex; align-items: center; gap: 20px; flex: none; }
   .cart-btn {
-    flex: none; height: 48px; padding: 0 14px 0 18px; display: flex; align-items: center; gap: 8px;
-    border: 1.5px solid var(--color-border-strong); border-radius: var(--radius-full); background: var(--color-bg-surface);
-    font-weight: 700; font-size: 14px; line-height: 1; white-space: nowrap;
+    flex: none; height: var(--size-button-m); padding: 0 24px; display: flex; align-items: center; gap: 8px; border: 1.5px solid var(--color-border-strong); border-radius: var(--radius-full); background: var(--color-bg-surface); font-weight: 700; font-size: 16px; line-height: 1; white-space: nowrap;
   }
-  .cart-btn:hover { background: var(--accent-cream); }
+  .cart-btn:hover { background: var(--color-bg-cream); }
   .count-chip {
-    min-width: 24px; height: 24px; padding: 0 7px; display: inline-flex; align-items: center; justify-content: center;
-    border-radius: var(--radius-full); background: var(--color-bg-inverse); color: var(--color-text-inverse);
-    font-weight: 700; font-size: 13px; line-height: 1;
+    min-width: 28px; height: 28px; padding: 0 7px; display: inline-flex; align-items: center; justify-content: center; border-radius: var(--radius-full); background: var(--color-bg-inverse); color: var(--color-text-inverse); font-weight: 700; font-size: 15px; line-height: 1;
   }
-  .count-chip[data-empty="true"] { background: var(--paper-greige); color: var(--color-text-primary); }
+  .count-chip[data-empty="true"] { background: var(--color-bg-disabled); color: var(--color-text-primary); }
 
   .m-tail { gap: 16px; }
   .m-price-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0; min-height: 81px; }
   .stepper { flex: none; display: flex; align-items: center; gap: 4px; }
   .stepper button {
-    width: 48px; height: 48px; display: flex; align-items: center; justify-content: center;
+    width: var(--size-button-m); height: var(--size-button-m); display: flex; align-items: center; justify-content: center;
     border: 1px solid var(--color-border-default); border-radius: var(--radius-full); background: var(--color-bg-surface);
     font-weight: 700; font-size: 20px; line-height: 1;
   }
-  .stepper button:hover:not(:disabled) { border-color: var(--ink-500); background: var(--paper-wall); }
-  .stepper button:disabled { color: var(--ink-300); cursor: default; }
+  .stepper button:hover:not(:disabled) { border-color: var(--color-border-control); background: var(--color-bg-canvas); }
+  .stepper button:disabled { color: var(--color-text-disabled); cursor: default; }
   .stepper .qty { min-width: 36px; text-align: center; font-weight: 700; font-size: 18px; line-height: 1; }
-  .opt-group { width: 100%; height: 56px; display: flex; padding: 4px; gap: 4px; box-shadow: inset 0 0 0 1px var(--color-border-default); border-radius: var(--radius-full); }
+  .opt-group { width: 100%; height: var(--size-button-v2); display: flex; padding: 0; gap: 8px; box-shadow: none; border-radius: var(--radius-full); }
   .opt-group button {
-    flex: 1 1 0; height: 48px; border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center;
-    font-family: var(--font-mono); font-size: 14px; letter-spacing: 0.8px; line-height: 1;
+    flex: 1 1 0; height: var(--size-button-v2); border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; font-family: var(--font-kr); font-size: 16px; letter-spacing: 0; line-height: 1.3; font-weight: 700; white-space: nowrap;
   }
   .opt-group button[aria-pressed="true"] { background: var(--color-bg-inverse); color: var(--color-text-inverse); }
-  .opt-group button[aria-pressed="false"]:hover { background: var(--paper-wall); }
+  .opt-group button[aria-pressed="false"]:hover { background: var(--color-bg-canvas); }
   .btn-primary {
-    width: 100%; height: 56px; padding: 0 var(--spacing-lg);
+    width: 100%; height: var(--size-button-v2); padding: 0 var(--spacing-lg);
     display: flex; align-items: center; justify-content: center; gap: 8px;
     background: var(--color-bg-inverse); color: var(--color-text-inverse); border-radius: var(--radius-full);
     font-weight: 700; font-size: 16px; line-height: 1.3; white-space: nowrap;
   }
   .btn-primary:hover:not(:disabled) { background: var(--color-bg-pressed); }
-  .btn-primary:disabled { background: var(--paper-greige); color: var(--ink-500); cursor: default; }
-  .btn-text { min-height: 48px; padding: 0 16px; border-radius: var(--radius-full); font-weight: 500; font-size: 14px; color: var(--color-text-secondary); }
-  .btn-text:hover { background: var(--paper-wall); color: var(--color-text-primary); }
+  .btn-primary:disabled { background: var(--color-bg-disabled); color: var(--color-text-secondary); cursor: default; }
+  .btn-text { min-height: var(--size-touch-min); padding: 0 16px; border-radius: var(--radius-full); font-weight: 500; font-size: 16px; color: var(--color-text-secondary); }
+  .btn-text:hover { background: var(--color-bg-canvas); color: var(--color-text-primary); }
 
   /* Cart drawer */
   .backdrop.side { align-items: flex-end; justify-content: stretch; padding: 0; }
@@ -300,46 +304,42 @@
     background: var(--color-bg-surface); border-left: 1px solid var(--color-border-default);
     animation: slide .3s cubic-bezier(.2, .8, .2, 1);
   }
-  .drawer-head { flex: none; height: calc(80px + var(--safe-top)); padding: var(--safe-top) 24px 0; display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid var(--color-border-strong); }
+  .drawer-head { flex: none; height: calc(80px + var(--safe-area-top)); padding: var(--safe-area-top) 24px 0; display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid var(--color-border-strong); }
   .drawer-head h2 { margin: 0; font-weight: 700; font-size: 22px; line-height: 1.3; }
   .drawer-head .close-btn { position: static; }
   .drawer-list { flex: 1 1 0; min-height: 0; margin: 0; padding: 0 24px; list-style: none; overflow-y: auto; scrollbar-width: none; }
   .drawer-list::-webkit-scrollbar { display: none; }
   .line { padding: 16px 0; border-bottom: 1px solid var(--color-border-default); display: flex; flex-direction: column; gap: 10px; }
   .line-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-  .line-name { margin: 0; font-weight: 500; font-size: 16px; line-height: 1.4; letter-spacing: -0.2px; }
-  .line-sub { margin: 2px 0 0; font-family: var(--font-mono); font-size: 13px; line-height: 1.4; letter-spacing: 0.2px; color: var(--color-text-secondary); }
+  .line-name { margin: 0; font-weight: 500; font-size: 18px; line-height: 1.4; letter-spacing: -0.2px; }
+  .line-sub { margin: 2px 0 0; font-family: var(--font-kr); font-size: 15px; line-height: 1.4; letter-spacing: 0; color: var(--color-text-secondary); }
   .line-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .line-total { font-weight: 700; font-size: 18px; line-height: 1.1; white-space: nowrap; }
-  .line .btn-text { min-height: 48px; min-width: 48px; padding: 0 12px; margin: -12px -12px 0 0; flex: none; }
-  .empty { margin: 0; padding: 64px 0; text-align: center; font-size: 14px; line-height: 1.55; color: var(--color-text-secondary); }
-  .drawer-foot { flex: none; padding: 20px 24px calc(var(--safe-bottom) + 12px); border-top: 1px solid var(--color-border-default); display: flex; flex-direction: column; gap: 12px; }
+  .line .btn-text { min-height: var(--size-touch-min); min-width: var(--size-touch-min); padding: 0 12px; margin: -12px -12px 0 0; flex: none; }
+  .empty { margin: 0; padding: 64px 0; text-align: center; font-size: 16px; line-height: 1.55; color: var(--color-text-secondary); }
+  .drawer-foot { flex: none; padding: 20px 24px calc(var(--safe-area-bottom) + 12px); border-top: 1px solid var(--color-border-default); display: flex; flex-direction: column; gap: 20px; padding-top: 24px; }
   .sum-row { display: flex; align-items: baseline; justify-content: space-between; }
-  .sum-row .lbl { font-size: 14px; line-height: 1.55; color: var(--color-text-secondary); }
+  .sum-row .lbl { font-size: 16px; line-height: 1.55; color: var(--color-text-secondary); }
   .sum-row .val { font-weight: 700; font-size: 24px; line-height: 1.3; }
 
   /* Order confirmation */
   .done {
-    width: min(480px, 100%); padding: 40px; display: flex; flex-direction: column; gap: 20px; align-items: stretch; text-align: center;
-    background: var(--color-bg-surface); border: 1px solid var(--color-border-default); border-radius: 20px; animation: rise .2s ease-out;
+    width: min(520px, 100%); padding: 40px; display: flex; flex-direction: column; gap: 20px; align-items: stretch; text-align: center; background: var(--color-bg-surface); border: 1px solid var(--color-border-default); border-radius: var(--radius-dialog); animation: rise .2s ease-out;
   }
-  .done .m-over { text-align: center; }
-  .done h2 { margin: 0; font-weight: 700; font-size: 24px; line-height: 1.3; }
-  .order-no { margin: 0; font-family: var(--font-display); font-size: 72px; line-height: 1.1; }
-  .done-list { margin: 0; padding: 16px 0; list-style: none; border-top: 1px solid var(--color-border-default); border-bottom: 1px solid var(--color-border-default); text-align: left; max-height: 220px; overflow-y: auto; scrollbar-width: none; }
+  .done .m-over { text-align: center; font-family: var(--font-kr); font-weight: 700; font-size: 16px; letter-spacing: 0; color: var(--color-text-primary); }
+  .done h2 { margin: 0; font-weight: 700; font-size: 30px; line-height: 1.3; }
+  .order-no { margin: 0; font-family: var(--font-display); font-size: 72px; line-height: 1.1; display: none; }
+  .done-list { margin: 0; padding: 20px 0; list-style: none; border-top: 1px solid var(--color-border-default); border-bottom: 1px solid var(--color-border-default); text-align: left; max-height: 160px; overflow-y: auto; scrollbar-width: none; }
   .done-list::-webkit-scrollbar { display: none; }
-  .done-list li { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; line-height: 1.9; }
+  .done-list li { display: flex; justify-content: space-between; gap: 12px; font-size: 16px; line-height: 1.75; }
   .done-list li span:last-child { flex: none; color: var(--color-text-secondary); }
   .done .note { margin: 0; font-size: 13px; line-height: 1.55; color: var(--color-text-secondary); }
 
   .toast {
-    position: absolute; left: 50%; bottom: 32px; z-index: 6; transform: translateX(-50%);
-    padding: 14px 24px; border-radius: var(--radius-full); background: var(--color-bg-inverse); color: var(--color-text-inverse);
-    font-weight: 500; font-size: 14px; line-height: 1.3; white-space: nowrap; pointer-events: none;
-    opacity: 0; transition: opacity .2s ease;
+    position: absolute; left: 50%; bottom: 32px; z-index: 6; transform: translateX(-50%); padding: 14px 24px; border-radius: var(--radius-full); background: var(--color-bg-inverse); color: var(--color-text-inverse); font-weight: 500; font-size: 16px; line-height: 1.3; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .2s ease;
   }
   .toast.show { opacity: 1; }
-  .tablet[data-orient="portrait"] .toast { bottom: calc(44px + var(--safe-bottom) + 32px); }
+  .tablet[data-orient="portrait"] .toast { bottom: calc(44px + var(--safe-area-bottom) + 32px); }
   @keyframes slide { from { transform: translateX(100%); } }
   @keyframes slide-out { to { transform: translateX(100%); } }
   /* Only the dim layer changes colour. The drawer itself stays fully opaque while it moves. */
@@ -350,84 +350,65 @@
   .backdrop.side.closing .drawer { animation: slide-out .3s cubic-bezier(.4, 0, .6, 1) forwards; }
   @media (prefers-reduced-motion: reduce) { .backdrop, .modal, .card, .drawer, .done, .toast { animation: none; transition: none; } }
 
-  /* ───── Universal design fixes U1–U4. They apply only while <body> has .ud ───── */
-  body:not(.ud) .ud-only { display: none !important; }
+  /* ───── Universal design fixes U1–U4 ───── */
   /* U4: labels a guest must read to operate the screen are 16px or larger */
-  .ud .cart-btn, .ud .close-btn, .ud .btn-text { font-size: 16px; }
-  .ud .count-chip { min-width: 28px; height: 28px; font-size: 15px; }
-  .ud .line-name { font-size: 18px; }
-  .ud .line-sub { font-family: var(--font-kr); font-size: 15px; letter-spacing: 0; }
-  .ud .sum-row .lbl, .ud .empty, .ud .toast { font-size: 16px; }
-  .ud .done-list li { font-size: 16px; line-height: 1.75; }
   /* U2: temperature choice in Korean, with a tick on the chosen side */
   .opt-label { margin: 0 0 -8px; font-weight: 700; font-size: 16px; line-height: 1.3; }
   .opt-group .check { display: none; }
-  .ud .opt-group { height: 56px; padding: 0; gap: 8px; box-shadow: none; }
-  .ud .btn-primary.need:disabled { color: var(--ink-900); }
-  .ud .opt-group button { height: 56px; font-family: var(--font-kr); font-weight: 700; font-size: 16px; letter-spacing: 0; line-height: 1.3; white-space: nowrap; }
-  .ud .opt-group button[aria-pressed="false"] { box-shadow: inset 0 0 0 1px var(--ink-500); }
-  .ud .opt-group button[aria-pressed="true"] .check { display: inline; margin-right: 4px; }
+  .btn-primary.need:disabled { color: var(--color-text-primary); }
+  .opt-group button[aria-pressed="false"] { box-shadow: inset 0 0 0 1px var(--color-border-control); }
+  .opt-group button[aria-pressed="true"] .check { display: inline; margin-right: 4px; }
   /* Korean only */
-  .ud .opt-group .en { display: none; }
+  .opt-group .en { display: none; }
   /* U3: the way to finish the order stays on screen once something is in the cart */
-  .order-bar { flex: none; padding: 12px 32px calc(12px + var(--safe-bottom)); border-top: 2px solid var(--color-border-strong); background: var(--color-bg-canvas); }
+  .order-bar { flex: none; padding: 12px 32px calc(12px + var(--safe-area-bottom)); border-top: 2px solid var(--color-border-strong); background: var(--color-bg-canvas); }
   .tablet[data-orient="portrait"] .order-bar { padding: 12px 24px; }
   .order-bar-btn {
-    width: 100%; height: 64px; padding: 0 28px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    width: 100%; height: var(--size-button-l); padding: 0 28px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
     border-radius: var(--radius-full); background: var(--color-bg-inverse); color: var(--color-text-inverse);
     font-weight: 700; font-size: 18px; line-height: 1.3; white-space: nowrap;
   }
   .order-bar-btn:hover { background: var(--color-bg-pressed); }
-  .screen.has-bar .toast { bottom: calc(32px + 90px + var(--safe-bottom)); }
-  .tablet[data-orient="portrait"] .screen.has-bar .toast { bottom: calc(44px + var(--safe-bottom) + 90px + 32px); }
+  .screen.has-bar .toast { bottom: calc(32px + 90px + var(--safe-area-bottom)); }
+  .tablet[data-orient="portrait"] .screen.has-bar .toast { bottom: calc(44px + var(--safe-area-bottom) + 90px + 32px); }
   /* U1: what happens after ordering */
-  .ud .done { width: min(520px, 100%); padding: 32px; gap: 16px; }
-  .ud .done .m-over { font-family: var(--font-kr); font-weight: 700; font-size: 16px; letter-spacing: 0; color: var(--color-text-primary); }
-  .ud .done-list { max-height: 160px; }
   .done .next { margin: 0; font-weight: 500; font-size: 17px; line-height: 1.6; }
-  .done .help { margin: 0; font-size: 16px; line-height: 1.55; color: var(--color-text-secondary); }
+  .done .help { margin: 0; font-size: 16px; line-height: 1.55; color: var(--color-text-secondary); display: none; }
 
-  /* ───── Universal design round 2 (U5, U7, U13). Applies only while <body> has .r2 ───── */
+  /* ───── Universal design round 2 (U5, U7, U13) ───── */
   /* U5: Korean first, English as a small companion */
-  .r2 .section-header h1 { display: flex; align-items: baseline; gap: 12px; font-family: var(--font-kr); font-weight: 700; }
   .section-header .t-en { font-family: var(--font-display); font-weight: 400; font-size: 16px; line-height: 1; color: var(--color-text-secondary); }
   .opt-fixed { margin: 0; width: 100%; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-size: 16px; line-height: 1.3; }
   .opt-fixed b { font-weight: 700; }
   .opt-fixed span { color: var(--color-text-secondary); }
   /* U7: allergens per menu */
-  .r2 .m-allergy .over { font-family: var(--font-kr); font-weight: 700; font-size: 14px; letter-spacing: 0; }
-  .r2 .m-allergy .txt { font-weight: 500; font-size: 16px; color: var(--color-text-primary); }
   .m-allergy .note { margin: 0; font-size: 13px; line-height: 1.5; color: var(--color-text-secondary); }
   /* U13: in portrait the copy column is wide enough for price and stepper on one line */
-  .r2 .tablet[data-orient="portrait"] .modal .photo { max-width: 400px; }
-  /* ───── Accessibility and platform fixes A1, A5, P3 (2026-12-08). They apply only while <body> has .ax ───── */
+  .tablet[data-orient="portrait"] .modal .photo { max-width: 400px; }
+  /* ───── Accessibility and platform fixes A1, A5, P3 (2026-12-08) ───── */
   /* A1: the sold-out card keeps full-contrast text. The photo keeps its colour under a paper-toned veil, and the
      sold-out badge is outlined so it differs in shape from the filled 추천 and 인기 badges (option A, 2026-12-08). */
-  .ax .card.soldout { opacity: 1; }
   .badges { z-index: 1; }
   /* Detail modal: the photo is about 1.6 times as wide as a card photo, so the badges step up with it (2026-12-08) */
-  .ax .modal .badges { left: 20px; top: 20px; gap: 8px; }
-  .ax .modal .badge { padding: 6px 14px; font-size: 16px; }
-  .ax .modal .badge.soldout { box-shadow: inset 0 0 0 2px var(--ink-900); }
-  .ax .card.soldout .photo::after, .ax .modal.soldout .photo::after { content: ''; position: absolute; inset: 0; background: rgba(244, 241, 234, 0.6); }
-  .ax .badge.soldout { background: var(--color-bg-surface); color: var(--ink-900); box-shadow: inset 0 0 0 1.5px var(--ink-900); }
+  .modal .badges { left: 20px; top: 20px; gap: 8px; }
+  .modal .badge { padding: 6px 14px; font-size: 16px; }
+  .modal .badge.soldout { box-shadow: inset 0 0 0 2px var(--color-badge-soldout-border); }
+  .card.soldout .photo::after, .modal.soldout .photo::after { content: ''; position: absolute; inset: 0; background: rgba(244, 241, 234, 0.6); }
   /* A5: the sold-out notice on the disabled button stays readable */
-  .ax .btn-primary.is-soldout:disabled { color: var(--ink-900); }
-  /* ───── Usability review fixes H2, H4, H6, H8, H10 (2026-12-08). They apply only while <body> has .us ───── */
-  body:not(.us) .us-only { display: none !important; }
+  .btn-primary.is-soldout:disabled { color: var(--color-text-primary); }
+  /* ───── Usability review fixes H2, H4, H6, H8, H10 (2026-12-08) ───── */
   .content { position: relative; }
   /* H10: add straight from the card, and show what is already in the cart */
   .card-wrap { position: relative; width: 100%; }
   .quick {
-    position: absolute; right: 16px; bottom: 16px; height: 48px; padding: 0 20px; display: flex; align-items: center;
+    position: absolute; right: 16px; bottom: 16px; height: var(--size-button-m); padding: 0 20px; display: flex; align-items: center;
     border: 1.5px solid var(--color-border-strong); border-radius: var(--radius-full); background: var(--color-bg-surface);
     font-weight: 700; font-size: 16px; line-height: 1; white-space: nowrap;
   }
-  .quick:hover { background: var(--accent-cream); }
-  .us .c-price { height: 48px; display: flex; align-items: center; padding-top: 0; margin-top: 4px; }
+  .quick:hover { background: var(--color-bg-cream); }
   .in-cart {
     position: absolute; right: 12px; bottom: 12px; z-index: 1; padding: 4px 12px; border-radius: var(--radius-full);
-    background: var(--accent-baked); color: var(--color-text-inverse); font-weight: 700; font-size: 14px; line-height: 1.3; white-space: nowrap;
+    background: var(--color-bg-accent); color: var(--color-text-inverse); font-weight: 700; font-size: 14px; line-height: 1.3; white-space: nowrap;
   }
   /* H4: a long category is split into kinds, with chips that show one kind at a time */
   .groups { width: 100%; }
@@ -440,7 +421,7 @@
   .group-nav::-webkit-scrollbar { display: none; }
   .tablet[data-orient="portrait"] .group-nav { top: -28px; margin: -12px -24px 12px; padding: 12px 24px; }
   .g-chip {
-    flex: none; height: 48px; padding: 0 18px; border-radius: var(--radius-full); box-shadow: inset 0 0 0 1px var(--ink-500);
+    flex: none; height: var(--size-button-m); padding: 0 18px; border-radius: var(--radius-full); box-shadow: inset 0 0 0 1px var(--color-border-control);
     background: var(--color-bg-surface); font-weight: 700; font-size: 16px; line-height: 1; white-space: nowrap;
   }
   .g-chip[aria-pressed="true"] { background: var(--color-bg-inverse); color: var(--color-text-inverse); box-shadow: none; }
@@ -457,30 +438,24 @@
   .hist-lines li span:last-child { flex: none; color: var(--color-text-secondary); }
   .hist-sub { font-weight: 700; font-size: 16px; line-height: 1.4; }
   .hist-help { margin: 0; font-size: 16px; line-height: 1.55; color: var(--color-text-secondary); }
-  .us .order-no, .us .done .help { display: none; }
-  .us .done h2 { font-size: 30px; }
   /* Room to breathe: around the total and the button in the confirmation and at the foot of the drawers */
-  .us .done { padding: 40px; gap: 20px; }
-  .us .done-list { padding: 20px 0; }
-  .us .done .btn-primary { margin-top: 16px; }
-  .us .drawer-foot { padding-top: 24px; gap: 20px; }
-  .us .drawer-foot .btn-text { margin-top: -8px; }
+  .done .btn-primary { margin-top: 16px; }
+  .drawer-foot .btn-text { margin-top: -8px; }
   /* H8: a deleted line can be brought back */
   .undo-bar {
     flex: none; margin: 20px 24px 24px; padding: 8px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    border: 1px solid var(--color-border-default); border-radius: 12px; background: var(--paper-wall); font-size: 16px; line-height: 1.4;
+    border: 1px solid var(--color-border-default); border-radius: var(--radius-notice); background: var(--color-bg-canvas); font-size: 16px; line-height: 1.4;
   }
   .undo-bar span { word-break: keep-all; }
   /* The word 되돌리기 ends 20px from the box edge, the same as the message starts on the left. */
-  .undo-btn { flex: none; min-height: 48px; padding: 0 12px; margin-right: -12px; border-radius: var(--radius-full); font-weight: 700; font-size: 16px; text-decoration: underline; text-underline-offset: 3px; }
-  .undo-btn:hover { background: var(--paper-sleeve); }
+  .undo-btn { flex: none; min-height: var(--size-touch-min); padding: 0 12px; margin-right: -12px; border-radius: var(--radius-full); font-weight: 700; font-size: 16px; text-decoration: underline; text-underline-offset: 3px; }
+  .undo-btn:hover { background: var(--color-bg-subtle); }
   /* Pill buttons take the same 24px side padding as 닫기. The cart button keeps a little less beside its count chip. */
-  .us .cart-btn { padding: 0 24px; }
-  .us #btn-cart { padding: 0 16px 0 24px; }
+  #btn-cart { padding: 0 16px 0 24px; }
   .quick, .g-chip { padding-left: 24px; padding-right: 24px; }
 </style>
 </head>
-<body class="ud r2 ax us">
+<body>
 
 <div class="controls">
   <div class="segmented" role="group" aria-label="태블릿 방향">
@@ -500,18 +475,18 @@
           <header class="top-bar">
             <svg class="logo-horizontal" viewBox="0 0 532 80" fill="none" role="img" aria-label="Butter Globe">
               <g transform="scale(0.32)">
-                <path d="M0 0H200C246 0 276 26 276 64C276 92 260 113 236 125C260 137 276 158 276 186C276 224 246 250 200 250H0V0Z" fill="#141414"/>
-                <circle cx="124" cy="125" r="88" fill="#FFFFFF"/>
-                <ellipse cx="124" cy="125" rx="33" ry="86" stroke="#141414" stroke-width="4"/>
-                <ellipse cx="124" cy="125" rx="63.6" ry="86" stroke="#141414" stroke-width="4"/>
-                <ellipse cx="124" cy="125" rx="86" ry="15.9" stroke="#141414" stroke-width="4"/>
-                <path d="M124 31V219" stroke="#141414" stroke-width="4" stroke-linecap="round"/>
+                <path d="M0 0H200C246 0 276 26 276 64C276 92 260 113 236 125C260 137 276 158 276 186C276 224 246 250 200 250H0V0Z" style="fill: var(--color-logo-ink)"/>
+                <circle cx="124" cy="125" r="88" style="fill: var(--color-logo-paper)"/>
+                <ellipse cx="124" cy="125" rx="33" ry="86" style="stroke: var(--color-logo-ink)" stroke-width="4"/>
+                <ellipse cx="124" cy="125" rx="63.6" ry="86" style="stroke: var(--color-logo-ink)" stroke-width="4"/>
+                <ellipse cx="124" cy="125" rx="86" ry="15.9" style="stroke: var(--color-logo-ink)" stroke-width="4"/>
+                <path d="M124 31V219" style="stroke: var(--color-logo-ink)" stroke-width="4" stroke-linecap="round"/>
               </g>
-              <text x="109.6" y="61.4" font-family="'Bowlby One', 'Arial Black', sans-serif" font-size="55.4" fill="#141414" textLength="422.2" lengthAdjust="spacingAndGlyphs">Butter Globe</text>
+              <text x="109.6" y="61.4" font-family="'Bowlby One', 'Arial Black', sans-serif" font-size="55.4" style="fill: var(--color-logo-ink)" textLength="422.2" lengthAdjust="spacingAndGlyphs">Butter Globe</text>
             </svg>
             <div class="top-right">
-              <span class="table-no us-only">테이블 7</span>
-              <button type="button" class="cart-btn us-only" id="btn-history" aria-haspopup="dialog">주문 내역</button>
+              <span class="table-no">테이블 7</span>
+              <button type="button" class="cart-btn" id="btn-history" aria-haspopup="dialog">주문 내역</button>
               <button type="button" class="cart-btn" id="btn-last" aria-haspopup="dialog" hidden></button>
               <button type="button" class="cart-btn" id="btn-cart" aria-haspopup="dialog">장바구니 <span class="count-chip" id="cart-count" data-empty="true">0</span></button>
             </div>
@@ -545,16 +520,16 @@
         <!-- Standby -->
         <section class="standby" id="standby" aria-label="대기 화면">
           <svg class="lockup" viewBox="0 0 380 380" fill="none" role="img" aria-label="Butter Globe">
-            <circle cx="190" cy="190" r="188.86" stroke-width="2.28" stroke="#141414"/>
+            <circle cx="190" cy="190" r="188.86" stroke-width="2.28" style="stroke: var(--color-logo-ink)"/>
             <g transform="translate(85.1 76.95) scale(0.76)">
-              <path d="M0 0H200C246 0 276 26 276 64C276 92 260 113 236 125C260 137 276 158 276 186C276 224 246 250 200 250H0V0Z" fill="#141414"/>
-              <circle cx="124" cy="125" r="88" fill="#FFFFFF"/>
-              <ellipse cx="124" cy="125" rx="33" ry="86" stroke="#141414" stroke-width="4"/>
-              <ellipse cx="124" cy="125" rx="63.6" ry="86" stroke="#141414" stroke-width="4"/>
-              <ellipse cx="124" cy="125" rx="86" ry="15.9" stroke="#141414" stroke-width="4"/>
-              <path d="M124 31V219" stroke="#141414" stroke-width="4" stroke-linecap="round"/>
+              <path d="M0 0H200C246 0 276 26 276 64C276 92 260 113 236 125C260 137 276 158 276 186C276 224 246 250 200 250H0V0Z" style="fill: var(--color-logo-ink)"/>
+              <circle cx="124" cy="125" r="88" style="fill: var(--color-logo-paper)"/>
+              <ellipse cx="124" cy="125" rx="33" ry="86" style="stroke: var(--color-logo-ink)" stroke-width="4"/>
+              <ellipse cx="124" cy="125" rx="63.6" ry="86" style="stroke: var(--color-logo-ink)" stroke-width="4"/>
+              <ellipse cx="124" cy="125" rx="86" ry="15.9" style="stroke: var(--color-logo-ink)" stroke-width="4"/>
+              <path d="M124 31V219" style="stroke: var(--color-logo-ink)" stroke-width="4" stroke-linecap="round"/>
             </g>
-            <text x="83.6" y="302.5" font-family="'Bowlby One', 'Arial Black', sans-serif" font-size="27.9" fill="#141414" textLength="212.8" lengthAdjust="spacingAndGlyphs">Butter Globe</text>
+            <text x="83.6" y="302.5" font-family="'Bowlby One', 'Arial Black', sans-serif" font-size="27.9" style="fill: var(--color-logo-ink)" textLength="212.8" lengthAdjust="spacingAndGlyphs">Butter Globe</text>
           </svg>
           <p class="tagline">Butter Globe is a place where guests can enjoy<br>a sweet world tour through desserts in a short time.</p>
           <div class="progress-track" role="progressbar" aria-label="메뉴 불러오는 중" aria-valuemin="0" aria-valuemax="100">
@@ -600,10 +575,10 @@
             <p class="m-over" id="done-over">ORDER NUMBER</p>
             <p class="order-no" id="order-no"></p>
             <h2 id="done-title">주문이 접수되었습니다</h2>
-            <p class="next ud-only">자리에서 기다려 주세요.</p>
+            <p class="next">자리에서 기다려 주세요.</p>
             <ul class="done-list" id="done-list"></ul>
             <div class="sum-row"><span class="lbl" id="done-qty"></span><span class="val" id="done-total"></span></div>
-            <p class="help ud-only">주문을 바꾸려면 직원에게 말씀해 주세요.</p>
+            <p class="help">주문을 바꾸려면 직원에게 말씀해 주세요.</p>
             <button type="button" class="btn-primary" id="done-ok">확인</button>
           </div>
         </div>
@@ -637,8 +612,8 @@
                 </div>
                 <p class="opt-label" id="m-opt-label" hidden>온도 선택</p>
                 <div class="opt-group" id="m-opts" role="group" aria-label="온도 선택">
-                  <button type="button" data-opt="HOT" aria-pressed="false"><span class="ud-only"><span class="check" aria-hidden="true">✓</span>따뜻하게</span><span class="en">HOT</span></button>
-                  <button type="button" data-opt="ICE" aria-pressed="true"><span class="ud-only"><span class="check" aria-hidden="true">✓</span>차갑게</span><span class="en">ICE</span></button>
+                  <button type="button" data-opt="HOT" aria-pressed="false"><span><span class="check" aria-hidden="true">✓</span>따뜻하게</span><span class="en">HOT</span></button>
+                  <button type="button" data-opt="ICE" aria-pressed="true"><span><span class="check" aria-hidden="true">✓</span>차갑게</span><span class="en">ICE</span></button>
                 </div>
                 <p class="opt-fixed" id="m-opt-fixed" hidden><b>온도</b><span>차갑게만 가능</span></p>
                 <button type="button" class="btn-primary" id="m-add">담기</button>
@@ -911,7 +886,7 @@
       badgeNodes(it[3]).forEach(function (n) { bw.appendChild(n); });
       photo.appendChild(bw);
     }
-    var mark = el('span', 'in-cart us-only'); mark.hidden = true; photo.appendChild(mark);
+    var mark = el('span', 'in-cart'); mark.hidden = true; photo.appendChild(mark);
     var body = el('span', 'card-body');
     body.appendChild(el('span', 'c-name', dn(it[0])));
     body.appendChild(el('span', 'c-en', den(it)));
@@ -923,7 +898,7 @@
     wrap.appendChild(card);
     if (!soldout) {
       /* H10: one tap adds a menu that has nothing to choose; a menu with a temperature opens its detail */
-      var q = el('button', 'quick us-only', '담기'); q.type = 'button';
+      var q = el('button', 'quick', '담기'); q.type = 'button';
       q.setAttribute('aria-label', dn(it[0]) + ' 담기');
       q.addEventListener('click', function () { quickAdd(it, card); });
       wrap.appendChild(q);
