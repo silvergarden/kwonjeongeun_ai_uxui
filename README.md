@@ -50,7 +50,7 @@ UX/UI 디자이너 권정은의 바이브코딩 작업 모음입니다. AI와 �
 | 날짜 | 작업 | 한 줄 설명 | 작업 시간 | 링크 |
 |---|---|---|---|---|
 | 2026.&nbsp;12.&nbsp;08. | [Butter Globe Cafe Menu v1.0 프로토타입](butter-globe-cafe-menu/) | 실제 카페를 위한 태블릿 주문 메뉴 제안 | 약&nbsp;9시간&nbsp;이상 | [바로&nbsp;보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/butter-globe-cafe-menu/) |
-| 2026.&nbsp;12.&nbsp;07. | [TANGERINE Cafe Menu 프로토타입](tangerine-cafe-menu/) | 동네 카페 자리 주문용 태블릿 메뉴판 | 약&nbsp;7시간 | [바로&nbsp;보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/tangerine-cafe-menu/) |
+| 2026.&nbsp;12.&nbsp;07. | [TANGERINE Cafe Menu 프로토타입](tangerine-cafe-menu/) | 가상 동네 카페를 위한 태블릿 메뉴판 제안 | 약&nbsp;7시간 | [바로&nbsp;보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/tangerine-cafe-menu/) |
 | 2026.&nbsp;11.&nbsp;29. | [TableUp v2.0 프로토타입](tableup/) | 팀 모임 자리 찾기 앱 개선안 | 약&nbsp;20시간 | [바로&nbsp;보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/tableup/) |
 | 2026.&nbsp;11.&nbsp;29. | [REMILE v3.0 프로토타입](remile/) | 캠퍼스 분리배출 보상 앱 개선안 | 약&nbsp;16시간 | [바로&nbsp;보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/remile/) |
 | 2026.&nbsp;11.&nbsp;28. | [맞춤표 v5.0 프로토타입](matchumpyo/) | 대학생 주간 플래너 웹 개선안 | 약&nbsp;22시간 | [바로&nbsp;보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/matchumpyo/) |
