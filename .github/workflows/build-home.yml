@@ -6,9 +6,9 @@ name: 작업 목록 자동 갱신
 on:
   push:
     branches: [main]
-    paths: ['works.json', 'README.md', '.github/scripts/build_home.py', '.github/workflows/build-home.yml']
+    paths: ['.github/works.json', 'README.md', '.github/scripts/build_home.py', '.github/workflows/build-home.yml']
   pull_request:
-    paths: ['works.json', 'README.md', '.github/scripts/build_home.py', '.github/workflows/build-home.yml']
+    paths: ['.github/works.json', 'README.md', '.github/scripts/build_home.py', '.github/workflows/build-home.yml']
   workflow_dispatch:
 
 permissions:
@@ -33,17 +33,17 @@ jobs:
         run: |
           BEFORE="${{ github.event.before }}"
           if [ "${{ github.event_name }}" = "push" ] && git cat-file -e "$BEFORE" 2>/dev/null \
-             && git diff --quiet "$BEFORE" HEAD -- works.json; then
+             && git diff --quiet "$BEFORE" HEAD -- .github/works.json; then
             echo "works.json은 그대로, README를 손으로 고친 것으로 보고 README 내용을 옮깁니다"
             python3 .github/scripts/build_home.py --from-readme
           else
             echo "works.json 기준으로 다시 만듭니다"
             python3 .github/scripts/build_home.py
           fi
-          if [ -n "$(git status --porcelain README.md index.html works.json)" ]; then
+          if [ -n "$(git status --porcelain README.md index.html .github/works.json)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add README.md index.html works.json
+            git add README.md index.html .github/works.json
             git commit -m "작업 목록 자동 맞춤 (README·works.json·첫 화면)"
             git push
           fi
