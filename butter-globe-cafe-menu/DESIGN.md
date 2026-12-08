@@ -1,4 +1,4 @@
-# 버터글로브 태블릿 메뉴 · DESIGN.md
+# Butter Globe Cafe Menu · DESIGN.md
 
 - 버전: v2.0 · 2026. 12. 8.
 - 기준: 최신 [프로토타입 아티팩트](https://claude.ai/artifact/G3QFJ8YJG39jUJANM138Qm)(파일 `index.html`)와 Figma `Examples` 페이지의 `v2.0 Design System` · `v2.0 Components` · `v2.0` 섹션
