@@ -22,7 +22,7 @@ NEED = ["folder", "title", "date", "summary", "oneLine", "hours", "roles", "gif"
 
 
 def load():
-    with open(os.path.join(ROOT, "works.json"), encoding="utf-8") as f:
+    with open(os.path.join(ROOT, ".github", "works.json"), encoding="utf-8") as f:
         works = json.load(f)["works"]
     errs = []
     for i, w in enumerate(works):
@@ -107,7 +107,7 @@ def put(text, name, body, path):
 
 def from_readme():
     """README의 자동 부분에서 사람이 고친 글을 읽어 works.json에 옮긴다. 바뀐 칸 목록을 돌려준다."""
-    jp = os.path.join(ROOT, "works.json")
+    jp = os.path.join(ROOT, ".github", "works.json")
     with open(jp, encoding="utf-8") as f:
         data = json.load(f)
     by = {w["folder"]: w for w in data["works"]}
