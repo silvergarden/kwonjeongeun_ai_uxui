@@ -89,7 +89,7 @@
 - 맞춤표 로고를 누르면 묻지 않고 데이터를 모두 지우고 빈 첫 화면에서 다시 시작합니다.
 - 주말에는 시간표가 다음 주를 보여 주고, 제목은 "다음 주를 한눈에.", 상태 줄은 "주말이에요"로 시작합니다. [오늘]을 누르면 그 주로 돌아오고, 이미 그 주를 보고 있으면 그렇다고 알려 줍니다.
 - 화면 폭이 760px 이하(휴대폰)면 시간표를 하루씩 보여 주고, 위에 월~금 탭을 둡니다. 오늘 탭에는 노란 점을 찍습니다. 카드(했어요?, 오늘, 다가오는 마감)는 시간표보다 위에 옵니다.
-- 사이드바 아래 "시연용 날짜"에서 [다음 날로 넘기기](주말은 건너뜀)와 [오늘로]를 둡니다. 프로토타입에서 Task 3을 해 보기 위한 도구이고, 실제 서비스에는 넣지 않습니다.
+- 사이드바 아래 "시연용 날짜"에서 [다음 날로 넘기기]\(주말은 건너뜀)와 [오늘로]를 둡니다. 프로토타입에서 Task 3을 해 보기 위한 도구이고, 실제 서비스에는 넣지 않습니다.
 
 ### 6.3 AI 도우미
 
@@ -143,8 +143,8 @@
 
 ## 11. 링크
 
-- 웹 프로토타입: https://silvergarden.github.io/kwonjeongeun_ai_uxui/matchumpyo/
-- Claude 아티팩트(AI 연결): https://claude.ai/artifact/PS6euc7hXvELSAVoubkNQk
+- [웹 프로토타입](https://silvergarden.github.io/kwonjeongeun_ai_uxui/matchumpyo/)
+- [Claude 아티팩트(AI 연결)](https://claude.ai/artifact/PS6euc7hXvELSAVoubkNQk)
 - 디자인 시스템: [DESIGN.md](https://github.com/silvergarden/kwonjeongeun_ai_uxui/blob/main/matchumpyo/DESIGN.md)
-- 초안 사이트: https://yeeun9205.github.io/campusflow/
-- Figma: https://www.figma.com/design/0uChDD41pjFrqLoWsMJkQ2 (After v5.0 섹션)
+- [초안 사이트](https://yeeun9205.github.io/campusflow/)
+- [Figma](https://www.figma.com/design/0uChDD41pjFrqLoWsMJkQ2) (After v5.0 섹션)

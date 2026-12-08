@@ -242,5 +242,5 @@ AI 분석이 된다는 전제로 설계했습니다. 실제 구현은 이 문서
 
 ## 14. 링크
 
-- 웹 프로토타입: https://silvergarden.github.io/kwonjeongeun_ai_uxui/remile/
+- [웹 프로토타입](https://silvergarden.github.io/kwonjeongeun_ai_uxui/remile/)
 - 디자인 시스템: [DESIGN.md](https://github.com/silvergarden/kwonjeongeun_ai_uxui/blob/main/remile/DESIGN.md)

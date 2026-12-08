@@ -6,7 +6,7 @@ Claude(Fable 5.2, Opus 5.5)와 대화하며 만든 캠퍼스 분리배출 보상
 
 대학 수업의 한 팀이 만든 캠퍼스 쓰레기통 지도 앱 'TRASH WALK'(초안)를 멘토링하면서, 개선안을 직접 눌러 볼 수 있게 만든 것입니다. 초안과 아이디어는 그 팀의 것입니다. 앱 이름은 v3.0에서 리마일(REMILE)로 바꿨습니다. 재활용(Re), 걸은 거리(mile), 마일리지(mileage)를 합친 이름입니다.
 
-- 바로 보기: https://silvergarden.github.io/kwonjeongeun_ai_uxui/remile/
+- [바로 보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/remile/)
 - PRD: [PRD.md](PRD.md)
 - 디자인 시스템: [DESIGN.md](DESIGN.md)
 - 작업 기간: 2026. 11. 16.~2026. 11. 29.

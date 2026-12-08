@@ -6,9 +6,9 @@ Claude와 대화하며 만든 동네 카페의 태블릿 주문 메뉴판입니�
 
 TANGERINE COFFEE CLUB은 직접 만든 재료로 기본 커피는 진지하게, 시그니처 음료는 재밌게 내는 동네 카페입니다. 귤은 카페 이름과 색, 그리고 오렌지 계열 커피 맛을 위해 가져왔습니다. 손님은 동네 단골과 근처 산업단지 직장인이고, 자리에 앉아 테이블의 태블릿으로 메뉴를 고르고 옵션을 정해 직원을 부르지 않고 주문합니다.
 
-- 바로 보기: https://silvergarden.github.io/kwonjeongeun_ai_uxui/tangerine-cafe-menu/
-- Claude 아티팩트: https://claude.ai/artifact/3uw78gQG5Jkm49xVmq4BeS
-- Figma 디자인: https://www.figma.com/design/41jTOAf9MAyr2oih5OJjsu
+- [바로 보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/tangerine-cafe-menu/)
+- [Claude 아티팩트](https://claude.ai/artifact/3uw78gQG5Jkm49xVmq4BeS)
+- [Figma 디자인](https://www.figma.com/design/41jTOAf9MAyr2oih5OJjsu)
 - 디자인 시스템: [DESIGN.md](DESIGN.md)
 - 작업 기간: 2026. 12. 7.
 - 작업 시간: 약 7시간
