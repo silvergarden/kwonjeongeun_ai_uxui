@@ -4,7 +4,7 @@
 |---|---|
 | 문서 버전 | v2.0 · 2026. 11. 30. |
 | 상태 | 프로토타입 검증 완료 (가상 사용성 테스트 2회) |
-| 바로 보기 | https://silvergarden.github.io/kwonjeongeun_ai_uxui/tableup/ |
+| 바로 보기 | [웹 프로토타입](https://silvergarden.github.io/kwonjeongeun_ai_uxui/tableup/) |
 | 디자인 시스템 | [DESIGN.md](https://github.com/silvergarden/kwonjeongeun_ai_uxui/blob/main/tableup/DESIGN.md) |
 | 디자인 | [Figma 디자인 파일 (v2.0 섹션)](https://www.figma.com/design/9tVIQOP2xFQ0HazHRADVSZ) |
 | 프로토타입 (Claude) | [TableUp v2.0 아티팩트](https://claude.ai/artifact/AUFvY7oP89oLNjrXLxyEkg) (비공개, 공유 시 열람 가능) |
