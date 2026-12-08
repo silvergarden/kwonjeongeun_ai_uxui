@@ -18,7 +18,7 @@
 4. `_template/CHECKLIST.md`의 개인 정보 항목을 확인한다. 실제 집·얼굴·주소·전화번호 사진은 올리지 않는다.
 5. 시연 영상과 GIF를 폴더에 넣는다. 영상은 1920×1080, GIF는 800×450(16:9, 5MB 이하)으로 맞춘다. 사이트 첫 화면 카드가 16:9라서 비율이 다르면 잘린다. 파일 이름은 `(모델) 작업이름-v버전.mp4`, `(모델) 작업이름-v버전.gif`로 한다. 예: `(Fable) room-tour-v1.0.mp4`, `(Fable+Opus) Remile-v3.0.gif`. 괄호로 시작해야 폴더에서 영상과 GIF가 맨 위에 온다. 모델은 작업에 쓴 Claude 모델 이름이고, 둘 이상이면 `+`로 잇는다. 올리기 전에 영상과 GIF가 마지막으로 만든 것인지 파일을 비교해 확인한다.
    멘토링 작업(다른 팀의 원본을 개선한 작업)이면 README의 '내가 한 일' 다음에 `## 초안과 v버전` 칸을 넣는다. 사용자가 묻지 않아도 늘 넣는다. 팀의 원래 화면은 '기존'이 아니라 늘 '초안'이라고 부른다. 초안 첫 화면 `before-home.png`와 개선한 첫 화면 `after-home.png`를 같은 크기로 찍어 나란히 놓고, 아래에 이름·메뉴 등 무엇이 바뀌었는지 비교표를 붙인다. 형식은 `matchumpyo/README.md`를 따른다. 학교 이름, 실제 지도처럼 공개하면 안 되는 부분은 흐리게 처리하고 그렇게 했다고 적는다.
-6. `works.json`의 `works`에 한 덩어리를 추가한다. 형식은 파일 맨 위 `_사용법`에 있다.
+6. `.github/works.json`의 `works`에 한 덩어리를 추가한다. 형식은 파일 맨 위 `_사용법`에 있다.
 7. `python3 .github/scripts/build_home.py`를 돌려 README와 `index.html`의 작업 목록을 다시 만든다. `index.html`의 작업 목록은 손으로 고치지 않는다.
 8. PR을 열고 자동 점검이 통과하면 squash로 합친다. `gh pr create`가 막힌 환경에서는 `gh api repos/silvergarden/kwonjeongeun_ai_uxui/pulls -f title=… -f head=… -f base=main -F body=@파일`로 열고, `gh api -X PUT …/pulls/번호/merge -f merge_method=squash`로 합친다. 열린 이슈를 고친 PR이면 본문에 `Closes #번호`를 적어, 합칠 때 이슈가 저절로 닫히게 한다. 커밋과 PR 제목에 쓰는 작업 이름은 `works.json`의 `title`과 똑같이 쓴다. 합친 커밋의 이름은 폴더의 파일 목록에 그대로 보이고, 나중에 바꾸려면 이력을 고쳐 써야 한다.
 9. 1~2분 뒤 `https://silvergarden.github.io/kwonjeongeun_ai_uxui/폴더이름/`이 열리는지 확인한다.
@@ -37,7 +37,7 @@
 
 ## 같은 글이 여러 곳에 있을 때
 
-- 작업 소개, 이름, 날짜, 작업 시간, 용어 같은 글은 여러 곳에 함께 쓰인다: 작업 폴더의 README, `works.json`(사이트 첫 화면과 README 작업 목록), `PRD.md`, 그리고 저장소 밖의 Figma 스펙·디자인 파일과 Claude 아티팩트.
+- 작업 소개, 이름, 날짜, 작업 시간, 용어 같은 글은 여러 곳에 함께 쓰인다: 작업 폴더의 README, `.github/works.json`(사이트 첫 화면과 README 작업 목록), `PRD.md`, 그리고 저장소 밖의 Figma 스펙·디자인 파일과 Claude 아티팩트.
 - 사이트 첫 화면 설명(`works.json`의 `summary`)과 PRD 1장 한 줄 정의는 글자 하나까지 같게 둔다.
 - 예외: `linkedin-post.md`는 링크드인에 실제로 올린 글의 기록이라 다른 곳이 바뀌어도 고치지 않는다. 사용자가 링크드인 글을 고쳐 붙여 줄 때만 맞춘다.
 - 한 곳을 고치면 같은 글이 있는 다른 곳도 함께 고친다.
