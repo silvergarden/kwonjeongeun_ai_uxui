@@ -1,6 +1,6 @@
-# Butter Globe Cafe Menu v1.0
+# Butter Globe Cafe Menu v1.0 프로토타입
 
-![Butter Globe Cafe Menu v1.0 시연](%28Fable%2BOpus%29%20Butter-Globe-Cafe-Menu-v1.0.gif)
+![Butter Globe Cafe Menu v1.0 프로토타입 시연](%28Fable%2BOpus%29%20Butter-Globe-Cafe-Menu-v1.0.gif)
 
 Claude와 대화하며 만든, 실제로 있는 카페 버터글로브를 위한 태블릿 주문 메뉴 제안입니다. 코드는 직접 쓰지 않았습니다.
 
@@ -10,7 +10,7 @@ Claude와 대화하며 만든, 실제로 있는 카페 버터글로브를 위한
 
 - [바로 보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/butter-globe-cafe-menu/)
 - [Claude 아티팩트](https://claude.ai/artifact/G3QFJ8YJG39jUJANM138Qm)
-- [Figma 디자인](https://www.figma.com/design/xqpjb730SIwTMKP9J9Bj0E/Untitled?node-id=3-76)
+- [Figma 디자인](https://www.figma.com/design/xqpjb730SIwTMKP9J9Bj0E?node-id=3-76)
 - 디자인 시스템: [DESIGN.md](DESIGN.md)
 - 작업 기간: 2026. 12. 7.~2026. 12. 8.
 - 작업 시간: 약 9시간 이상

@@ -5,7 +5,7 @@
 | 문서 버전 | v1.4 · 2026. 12. 8. |
 | 상태 | 초안 (사용성 평가까지 반영했고, 한 줄 정의와 주요 Task를 확정했습니다) |
 | 바로 보기 | [포트폴리오에서 바로 보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/butter-globe-cafe-menu/) · [버터글로브 태블릿 메뉴 프로토타입](https://claude.ai/artifact/G3QFJ8YJG39jUJANM138Qm) |
-| 디자인 시스템 문서 | [DESIGN.md](https://github.com/silvergarden/kwonjeongeun_ai_uxui/blob/main/butter-globe-cafe-menu/DESIGN.md) · [Figma 디자인 파일](https://www.figma.com/design/xqpjb730SIwTMKP9J9Bj0E/Untitled?node-id=3-76) |
+| 디자인 시스템 문서 | [DESIGN.md](https://github.com/silvergarden/kwonjeongeun_ai_uxui/blob/main/butter-globe-cafe-menu/DESIGN.md) · [Figma 디자인 파일](https://www.figma.com/design/xqpjb730SIwTMKP9J9Bj0E?node-id=3-76) |
 
 ## 1. 한 줄 정의
 
@@ -166,7 +166,7 @@
 
 ## 9. 디자인 원칙과 디자인 시스템·접근성 요건
 
-자세한 내용은 [DESIGN.md](https://github.com/silvergarden/kwonjeongeun_ai_uxui/blob/main/butter-globe-cafe-menu/DESIGN.md)에 있습니다. 변수, 글자 스타일, 컴포넌트는 [Figma 디자인 파일](https://www.figma.com/design/xqpjb730SIwTMKP9J9Bj0E/Untitled?node-id=3-76)에 있습니다.
+자세한 내용은 [DESIGN.md](https://github.com/silvergarden/kwonjeongeun_ai_uxui/blob/main/butter-globe-cafe-menu/DESIGN.md)에 있습니다. 변수, 글자 스타일, 컴포넌트는 [Figma 디자인 파일](https://www.figma.com/design/xqpjb730SIwTMKP9J9Bj0E?node-id=3-76)에 있습니다.
 
 ### 디자인 원칙
 
@@ -288,7 +288,7 @@ Figma 디자인 파일의 검토 기록에 있는 내용을 옮겼습니다. 사
 - [포트폴리오에서 바로 보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/butter-globe-cafe-menu/)
 - [프로토타입 (Claude 아티팩트)](https://claude.ai/artifact/G3QFJ8YJG39jUJANM138Qm)
 - [DESIGN.md](https://github.com/silvergarden/kwonjeongeun_ai_uxui/blob/main/butter-globe-cafe-menu/DESIGN.md)
-- [Figma 디자인 파일](https://www.figma.com/design/xqpjb730SIwTMKP9J9Bj0E/Untitled?node-id=3-76)
+- [Figma 디자인 파일](https://www.figma.com/design/xqpjb730SIwTMKP9J9Bj0E?node-id=3-76)
 - [접근성·플랫폼 점검 보고서](https://claude.ai/artifact/Txnnh39da9nAVzSS5dkm5u)
 - [유니버설 디자인 검토 보고서](https://claude.ai/artifact/DeRsSty8BPB92XGFFaSRGa)
 
