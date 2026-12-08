@@ -10,6 +10,16 @@ UX/UI 디자이너 권정은의 바이브코딩 작업 모음입니다. AI와 �
 
 <!-- works:latest:start -->
 <!-- 자동으로 맞춰지는 부분입니다. 카드의 제목·날짜·설명·내가 한 일, 표의 제목·날짜·한 줄 설명·작업 시간은 여기서 고쳐도 1~2분 뒤 사이트 첫 화면에 반영됩니다. 링크와 순서는 고치지 마세요. -->
+### Butter Globe Cafe Menu v1.0 (2026. 12. 08.)
+
+자리에 앉아 태블릿으로 메뉴를 보고 주문하는 버터글로브 카페의 테이블 주문 메뉴. 실제로 있는 카페를 위한 제안이고, 메뉴 사진은 AI로 만든 목업 이미지입니다.
+
+내가 한 일: 기획 · PRD · 디자인 시스템 · 유니버설 디자인 · 접근성 점검 · 플랫폼 가이드라인 점검 · 사용성 평가
+
+[바로 보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/butter-globe-cafe-menu/) · [작업 설명](butter-globe-cafe-menu/) · [PRD](butter-globe-cafe-menu/PRD.md) · [디자인 시스템](butter-globe-cafe-menu/DESIGN.md)
+
+![Butter Globe Cafe Menu v1.0 시연: 메뉴를 골라 온도를 정해 담고 주문을 마치는 화면](butter-globe-cafe-menu/%28Fable%2BOpus%29%20Butter-Globe-Cafe-Menu-v1.0.gif)
+
 ### TANGERINE Cafe Menu v2.0 (2026. 12. 07.)
 
 동네 카페 TANGERINE의 테이블에서 쓰는 태블릿 메뉴판입니다.
@@ -29,16 +39,6 @@ UX/UI 디자이너 권정은의 바이브코딩 작업 모음입니다. AI와 �
 [바로 보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/tableup/) · [작업 설명](tableup/) · [PRD](tableup/PRD.md) · [디자인 시스템](tableup/DESIGN.md)
 
 ![TableUp v2.0 시연: 단톡방에서 시간을 정한 뒤 TableUp에서 테이블을 고르는 화면](tableup/%28Opus%29%20TableUp-v2.0.gif)
-
-### REMILE v3.0 프로토타입 (2026. 11. 29.)
-
-캠퍼스를 걷는 김에 쓰레기를 버리고 마일리지를 받는 앱을 개선한 프로토타입입니다. 버릴 쓰레기를 비추고, 맞는 수거함까지 걸어가서 사진 한 장으로 인증합니다.
-
-내가 한 일: 대학 수업 팀 멘토링 · 개선 방향 기획 · PRD · 디자인 시스템 · 유니버설 디자인 · 사용성 평가 · 가상 사용성 테스트
-
-[바로 보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/remile/) · [작업 설명](remile/) · [PRD](remile/PRD.md) · [디자인 시스템](remile/DESIGN.md)
-
-![REMILE v3.0 시연: 시작 화면에서 지도로 들어가 가까운 수거함을 찾는 화면](remile/%28Fable%2BOpus%29%20Remile-v3.0.gif)
 <!-- works:latest:end -->
 
 ## 작업 목록
@@ -49,6 +49,7 @@ UX/UI 디자이너 권정은의 바이브코딩 작업 모음입니다. AI와 �
 <!-- 자동으로 맞춰지는 부분입니다. 카드의 제목·날짜·설명·내가 한 일, 표의 제목·날짜·한 줄 설명·작업 시간은 여기서 고쳐도 1~2분 뒤 사이트 첫 화면에 반영됩니다. 링크와 순서는 고치지 마세요. -->
 | 날짜 | 작업 | 한 줄 설명 | 작업 시간 | 링크 |
 |---|---|---|---|---|
+| 2026.&nbsp;12.&nbsp;08. | [Butter Globe Cafe Menu v1.0](butter-globe-cafe-menu/) | 실제 카페를 위한 태블릿 주문 메뉴 제안 | 약&nbsp;9시간&nbsp;이상 | [바로&nbsp;보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/butter-globe-cafe-menu/) |
 | 2026.&nbsp;12.&nbsp;07. | [TANGERINE Cafe Menu v2.0](tangerine-cafe-menu/) | 동네 카페 자리 주문용 태블릿 메뉴판 | 약&nbsp;7시간 | [바로&nbsp;보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/tangerine-cafe-menu/) |
 | 2026.&nbsp;11.&nbsp;29. | [TableUp v2.0 프로토타입](tableup/) | 팀 모임 자리 찾기 앱 개선안 | 약&nbsp;20시간 | [바로&nbsp;보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/tableup/) |
 | 2026.&nbsp;11.&nbsp;29. | [REMILE v3.0 프로토타입](remile/) | 캠퍼스 분리배출 보상 앱 개선안 | 약&nbsp;16시간 | [바로&nbsp;보기](https://silvergarden.github.io/kwonjeongeun_ai_uxui/remile/) |
