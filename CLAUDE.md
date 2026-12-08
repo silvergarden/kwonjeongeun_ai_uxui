@@ -19,7 +19,7 @@
 5. 시연 영상과 GIF를 폴더에 넣는다. 영상은 1920×1080, GIF는 800×450(16:9, 5MB 이하)으로 맞춘다. 사이트 첫 화면 카드가 16:9라서 비율이 다르면 잘린다. 파일 이름은 `(모델) 작업이름-v버전.mp4`, `(모델) 작업이름-v버전.gif`로 한다. 예: `(Fable) room-tour-v1.0.mp4`, `(Fable+Opus) Remile-v3.0.gif`. 괄호로 시작해야 폴더에서 영상과 GIF가 맨 위에 온다. 모델은 작업에 쓴 Claude 모델 이름이고, 둘 이상이면 `+`로 잇는다. 올리기 전에 영상과 GIF가 마지막으로 만든 것인지 파일을 비교해 확인한다.
    멘토링 작업(다른 팀의 원본을 개선한 작업)이면 README의 '내가 한 일' 다음에 `## 초안과 v버전` 칸을 넣는다. 사용자가 묻지 않아도 늘 넣는다. 팀의 원래 화면은 '기존'이 아니라 늘 '초안'이라고 부른다. 초안 첫 화면 `before-home.png`와 개선한 첫 화면 `after-home.png`를 같은 크기로 찍어 나란히 놓고, 아래에 이름·메뉴 등 무엇이 바뀌었는지 비교표를 붙인다. 형식은 `matchumpyo/README.md`를 따른다. 학교 이름, 실제 지도처럼 공개하면 안 되는 부분은 흐리게 처리하고 그렇게 했다고 적는다.
 6. `works.json`의 `works`에 한 덩어리를 추가한다. 형식은 파일 맨 위 `_사용법`에 있다.
-7. `python3 scripts/build_home.py`를 돌려 README와 `index.html`의 작업 목록을 다시 만든다. `index.html`의 작업 목록은 손으로 고치지 않는다.
+7. `python3 .github/scripts/build_home.py`를 돌려 README와 `index.html`의 작업 목록을 다시 만든다. `index.html`의 작업 목록은 손으로 고치지 않는다.
 8. PR을 열고 자동 점검이 통과하면 squash로 합친다. `gh pr create`가 막힌 환경에서는 `gh api repos/silvergarden/kwonjeongeun_ai_uxui/pulls -f title=… -f head=… -f base=main -F body=@파일`로 열고, `gh api -X PUT …/pulls/번호/merge -f merge_method=squash`로 합친다. 열린 이슈를 고친 PR이면 본문에 `Closes #번호`를 적어, 합칠 때 이슈가 저절로 닫히게 한다. 커밋과 PR 제목에 쓰는 작업 이름은 `works.json`의 `title`과 똑같이 쓴다. 합친 커밋의 이름은 폴더의 파일 목록에 그대로 보이고, 나중에 바꾸려면 이력을 고쳐 써야 한다.
 9. 1~2분 뒤 `https://silvergarden.github.io/kwonjeongeun_ai_uxui/폴더이름/`이 열리는지 확인한다.
 10. 끝낼 때는 바로 보기 링크와 "사이트 첫 화면과 README의 작업 둘러보기와 작업 목록에 들어갔다"는 사실만 짧게 알려 준다. GitHub 용어(브랜치, squash 등)는 쓰지 않는다.
@@ -31,9 +31,9 @@
 - `room-tour/photos/`는 올리지 않는다(`.gitignore`에 있음).
 - 학교 이름과 멘토링 팀 번호는 저장소 어디에도 적지 않는다. '대학 수업 팀'처럼 일반적인 말로 쓴다.
 - 문서(README, PRD 등)의 링크는 주소를 그대로 보이지 않고 글자에 건다. 예: `- [바로 보기](https://…)`. 화면 버튼 이름처럼 `[ ]` 뒤에 괄호가 바로 오면 링크로 바뀌어 깨지므로 `[버튼]\(설명)`처럼 괄호 앞에 `\`를 넣는다. 예외: `linkedin-post.md`는 실제로 올린 글 그대로 둔다.
-- 날짜는 국립국어원 표기(`2026. 11. 29.`)로 쓴다. 작업 목록의 날짜는 `scripts/build_home.py`가 이 형식으로 만든다.
+- 날짜는 국립국어원 표기(`2026. 11. 29.`)로 쓴다. 작업 목록의 날짜는 `.github/scripts/build_home.py`가 이 형식으로 만든다.
 - 저장소에 쓰기 권한이 없으면, github.com/settings/installations 에서 Claude 앱에 이 저장소를 추가해 달라고 쉬운 말로 안내한다.
-- 사용자는 README를 GitHub에서 직접 고치기도 한다. 그러면 Actions가 고친 글을 `works.json`과 첫 화면에 옮긴다. 문구를 바꿀 때는 먼저 `python3 scripts/build_home.py --from-readme`를 돌려 사용자 문구를 가져온 뒤 작업한다.
+- 사용자는 README를 GitHub에서 직접 고치기도 한다. 그러면 Actions가 고친 글을 `works.json`과 첫 화면에 옮긴다. 문구를 바꿀 때는 먼저 `python3 .github/scripts/build_home.py --from-readme`를 돌려 사용자 문구를 가져온 뒤 작업한다.
 
 ## 같은 글이 여러 곳에 있을 때
 

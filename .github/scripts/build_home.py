@@ -4,16 +4,16 @@
 - 작업 목록: 모든 작업을 최신순 표로
 
 각 파일의 <!-- works:latest:start --> ~ end, <!-- works:all:start --> ~ end 사이만 바꾸고 나머지는 건드리지 않는다.
-실행: python3 scripts/build_home.py               (works.json 기준으로 README와 index.html을 고침)
-      python3 scripts/build_home.py --from-readme (README에서 직접 고친 글을 works.json에 먼저 옮긴 뒤 위와 같이 고침)
-      python3 scripts/build_home.py --check       (고칠 것이 있으면 실패, 자동 점검용)
+실행: python3 .github/scripts/build_home.py               (works.json 기준으로 README와 index.html을 고침)
+      python3 .github/scripts/build_home.py --from-readme (README에서 직접 고친 글을 works.json에 먼저 옮긴 뒤 위와 같이 고침)
+      python3 .github/scripts/build_home.py --check       (고칠 것이 있으면 실패, 자동 점검용)
 
 --from-readme가 옮기는 것: 작업 둘러보기 카드의 제목·날짜·설명·내가 한 일, 작업 목록 표의 제목·날짜·한 줄 설명·작업 시간.
 """
 import html, json, os, re, sys
 from urllib.parse import quote
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SITE = "https://silvergarden.github.io/kwonjeongeun_ai_uxui/"
 REPO = "https://github.com/silvergarden/kwonjeongeun_ai_uxui"
 LATEST = 3          # README의 작업 둘러보기 카드 수

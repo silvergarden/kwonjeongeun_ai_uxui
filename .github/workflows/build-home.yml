@@ -6,9 +6,9 @@ name: 작업 목록 자동 갱신
 on:
   push:
     branches: [main]
-    paths: ['works.json', 'README.md', 'scripts/build_home.py', '.github/workflows/build-home.yml']
+    paths: ['works.json', 'README.md', '.github/scripts/build_home.py', '.github/workflows/build-home.yml']
   pull_request:
-    paths: ['works.json', 'README.md', 'scripts/build_home.py', '.github/workflows/build-home.yml']
+    paths: ['works.json', 'README.md', '.github/scripts/build_home.py', '.github/workflows/build-home.yml']
   workflow_dispatch:
 
 permissions:
@@ -27,7 +27,7 @@ jobs:
       # PR에서는 오류가 없는지만 확인한다
       - name: 작업 목록 점검
         if: github.event_name == 'pull_request'
-        run: python3 scripts/build_home.py --from-readme
+        run: python3 .github/scripts/build_home.py --from-readme
       - name: README·works.json·첫 화면 맞추기
         if: github.event_name != 'pull_request'
         run: |
@@ -35,10 +35,10 @@ jobs:
           if [ "${{ github.event_name }}" = "push" ] && git cat-file -e "$BEFORE" 2>/dev/null \
              && git diff --quiet "$BEFORE" HEAD -- works.json; then
             echo "works.json은 그대로, README를 손으로 고친 것으로 보고 README 내용을 옮깁니다"
-            python3 scripts/build_home.py --from-readme
+            python3 .github/scripts/build_home.py --from-readme
           else
             echo "works.json 기준으로 다시 만듭니다"
-            python3 scripts/build_home.py
+            python3 .github/scripts/build_home.py
           fi
           if [ -n "$(git status --porcelain README.md index.html works.json)" ]; then
             git config user.name "github-actions[bot]"
