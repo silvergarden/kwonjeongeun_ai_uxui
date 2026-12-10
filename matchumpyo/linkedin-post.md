@@ -30,11 +30,13 @@
 
 9. 가상 사용성 테스트: AI 대학생 5명에게 Task를 맡김(SUS 평균 47점). 거짓 성공 메시지, 강의계획서 인식 문제를 고침
 
-#Claude #Fable #바이브코딩 #디자인 #멘토링
-
-
 ![맞춤표 v5.0 프로토타입 시연 영상](%28Fable%2BOpus%29%20Matchumpyo-v5.0.gif)
 
 [전체 영상(MP4, 41초)](%28Fable%2BOpus%29%20Matchumpyo-v5.0.mp4)
+
+
+## 댓글
+
+#Claude #Fable #바이브코딩 #디자인 #멘토링
 
 https://claude.ai/artifact/PS6euc7hXvELSAVoubkNQk
