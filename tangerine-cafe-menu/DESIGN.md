@@ -187,7 +187,7 @@ Figma의 v2.0 Components 섹션에 있는 컴포넌트다. 다음 버전은 이 
 
 | 컴포넌트 | 변형 | 규칙 |
 |---|---|---|
-| Header | | T! 로고 마크(빨강), TANGERINE, COFFEE CLUB, GOOD MOOD, BETTER COFFEE., OPEN! 스티커 글자. 높이 100. 누르는 요소가 아님 |
+| Header | | T! 로고 마크(빨강), TANGERINE, COFFEE CLUB, GOOD MOOD, BETTER COFFEE., OPEN! 스티커 글자. 높이 100. T! 로고 마크부터 GOOD MOOD, BETTER COFFEE.까지가 버튼 하나로, 누르면 SIGNATURE 목록으로 돌아감 (2026. 12. 14.). OPEN!은 누르는 요소가 아님 |
 | Hero | slide=01 · 02 | 높이 250. BEST 메뉴 사진, FRESH DAILY 스티커, 아래 오른쪽 점. 누르면 그 메뉴의 시트가 열림 |
 | CategoryChip | active · default · focus | 높이 48 이상. 기본은 흰 1.5px 테두리, 선택은 노랑 채움에 잉크 글자. 메뉴 개수를 함께 보여 줌 |
 | MenuItem | default · in-cart · added | 한 줄 전체가 버튼. 사진 80, 영문 이름, 한국어 이름, 설명, 가격, + 버튼(42). 담으면 + 버튼이 잉크로, 빨간 개수 배지 |

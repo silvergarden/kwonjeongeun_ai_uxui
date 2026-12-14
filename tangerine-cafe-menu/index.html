@@ -216,6 +216,13 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .tangerine-hero{cursor:pointer}
 @media (prefers-reduced-motion:reduce){.sheet-layer,.sheet,.complete-layer,.order-bar.has-items .order-bar-count,.tangerine-item-bang,.tangerine-item.is-banging .tangerine-item-add,.complete-bang,.hero-slide.is-animated.is-active,.hero-slide.is-animated.is-leaving,.hero-slide.is-animated.is-active .tangerine-hero-type{animation:none}.hero-slide.is-leaving{visibility:hidden}}
 .option-groups{margin-top:0;border-top:0} /* 2026-12-07: one thick line under the sheet head */
+/* 2026-12-14: tap the logo (T! + TANGERINE) to go back to the first category */
+.tangerine-header{grid-template-columns:1fr auto}
+.tangerine-header h1.tangerine-brand{height:100%;min-width:0;padding:0;font:inherit}
+.tangerine-home{width:100%;height:100%;display:grid;grid-template-columns:72px 1fr;align-items:center;text-align:left}
+.tangerine-name{display:block;padding-left:16px;font-family:var(--font-display);font-size:var(--fs-42);font-weight:400;line-height:1}
+.tangerine-home:active .tangerine-name,.tangerine-home:active .tangerine-subline{opacity:.6}
+.tangerine-home:focus-visible{outline-offset:-7px}
 </style><style>
 /* background: type wall (v2.0, 2026. 12. 7.; white BG, 12% stroke 2026. 12. 8.) */
 .showcase{position:relative}
@@ -228,7 +235,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 <div class="showcase">
 <div class="stage" id="stage"><div class="tablet-fit" id="fit"><div id="dev">
 <div class="tablet-frame"><div class="concept" id="app">
-<header class="tangerine-header"><div class="tangerine-mark">T!</div><div><h1>TANGERINE</h1><div class="tangerine-subline"><span>COFFEE CLUB</span><span>GOOD MOOD, BETTER COFFEE.</span></div></div><div class="tangerine-open">OPEN!</div></header>
+<header class="tangerine-header"><h1 class="tangerine-brand"><button type="button" class="tangerine-home" data-act="home" aria-label="TANGERINE, 첫 카테고리로 돌아가기"><span class="tangerine-mark" aria-hidden="true">T!</span><span><span class="tangerine-name">TANGERINE</span><span class="tangerine-subline"><span>COFFEE CLUB</span><span>GOOD MOOD, BETTER COFFEE.</span></span></span></button></h1><div class="tangerine-open">OPEN!</div></header>
 <section class="tangerine-hero" id="hero" aria-roledescription="carousel" aria-label="BEST 메뉴 소개"></section>
 <div class="tangerine-menu"><nav class="tangerine-menu-nav" aria-label="메뉴 카테고리"><h2>오늘의<br>기분을<br>골라요</h2><div class="category-actions" id="cats"></div><p>디카페인 +500 · 오트 밀크 +700<br>옵션은 메뉴를 눌러 고르세요</p></nav><div class="tangerine-list" id="list"></div></div>
 <div class="order-bar" id="bar"></div>
@@ -330,6 +337,7 @@ document.getElementById('app').addEventListener('click',e=>{
   if(t.dataset.item){S.detail=menu.find(m=>m.id===+t.dataset.item);S.opts=defaultOptions(S.detail);S.qty=1;renderLayer();return}
   if(t.dataset.opt){S.opts={...S.opts,[t.dataset.opt]:t.dataset.val};renderLayer();return}
   const a=t.dataset.act;
+  if(a==='home'){S.category=categories[0];renderCats();renderList();$('list').scrollTop=0;return}
   if(a==='close')return closeLayer();
   if(a==='qty'){S.qty=Math.min(20,Math.max(1,S.qty+ +t.dataset.d));return renderLayer()}
   if(a&&a.startsWith('line:')){const key=a.slice(5);const l=S.lines.find(x=>x.key===key);setQty(key,Math.min(20,l.qty+ +t.dataset.d));renderList();renderBar();return renderLayer()}
