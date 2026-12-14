@@ -118,6 +118,8 @@
     background: var(--color-bg-canvas); border-bottom: 2px solid var(--color-border-strong);
   }
   .logo-horizontal { width: 292.498px; height: 44px; flex: none; display: block; }
+  /* The logo is the way home: it returns to the first category. 48px high touch area. */
+  .logo-btn { flex: none; height: 48px; display: flex; align-items: center; border-radius: 8px; }
   .layout { flex: 1 1 0; min-height: 0; display: flex; align-items: stretch; overflow: hidden; }
   .category-list {
     flex: none; width: 248px; padding: 24px;
@@ -473,7 +475,8 @@
         <!-- Menu -->
         <section class="menu" id="menu" aria-label="메뉴">
           <header class="top-bar">
-            <svg class="logo-horizontal" viewBox="0 0 532 80" fill="none" role="img" aria-label="Butter Globe">
+            <button type="button" class="logo-btn" id="btn-home" aria-label="Butter Globe, 첫 카테고리로 돌아가기">
+            <svg class="logo-horizontal" viewBox="0 0 532 80" fill="none" aria-hidden="true">
               <g transform="scale(0.32)">
                 <path d="M0 0H200C246 0 276 26 276 64C276 92 260 113 236 125C260 137 276 158 276 186C276 224 246 250 200 250H0V0Z" style="fill: var(--color-logo-ink)"/>
                 <circle cx="124" cy="125" r="88" style="fill: var(--color-logo-paper)"/>
@@ -484,6 +487,7 @@
               </g>
               <text x="109.6" y="61.4" font-family="'Bowlby One', 'Arial Black', sans-serif" font-size="55.4" style="fill: var(--color-logo-ink)" textLength="422.2" lengthAdjust="spacingAndGlyphs">Butter Globe</text>
             </svg>
+            </button>
             <div class="top-right">
               <span class="table-no">테이블 7</span>
               <button type="button" class="cart-btn" id="btn-history" aria-haspopup="dialog">주문 내역</button>
@@ -920,6 +924,8 @@
     list.classList.toggle('more-end', state.orient === 'portrait' && list.scrollLeft + list.clientWidth < list.scrollWidth - 1);
   }
   $('category-list').addEventListener('scroll', tabFade);
+  /* Logo: back to the first category, at the top of its list. The cart keeps what is in it. */
+  $('btn-home').addEventListener('click', function () { selectCat(0, true); });
 
   /* ───── Ordering (mock: nothing is sent or paid) ───── */
   /* Drinks served both hot and iced. Assumed from the menu wording; items marked Only Iced, ades, iced teas and smoothies get no choice. */
