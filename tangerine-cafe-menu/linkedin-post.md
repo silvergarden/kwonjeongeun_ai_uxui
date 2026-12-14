@@ -28,7 +28,7 @@
 
 ![TANGERINE Cafe Menu 프로토타입 시연 영상](%28Opus%29%20TANGERINE-Cafe-Menu-v2.0.gif)
 
-[전체 영상(MP4, 36초)](%28Opus%29%20TANGERINE-Cafe-Menu-v2.0.mp4)
+[전체 영상(MP4, 29초)](%28Opus%29%20TANGERINE-Cafe-Menu-v2.0.mp4)
 
 
 ## 댓글
