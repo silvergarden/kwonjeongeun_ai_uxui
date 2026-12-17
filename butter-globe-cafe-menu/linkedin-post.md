@@ -2,8 +2,8 @@
 
 가상 카페의 메뉴판을 만들다가 실제로 있는 카페의 태블릿 메뉴판을 만들어 봤다.
 
-Figma Make, Figma Design, Figma Weave를 함께 썼다.
-그렇게 Make 3,000 크레딧도, Weave 150 크레딧도 하루 만에 날아갔다 💸
+Figma Make, Figma Design, Figma Weavy를 함께 썼다.
+그렇게 Make 3,000 크레딧도, Weavy 150 크레딧도 하루 만에 날아갔다 💸
 
 
 작업 시간: 약 9시간 이상(게시 40번 이상)
@@ -21,7 +21,7 @@ Figma Make, Figma Design, Figma Weave를 함께 썼다.
 
 4. 프로토타입: 모든 버튼이 동작하게 만들고, 메뉴 담기부터 주문 완료까지 주문 흐름을 설계함
 
-5. 메뉴 사진 만들기: 실제 메뉴 사진을 참고해 43장을 AI로 새로 만듦. Figma Weave로 21장을 만들고, 크레딧이 떨어진 뒤에는 Google AI Studio와 Gemini로 이어 감
+5. 메뉴 사진 만들기: 실제 메뉴 사진을 참고해 43장을 AI로 새로 만듦. Figma Weavy로 21장을 만들고, 크레딧이 떨어진 뒤에는 Google AI Studio와 Gemini로 이어 감
 
 6. 디자인 시스템 점검: 문제 25건을 찾아 토큰과 컴포넌트를 정리함
 
