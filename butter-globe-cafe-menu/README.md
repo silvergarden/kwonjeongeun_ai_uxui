@@ -49,4 +49,4 @@ Claude와 대화하며 만든, 실제로 있는 카페 버터글로브를 위한
 ## 사용한 것
 
 - [Bowlby One](https://fonts.google.com/specimen/Bowlby+One), [Courier Prime](https://fonts.google.com/specimen/Courier+Prime), [Noto Sans KR](https://fonts.google.com/specimen/Noto+Sans+KR) (SIL Open Font License)
-- Figma Make, Figma Design, Figma Weave, Google AI Studio, Gemini (화면 초안과 메뉴 사진 목업)
+- Figma Make, Figma Design, Figma Weavy, Google AI Studio, Gemini (화면 초안과 메뉴 사진 목업)
